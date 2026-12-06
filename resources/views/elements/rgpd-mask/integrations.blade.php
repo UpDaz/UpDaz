@@ -10,13 +10,15 @@
             <div class="flex flex-col gap-2">
                 <h3 class="text-lg text-yellow">Outils d’automatisation</h3>
                 <div data-element="line-horizontal" class="-translate-x-1/12 bg-linear-to-r via-gray h-px w-[75%] from-transparent to-transparent"></div>
-                <x-skills.item text="Make" icon="make" />
-                <x-skills.item text="n8n" icon="n8n" />
-                <div class="flex h-6 items-center">
-                    @include('elements.icon.brands.zapier')
-                    <span class="sr-only">Zapier</span>
+                <div class="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3 md:grid-cols-1 md:gap-y-2">
+                    <x-skills.item text="Make" icon="make" />
+                    <x-skills.item text="n8n" icon="n8n" />
+                    <div class="flex h-6 items-center">
+                        @include('elements.icon.brands.zapier', ['class' => 'h-5 w-auto'])
+                        <span class="sr-only">Zapier</span>
+                    </div>
+                    <x-skills.item text="Airtable" icon="airtable" />
                 </div>
-                <x-skills.item text="Airtable" icon="airtable" />
             </div>
             <div class="flex flex-col gap-2">
                 <h3 class="text-lg text-yellow">Développeurs</h3>
@@ -28,12 +30,14 @@
             <div class="flex flex-col gap-2">
                 <h3 class="text-lg text-yellow">Fournisseurs d’IA</h3>
                 <div data-element="line-horizontal" class="-translate-x-1/12 bg-linear-to-r via-gray h-px w-[75%] from-transparent to-transparent"></div>
-                <x-skills.item text="OpenAI" icon="openai" />
-                <x-skills.item text="Anthropic" icon="anthropic" />
-                <x-skills.item text="Mistral" icon="mistral" />
-                <x-skills.item text="Gemini" icon="gemini" />
-                <x-skills.item text="DeepSeek" icon="deepseek" />
-                <x-skills.item text="Groq" icon="groq" />
+                <div class="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3 md:grid-cols-1 md:gap-y-2">
+                    <x-skills.item text="OpenAI" icon="openai" />
+                    <x-skills.item text="Anthropic" icon="anthropic" />
+                    <x-skills.item text="Mistral" icon="mistral" />
+                    <x-skills.item text="Gemini" icon="gemini" />
+                    <x-skills.item text="DeepSeek" icon="deepseek" />
+                    <x-skills.item text="Groq" icon="groq" />
+                </div>
                 <x-skills.item text="Et 10 autres, 16 fournisseurs en tout" />
             </div>
         </div>

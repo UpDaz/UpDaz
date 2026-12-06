@@ -1,6 +1,6 @@
 <div class="flex gap-2 @if ($icon) items-center @else items-baseline @endif">
     @if ($icon)
-        @include("elements.icon.brands.{$icon}")
+        @include("elements.icon.brands.{$icon}", ['class' => 'size-5'])
     @else
         <span aria-hidden="true">·</span>
     @endif

@@ -2,7 +2,7 @@
     <div class="container mx-auto flex flex-col gap-8 md:gap-16">
         <h2 class="text-center text-3xl sm:text-4xl">Comment fonctionne<br /><span class="text-yellow">RGPD
                 Mask</span> ?</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 md:gap-x-8 md:gap-y-16">
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-x-8 md:gap-y-16">
             <x-skills.box>
                 <x-slot:icon>
                     @include('elements.icon.view-search')

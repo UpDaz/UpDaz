@@ -10,7 +10,8 @@ class Item extends Component
 {
     public function __construct(
         public ?string $icon = null,
-        public ?string $text = null
+        public ?string $text = null,
+        public ?string $href = null
     ) {
     }
 

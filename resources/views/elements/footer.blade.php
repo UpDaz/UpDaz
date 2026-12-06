@@ -12,6 +12,10 @@
             <a href="{{ route('legal-notices') }}" title="Mentions légales UpDaz" class="-my-3 inline-block py-3">
                 Mentions légales
             </a>
+            -
+            <a href="{{ route('rgpdMask') }}" title="RGPD Mask : masquage des données personnelles pour l’IA" class="-my-3 inline-block py-3">
+                RGPD Mask, masquage des données personnelles pour l’IA
+            </a>
         </p>
         <span class="inline-flex justify-center mt-4 sm:ml-auto sm:mt-0 sm:justify-start">
             <a href="https://fr.linkedin.com/in/matthieu-dazord" target="_blank" title="Linkedin"

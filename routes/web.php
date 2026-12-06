@@ -86,6 +86,13 @@ Route::get(
 )->name('ecommerce');
 
 Route::get(
+    '/masquage-donnees-personnelles-ia',
+    function () {
+        return view('pages.rgpd-mask');
+    }
+)->name('rgpdMask');
+
+Route::get(
     '/contact',
     function () {
         return redirect('/');

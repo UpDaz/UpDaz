@@ -37,6 +37,13 @@
             </a>
         </li>
         <li class="relative">
+            <a href="{{ route('rgpdMask') }}" title="RGPD Mask : masquage des données personnelles pour l’IA"
+                class="block py-4 pl-3 pr-4 text-white md:py-2 md:bg-transparent md:p-0 hover:underline"
+                @if(request()->routeIs('rgpdMask')) aria-current="page" @endif>
+                RGPD Mask
+            </a>
+        </li>
+        <li class="relative">
             <a href="{{ route('articles') }}" title="Actualités"
                 class="block py-4 pl-3 pr-4 text-white md:py-2 md:bg-transparent md:p-0 hover:underline"
                 @if(request()->routeIs('articles')) aria-current="page" @endif>

@@ -39,6 +39,11 @@
                         sur l’intelligence artificielle</a>.
                 </p>
                 <p class="text-md my-4 leading-relaxed">
+                    Vos prompts contiennent des données personnelles ? J’ai développé
+                    <a href="{{ route('rgpdMask') }}" class="underline">RGPD Mask pour les masquer avant l’envoi au
+                        fournisseur d’IA</a>, puis les restaurer dans la réponse.
+                </p>
+                <p class="text-md my-4 leading-relaxed">
                     J’utilise aussi l’IA pour développer : elle accélère l’écriture du code et des tests, et
                     chaque ligne livrée reste relue, testée et assumée par un développeur expérimenté.
                 </p>

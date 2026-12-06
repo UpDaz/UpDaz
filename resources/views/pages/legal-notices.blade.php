@@ -1,8 +1,6 @@
 @extends('layouts.default')
 
-@section('title')
-    Mentions légales - UpDaz
-@endsection
+@section('title', 'Mentions légales - UpDaz')
 
 @section('meta-description', 'Mentions légales du site www.updaz.fr : éditeur, hébergement, crédits et informations légales d\'UpDaz, développeur web freelance à Bordeaux.')
 

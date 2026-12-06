@@ -55,6 +55,11 @@
                     </x-button.secondary>
                 </li>
                 <li>
+                    <x-button.secondary href="{{ route('rgpdMask') }}" title="RGPD Mask : masquage des données personnelles pour l’IA">
+                        RGPD Mask
+                    </x-button.secondary>
+                </li>
+                <li>
                     <x-button.secondary href="{{ route('articles') }}" title="Actualités / articles">
                         Blog
                     </x-button.secondary>

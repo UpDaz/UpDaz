@@ -17,7 +17,7 @@ class GenerateSitemap extends Command
 
     /**
      * Service landing pages each embed a `<x-last-articles :categoryId="…">`
-     * block (see resources/views/elements/{webflow,laravel,ecommerce}), so
+     * block (see resources/views/elements/{webflow,laravel,ecommerce,rgpd-mask}), so
      * their real lastmod tracks the newest published article in that
      * category rather than a template edit.
      *
@@ -27,6 +27,7 @@ class GenerateSitemap extends Command
         'webflow' => 1,
         'laravel' => 5,
         'ecommerce' => 4,
+        'rgpdMask' => 6,
     ];
 
     /**

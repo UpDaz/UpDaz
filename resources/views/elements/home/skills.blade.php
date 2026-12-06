@@ -126,7 +126,7 @@
                             <x-skills.item text="Mise en place de tunnels de conversion" />
                             <x-skills.item text="Système de protection ReCaptcha" />
                             <x-skills.item text="Reporting des erreurs" />
-                            <x-skills.item text="Outils de gestion et de respect du RGPD" />
+                            <x-skills.item text="Outils de gestion et de respect du RGPD" :href="route('rgpdMask')" />
                         </div>
                     </x-skills.box>
                 </div>

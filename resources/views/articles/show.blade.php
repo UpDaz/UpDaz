@@ -4,6 +4,8 @@
 
 @section('meta-description', $article->meta_description)
 
+@section('og-type', 'article')
+
 @if ($article->category)
     @push('structured-data')
         @include('elements.schema.breadcrumb', [

@@ -81,6 +81,30 @@ class GenerateSitemapTest extends TestCase
         unlink(public_path('sitemap.xml'));
     }
 
+    public function testRgpdMaskPageTracksTheLatestArtificialIntelligenceArticle(): void
+    {
+        $artificialIntelligence = Category::factory()->create(['id' => 6, 'is_active' => true]);
+
+        Article::factory()->create([
+            'is_published' => true,
+            'published_at' => '2026-11-01 08:00:00',
+            'category_id' => $artificialIntelligence->id,
+        ]);
+
+        Article::query()->update(['updated_at' => '2026-11-02 08:00:00']);
+
+        $this->artisan('sitemap:generate')->assertExitCode(0);
+
+        $sitemap = file_get_contents(public_path('sitemap.xml'));
+
+        $this->assertMatchesRegularExpression(
+            '#masquage-donnees-personnelles-ia</loc>\s*<lastmod>2026-11-02#',
+            $sitemap
+        );
+
+        unlink(public_path('sitemap.xml'));
+    }
+
     public function testWatchCategoryHasALowerPriority(): void
     {
         Category::factory()->create(['slug' => Category::WATCH_SLUG, 'is_active' => true]);

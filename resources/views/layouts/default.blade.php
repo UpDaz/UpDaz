@@ -4,8 +4,21 @@
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>@yield('title', 'Développeur Laravel & Webflow freelance à Bordeaux – UpDaz')</title>
-    <meta name="description" content="@yield('meta-description', 'Développeur web freelance à Bordeaux : applications métier et e-commerce sur mesure avec Laravel, sites vitrines Webflow. Conseil et maintenance.')" />
+    @php
+        $defaultTitle = 'Développeur Laravel & Webflow freelance à Bordeaux – UpDaz';
+        $defaultDescription = 'Développeur web freelance à Bordeaux : applications métier et e-commerce sur mesure avec Laravel, sites vitrines Webflow. Conseil et maintenance.';
+    @endphp
+    <title>@yield('title', $defaultTitle)</title>
+    <meta name="description" content="@yield('meta-description', $defaultDescription)" />
+    <meta property="og:type" content="@yield('og-type', 'website')" />
+    <meta property="og:site_name" content="UpDaz" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content="@yield('title', $defaultTitle)" />
+    <meta property="og:description" content="@yield('meta-description', $defaultDescription)" />
+    <meta property="og:image" content="@yield('og-image', asset('img/og/updaz.png'))" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="index,follow" />
     <meta name="author" content="Matthieu DAZORD" />

@@ -28,9 +28,30 @@
                     </div>
                 </div>
             </div>
-            <div class="w-full md:w-1/2">
-                @include('elements.rgpd-mask.masking-demo')
-            </div>
+            <figure class="flex w-full flex-col gap-3 md:w-1/2">
+                <div x-data="{ playing: false }" class="relative w-full rounded-lg overflow-hidden">
+                    <template x-if="playing">
+                        <video src="{{ asset('videos/rgpd-mask-en-action.mp4') }}" autoplay controls playsinline
+                            controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture
+                            disableremoteplayback @contextmenu.prevent class="size-full"></video>
+                    </template>
+                    <button type="button" x-show="!playing" @click="playing = true"
+                        class="group absolute inset-0 cursor-pointer bg-dark" aria-label="Lire la vidéo : RGPD Mask en action">
+                        <img src="{{ asset('img/rgpd-mask/hero.png') }}" width="1152" height="836" alt="Illustration RGPD Mask en action"
+                            fetchpriority="high" class="size-full opacity-75">
+                        <span class="absolute inset-0 m-auto flex size-20 items-center justify-center bg-yellow text-blue-dark transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none"
+                            aria-hidden="true">
+                            <svg class="ml-1 size-8" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M8 5v14l11-7z" />
+                            </svg>
+                        </span>
+                    </button>
+                </div>
+                <figcaption class="font-text text-sm text-gray">
+                    RGPD Mask en action : les données personnelles sont masquées avant l’envoi à l’IA, puis
+                    restaurées dans la réponse.
+                </figcaption>
+            </figure>
         </div>
     </div>
 </section>

@@ -3,7 +3,7 @@
         <div class="grid items-start justify-start gap-8 md:grid-cols-2 md:gap-16">
             <div class="flex flex-col gap-4 md:gap-8">
                 <div class="flex items-center justify-start gap-8">
-                    <div class="*:w-12 *:h-auto">
+                    <div class="box box-secondary box-sm shrink-0 *:h-auto *:w-12">
                         @include('elements.icon.discussion-question')
                     </div>
                     <h2>Vous avez un <span class="text-nowrap">projet ?</span><span class="text-nowrap">Une question ?</span></h2>

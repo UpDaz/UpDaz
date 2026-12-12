@@ -21,7 +21,7 @@
     <div class="container mx-auto">
         <div class="mx-auto mb-8 flex w-full max-w-4xl flex-col gap-8 md:mb-16 md:gap-16">
             <div class="flex items-center justify-center gap-8">
-                <div class="*:h-auto *:w-12">
+                <div class="box box-secondary box-sm shrink-0 *:h-auto *:w-12">
                     @include('elements.icon.question-mark')
                 </div>
                 <h2>Questions fréquentes sur RGPD Mask</h2>

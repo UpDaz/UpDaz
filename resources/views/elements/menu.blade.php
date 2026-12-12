@@ -1,5 +1,5 @@
 <nav id="menu" x-data="menu" x-init="manageMenuDisplay();" class="sticky top-0 z-50 w-full py-4 transition-[translate,background-color] duration-300 ease-out-expo motion-reduce:transition-none md:py-6"
-    :class="displayMenu ? (windowScrollY > 0 ? 'bg-blue-dark' : '') : 'md:-translate-y-full bg-blue'"
+    :class="displayMenu ? (windowScrollY > 0 ? 'bg-blue-dark shadow-md' : '') : 'md:-translate-y-full bg-blue'"
     @scroll.window="manageMenuDisplay();">
     <div class="container mx-auto">
         <div class="flex flex-wrap items-center justify-between">
@@ -11,7 +11,6 @@
             @include('elements.menu-desktop')
         </div>
     </div>
-    <div class="absolute h-[1px] left-1/2 w-[100%] -translate-x-1/2 bottom-0 bg-gray"></div>
 </nav>
 
 <script type="text/javascript">

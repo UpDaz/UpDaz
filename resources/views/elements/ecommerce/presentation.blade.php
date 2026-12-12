@@ -3,14 +3,14 @@
         <div class="flex flex-col items-center gap-8 mt-10 md:gap-16 sm:flex-row sm:items-start">
             <div class="border-b border-gray sm:pl-8 sm:pb-8 md:pl-16 md:pb-16 sm:border-l sm:mt-0 sm:text-left">
                 <div class="flex items-center gap-8">
-                    <div class="*:w-12 *:h-auto">
+                    <div class="box box-secondary box-sm shrink-0 *:h-auto *:w-12">
                         @include('elements.icon.programming')
                     </div>
                     <h2>Une boutique construite avec Laravel et <span class="text-yellow">Lunar</span></h2>
                 </div>
                 <p class="my-4 leading-relaxed text-md">
-                    <a target="_blank" href="https://lunarphp.com/" class="underline">Lunar</a> est un moteur
-                    e-commerce libre qui s’intègre à <a class="underline" href="{{ route('laravel') }}">Laravel</a>.
+                    <a target="_blank" href="https://lunarphp.com/" class="btn btn-white btn-xs">Lunar</a> est un moteur
+                    e-commerce libre qui s’intègre à <a class="btn btn-white btn-xs" href="{{ route('laravel') }}">Laravel</a>.
                     Il apporte les briques dont toute boutique a besoin, et laisse le reste entièrement
                     personnalisable&nbsp;:
                 </p>
@@ -22,9 +22,9 @@
                 </ul>
                 <p class="my-4 leading-relaxed text-md">
                     Une boutique Lunar est avant tout une application Laravel : elle repose sur la même
-                    <a class="underline" href="{{ route('laravel') }}#stack">stack technique</a> et bénéficie du même
+                    <a class="btn btn-white btn-xs" href="{{ route('laravel') }}#stack">stack technique</a> et bénéficie du même
                     suivi que mes autres projets, de la mise en ligne à la
-                    <a class="underline" href="{{ route('laravel') }}#reprise-maintenance">maintenance</a>.
+                    <a class="btn btn-white btn-xs" href="{{ route('laravel') }}#reprise-maintenance">maintenance</a>.
                 </p>
             </div>
         </div>

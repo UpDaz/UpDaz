@@ -1,16 +1,15 @@
-<div class="relative grid items-center h-full grid-cols-[auto_1fr] gap-x-4 gap-y-8 md:gap-8 rounded-lg">
-    <div class="relative justify-self-center *:w-12 *:h-auto">
-        @isset ($icon)
+<div class="relative grid h-full grid-cols-[auto_1fr] items-center gap-4 rounded-lg">
+    @isset($icon)
+        <div class="box box-secondary box-sm relative justify-self-center *:h-auto *:w-8">
             {{ $icon }}
-        @endif
-    </div>
-    <div class="relative flex items-center min-h-16">
-        @isset ($title)
+        </div>
+    @endisset
+    <div class="relative flex min-h-16 items-center">
+        @isset($title)
             {{ $title }}
-            <div data-element="line-horizontal" class="absolute h-px left-0 -translate-x-1/6 w-full -bottom-4 bg-gradient-to-r"></div>
-        @endif
+        @endisset
     </div>
-    <div class="grow col-span-2 pl-12">
+    <div class="col-span-2 grow md:pl-8">
         {{ $slot }}
     </div>
 </div>

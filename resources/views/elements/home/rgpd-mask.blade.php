@@ -1,29 +1,34 @@
 <section id="rgpd-mask" class="-mt-24 pt-24">
-    <div class="container mx-auto flex flex-col items-center gap-12 md:flex-row md:gap-16">
-        <div class="flex flex-col gap-8 md:w-1/2">
-            <div class="flex items-center gap-8">
-                <div class="*:h-auto *:w-12">
-                    @include('elements.icon.fingerprint')
-                </div>
-                <h2>Mon produit : <span class="text-yellow">RGPD Mask</span></h2>
+    <div class="container mx-auto flex flex-col gap-12">
+        <div class="flex items-center gap-8">
+            <div class="box box-secondary box-sm shrink-0 *:h-auto *:w-12">
+                <img src="{{ asset('img/logos/rgpd-mask-symbol.svg') }}" alt="Logo RGPD Mask" />
             </div>
-            <p class="text-md leading-relaxed">
-                Vos automatisations Make, n8n ou Zapier envoient des données clients à ChatGPT ou Claude ? RGPD Mask
-                masque les données personnelles avant l’envoi au fournisseur d’IA, puis les restaure dans la réponse.
-            </p>
-            <div class="flex flex-col gap-2">
-                <x-skills.item text="Un module à remplacer dans votre scénario" />
-                <x-skills.item text="16 fournisseurs d’IA pris en charge" />
-                <x-skills.item text="Hébergé à Bordeaux, offre gratuite sans carte bancaire" />
-            </div>
-            <div class="*:inline-block *:!w-auto">
-                <x-button.primary href="{{ route('rgpdMask') }}" :small="true" title="Découvrir RGPD Mask">
-                    Découvrir RGPD Mask
-                </x-button.primary>
-            </div>
+            <h2>Découvrez <span class="text-yellow">RGPD Mask</span>, pour automatiser vos process IA en respectant la RGPD</h2>
         </div>
-        <div class="w-full md:w-1/2">
-            @include('elements.rgpd-mask.example')
+        <div class="flex flex-col items-center gap-12 lg:flex-row lg:gap-16">
+            <div class="flex flex-col gap-8 lg:w-1/2">
+                <p class="text-md leading-relaxed">
+                    Vos automatisations Make, n8n ou Zapier envoient des données clients à ChatGPT ou Claude ? RGPD Mask
+                    masque les données personnelles avant l’envoi au fournisseur d’IA, puis les restaure dans la réponse.
+                </p>
+                <div class="flex flex-col gap-2 items-start">
+                    <x-skills.item text="Un module à installer ou remplacer dans votre scénario" href="https://www.rgpd-mask.fr/integrations" target="_blank" />
+                    <x-skills.item text="16 fournisseurs d’IA pris en charge dont OpenAI, Anthropic, Mistral, etc" />
+                    <x-skills.item text="Hébergé à Bordeaux, offre gratuite sans carte bancaire" />
+                </div>
+                <div class="*:inline-block *:!w-auto flex gap-4">
+                    <x-button.secondary href="{{ route('rgpdMask') }}" title="En savoir plus sur RGPD Mask">
+                        En savoir plus
+                    </x-button.secondary>
+                    <x-button.primary href="https://www.rgpd-mask.fr/" target="_blank" title="Découvrir RGPD Mask">
+                        Découvrir RGPD Mask
+                    </x-button.primary>
+                </div>
+            </div>
+            <div class="w-full lg:w-1/2">
+                @include('elements.rgpd-mask.example')
+            </div>
         </div>
     </div>
 </section>

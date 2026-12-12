@@ -1,9 +1,9 @@
 <section id="reprise-maintenance" class="-mt-24 pt-24">
     <div class="container mx-auto flex flex-col">
         <div class="flex flex-col items-center gap-8 sm:flex-row sm:items-start md:gap-16">
-            <div class="border-gray border-t sm:border-l py-8 sm:pl-8 sm:text-left md:py-16 md:pl-16">
+            <div class="border-gray border-t-4 sm:border-l py-8 sm:pl-8 sm:text-left md:py-16 md:pl-16">
                 <div class="flex items-center gap-8">
-                    <div class="*:w-12 *:h-auto">
+                    <div class="box box-secondary box-sm shrink-0 *:h-auto *:w-12">
                         @include('elements.icon.window-cloud')
                     </div>
                     <h2>Reprise et maintenance de votre

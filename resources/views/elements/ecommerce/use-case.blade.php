@@ -3,7 +3,7 @@
         <div class="flex flex-col gap-4 text-center">
             <h2>Étude de cas :<br />la boutique en ligne <span class="text-yellow">PadelReference</span></h2>
             <p>
-                <a href="https://www.padelreference.com/fr/" target="_blank" class="underline" title="PadelReference">PadelReference</a>,
+                <a href="https://www.padelreference.com/fr/" target="_blank" class="btn btn-white btn-xs" title="PadelReference">PadelReference</a>,
                 spécialiste de l’équipement de padel, vendait sur un Prestashop qui n’était plus maintenu ni mis à
                 jour. Je les accompagne depuis plus de 4 ans.
             </p>
@@ -11,19 +11,19 @@
 
         <div class="grid grid-cols-1 gap-8 text-center sm:grid-cols-3 lg:grid-cols-5">
             <x-reference style="flex items-center">
-                <dl class="flex flex-col items-center justify-center gap-2">
+                <dl class="box box-secondary w-full flex-col gap-2 self-stretch font-text">
                     <dt class="order-2">sur le nombre commandes par jour</dt>
                     <dd class="font-title text-yellow order-1 text-3xl font-bold">×6</dd>
                 </dl>
             </x-reference>
             <x-reference style="flex items-center">
-                <dl class="flex flex-col items-center justify-center gap-2">
+                <dl class="box box-secondary w-full flex-col gap-2 self-stretch font-text">
                     <dt class="order-2">mise en ligne de la nouvelle boutique</dt>
                     <dd class="font-title text-yellow order-1 text-3xl font-bold">2024</dd>
                 </dl>
             </x-reference>
             <x-reference style="flex items-center">
-                <dl class="flex flex-col items-center justify-center gap-2">
+                <dl class="box box-secondary w-full flex-col gap-2 self-stretch font-text">
                     <dt class="order-2">boutique multilingue, avec expédition à l’international</dt>
                     <dd class="font-title text-yellow order-1 text-3xl font-bold">Monde</dd>
                 </dl>
@@ -40,7 +40,6 @@
         <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
             <div class="flex flex-col gap-4">
                 <h3 class="text-lg text-yellow">Le besoin</h3>
-                <div data-element="line-horizontal" class="-translate-x-1/12 bg-linear-to-r via-gray h-px w-[75%] from-transparent to-transparent"></div>
                 <ul class="flex list-disc flex-col gap-2 pl-5">
                     <li>Remplacer un Prestashop resté sans évolution ni maintenance</li>
                     <li>Une plateforme capable de suivre l’évolution de l’activité</li>
@@ -50,7 +49,6 @@
             </div>
             <div class="flex flex-col gap-4">
                 <h3 class="text-lg text-yellow">La solution</h3>
-                <div data-element="line-horizontal" class="-translate-x-1/12 bg-linear-to-r via-gray h-px w-[75%] from-transparent to-transparent"></div>
                 <ul class="flex list-disc flex-col gap-2 pl-5">
                     <li>Une boutique sur mesure avec Laravel et Lunar</li>
                     <li>Un parcours de commande dédié aux professionnels (B2B) et la gestion des clubs</li>
@@ -61,7 +59,6 @@
             </div>
             <div class="flex flex-col gap-4">
                 <h3 class="text-lg text-yellow">Le suivi</h3>
-                <div data-element="line-horizontal" class="-translate-x-1/12 bg-linear-to-r via-gray h-px w-[75%] from-transparent to-transparent"></div>
                 <ul class="flex list-disc flex-col gap-2 pl-5">
                     <li>Suivi et maintenance applicative au quotidien</li>
                     <li>Hébergement et DevOps assurés par ZakaServices, dans l’agglomération bordelaise</li>

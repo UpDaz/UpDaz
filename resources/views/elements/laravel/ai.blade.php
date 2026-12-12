@@ -1,9 +1,9 @@
 <section id="integration-ia" class="-mt-24 pt-24">
     <div class="container mx-auto flex flex-col">
         <div class="flex flex-col items-center gap-8 sm:flex-row sm:items-start md:gap-16">
-            <div class="border-gray border-t sm:border-r pt-8 sm:pr-8 sm:text-left md:pt-16 md:pr-16">
+            <div class="border-gray border-t-4 sm:border-r-4 pt-8 sm:pr-8 sm:text-left md:pt-16 md:pr-16">
                 <div class="flex items-center gap-8">
-                    <div class="*:w-12 *:h-auto">
+                    <div class="box box-secondary box-sm shrink-0 *:h-auto *:w-12">
                         @include('elements.icon.light')
                     </div>
                     <h2>Intégrer l’<span class="text-yellow">intelligence artificielle</span> à votre application</h2>
@@ -35,12 +35,12 @@
                     Je l’applique d’abord à mon propre outil : le blog de ce site s’appuie sur des agents IA
                     développés avec Laravel, qui assurent la veille des sources, proposent des sujets et rédigent
                     des brouillons, que je valide avant publication. Retrouvez mes retours dans les
-                    <a href="{{ route('category', ['slug' => 'intelligence-artificielle']) }}" class="underline">articles
+                    <a href="{{ route('category', ['slug' => 'intelligence-artificielle']) }}" class="btn btn-white btn-xs">articles
                         sur l’intelligence artificielle</a>.
                 </p>
                 <p class="text-md my-4 leading-relaxed">
                     Vos prompts contiennent des données personnelles ? J’ai développé
-                    <a href="{{ route('rgpdMask') }}" class="underline">RGPD Mask pour les masquer avant l’envoi au
+                    <a href="{{ route('rgpdMask') }}" class="btn btn-white btn-xs">RGPD Mask pour les masquer avant l’envoi au
                         fournisseur d’IA</a>, puis les restaurer dans la réponse.
                 </p>
                 <p class="text-md my-4 leading-relaxed">

@@ -44,7 +44,7 @@
         </div>
     </div>
     @include('elements.footer')
-    @include('elements.cookie-banner')
+    {{-- @include('elements.cookie-banner') --}}
 </body>
 
 @vite('resources/js/app.js')

@@ -30,18 +30,16 @@
                     ]" />
                 @endif
                 <div class="flex flex-col gap-8 md:flex-row md:items-center">
-                    <div class="*:h-auto *:w-12">
+                    <div class="box box-secondary box-sm shrink-0 *:h-auto *:w-12">
                         @include('elements.icon.write-paper')
                     </div>
                     <h1>{{ $article->title }}</h1>
                 </div>
                 <p class="text-lg">{{ $article->catch_phrase }}</p>
-                <div class="font-title text-yellow relative col-span-2 mb-1 min-w-0 truncate leading-8">
+                <div class="font-title text-white relative col-span-2 mb-1 min-w-0 truncate leading-8">
+                    <span>Catégories :</span>
                     @foreach ($article->categoriesWithMainFirst() as $articleCategory)
-                        <a class="py-1" title="Lien page catégorie article {{ $articleCategory->name }}" href="{{ route('category', ['slug' => $articleCategory->slug]) }}">{{ $articleCategory->name }}</a>
-                        @if (!$loop->last)
-                            /
-                        @endif
+                        <a class="btn btn-secondary btn-sm" title="Lien page catégorie article {{ $articleCategory->name }}" href="{{ route('category', ['slug' => $articleCategory->slug]) }}">{{ $articleCategory->name }}</a>
                     @endforeach
                 </div>
                 <div class="mb-2 w-full text-right text-sm italic">

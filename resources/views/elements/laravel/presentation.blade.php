@@ -1,15 +1,15 @@
 <section id="presentation" class="-mt-24 pt-24">
     <div class="container mx-auto flex flex-col">
         <div class="mt-10 flex flex-col items-center gap-8 sm:flex-row sm:items-start md:gap-16">
-            <div class="border-gray sm:border-b sm:mt-0 sm:border-l sm:pb-8 sm:pl-8 sm:text-left md:pb-16 md:pl-16">
+            <div class="border-gray sm:border-b-4 rounded-bl-md sm:mt-0 sm:border-l sm:pb-8 sm:pl-8 sm:text-left md:pb-16 md:pl-16">
                 <div class="flex items-center gap-8">
-                    <div class="*:w-12 *:h-auto">
+                    <div class="box box-secondary box-sm shrink-0 *:h-auto *:w-12">
                         @include('elements.icon.question-mark')
                     </div>
                     <h2>Pourquoi choisir <span class="text-yellow">Laravel</span> pour votre application métier ?</h2>
                 </div>
                 <p class="text-md my-4 leading-relaxed">
-                    <a target="_blank" href="https://laravel.com/" class="underline">Laravel</a> est le framework PHP
+                    <a target="_blank" href="https://laravel.com/" class="btn btn-white btn-xs">Laravel</a> est le framework PHP
                     le plus utilisé pour développer des applications web professionnelles. Pour vous, cela se traduit
                     par des bénéfices concrets :
                 </p>

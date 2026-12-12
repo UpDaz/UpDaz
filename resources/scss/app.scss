@@ -84,29 +84,78 @@ button {
     cursor: pointer;
 }
 
-:focus-visible {
-    outline: 2px solid var(--color-yellow);
-    outline-offset: 4px;
-}
+@layer components {
+    input, textarea {
+        @apply transition-[translate,box-shadow,color] duration-150 ease-out-expo motion-reduce:transition-none outline-none;
+        @apply w-full px-3 py-2 leading-tight appearance-none text-blue placeholder-gray bg-white rounded-md border-2 border-dark;
 
-input:focus-visible,
-textarea:focus-visible {
-    outline-offset: 2px;
-}
-
-.btn {
-    @apply font-title inline-block hover:text-yellow border-0 transition-[color,scale] duration-150 ease-out-expo active:scale-[0.97] motion-reduce:active:scale-100;
-
-    &.btn-primary {
-        @apply font-title uppercase text-center text-lg block w-full;
+        &:focus {
+            box-shadow: 4px 4px 0 var(--color-yellow);
+        }
     }
 
-    &.btn-secondary {
-        @apply text-base inline-flex flex-col;
+    /* Néo-brutalisme : .btn (cliquable) et .box (statique) partagent la même forme ; seul .btn porte l'ombre dure. */
+    .btn,
+    .box {
+        @apply my-1 mr-1 font-title inline-flex border-2 border-dark rounded-md items-center justify-center px-6 py-3 text-center;
+
+        &:is(.btn-primary, .box-primary) {
+            @apply bg-yellow text-lg font-semibold uppercase text-blue-dark;
+        }
+
+        &:is(.btn-secondary, .box-secondary) {
+            @apply bg-blue-dark text-white;
+        }
+
+        &:is(.btn-white, .box-white) {
+            @apply bg-white text-dark;
+        }
+
+        &:is(.btn-sm, .box-sm) {
+            --btn-offset: 3px;
+            @apply px-4 py-2 text-sm;
+        }
+
+        &:is(.btn-xs, .box-xs) {
+            --btn-offset: 2px;
+            @apply px-2 py-1 text-xs;
+        }
     }
 
-    &.btn-small {
-        @apply lg:text-sm;
+    .box {
+        border-color: transparent;
+    }
+
+    /* Le bouton s'enfonce dans son ombre au survol puis au clic ; la page courante reste à plat. */
+    .btn {
+        --btn-offset: 4px;
+        --btn-shadow-color: var(--color-dark);
+        @apply transition-[translate,box-shadow,color] duration-150 ease-out-expo motion-reduce:transition-none;
+        box-shadow: var(--btn-offset) var(--btn-offset) 0 var(--btn-shadow-color);
+
+        &:is([href], button:not(:disabled)):not([aria-current="page"]):hover {
+            translate: calc(var(--btn-offset) / 2) calc(var(--btn-offset) / 2);
+            box-shadow: calc(var(--btn-offset) / 2) calc(var(--btn-offset) / 2) 0 var(--btn-shadow-color);
+        }
+
+        &:is([href], button:not(:disabled)):not([aria-current="page"]):active {
+            translate: var(--btn-offset) var(--btn-offset);
+            box-shadow: 0 0 0 var(--btn-shadow-color);
+        }
+
+        &[aria-current="page"] {
+            box-shadow: none;
+        }
+
+        &:focus-visible {
+            --btn-shadow-color: var(--color-yellow);
+            outline: none;
+        }
+    }
+
+    .card {
+        @apply rounded-md border-2 border-dark bg-blue-dark;
+        box-shadow: 4px 4px 0 var(--color-dark);
     }
 }
 
@@ -161,16 +210,6 @@ button, a {
     position: relative;
 }
 
-[data-element^="line-"] {
-    &[data-element^="line-horizontal"] {
-        background: linear-gradient(to left, transparent, theme('colors.gray') 10%, theme('colors.gray') 90%, transparent 100%);
-    }
-
-    &[data-element^="line-vertical"] {
-        background: linear-gradient(to bottom, transparent, theme('colors.gray') 10%, theme('colors.gray') 90%, transparent 100%);
-    }
-}
-
 /** Article page */
 
 .article-content h1 {
@@ -223,6 +262,7 @@ button, a {
 }
 
 .article-content img {
+    @apply rounded-md border-2 border-dark;
     margin: 1rem auto;
     max-width: 100%;
     height: auto;

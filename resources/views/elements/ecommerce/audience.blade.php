@@ -3,7 +3,7 @@
         <div class="flex flex-col items-center gap-8 sm:flex-row sm:items-start md:gap-16">
             <div class="border-gray border-t mt-8 sm:border-l pt-8 sm:pl-8 sm:text-left md:pt-16 md:pl-16">
                 <div class="flex items-center gap-8">
-                    <div class="*:w-12 *:h-auto">
+                    <div class="box box-secondary box-sm shrink-0 *:h-auto *:w-12">
                         @include('elements.icon.users-check')
                     </div>
                     <h2>À qui s’adresse le <span class="text-yellow">e-commerce sur mesure</span> ?</h2>
@@ -25,7 +25,7 @@
                     <li>
                         <b>Votre boutique actuelle n’évolue plus</b> : site vieillissant, modules empilés, plus
                         personne pour le maintenir. Vous souhaitez
-                        <a href="#migration" class="underline">migrer depuis Prestashop ou Shopify</a>.
+                        <a href="#migration" class="btn btn-white btn-xs">migrer depuis Prestashop ou Shopify</a>.
                     </li>
                 </ul>
             </div>

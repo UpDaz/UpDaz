@@ -23,7 +23,7 @@
     <div class="container mx-auto flex flex-col gap-8 md:gap-16">
         <div class="flex flex-col items-center gap-8 text-center">
             <div class="flex items-center justify-center gap-8">
-                <div class="*:h-auto *:w-12">
+                <div class="box box-secondary box-sm shrink-0 *:h-auto *:w-12">
                     @include('elements.icon.hand-tag')
                 </div>
                 <h2>Une offre adaptée à chaque degré d’utilisation</h2>
@@ -37,7 +37,6 @@
             @foreach ($plans as $name => $plan)
                 <div class="flex flex-col gap-2">
                     <h3 class="text-lg text-yellow">{{ $name }}</h3>
-                    <div data-element="line-horizontal" class="-translate-x-1/12 bg-linear-to-r via-gray h-px w-[75%] from-transparent to-transparent"></div>
                     <p class="font-bold">{{ $plan['audience'] }}</p>
                     @foreach ($plan['details'] as $detail)
                         <x-skills.item :text="$detail" />

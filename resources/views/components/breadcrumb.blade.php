@@ -1,9 +1,9 @@
-<nav aria-label="Fil d'Ariane" class="flex items-center justify-center gap-2">
-    <a href="{{ route('home') }}" aria-label="Accueil" class="-m-2.5 p-2.5">
+<nav aria-label="Fil d'Ariane" class="flex flex-wrap items-center justify-center gap-2">
+    <a href="{{ route('home') }}" aria-label="Accueil" class="btn btn-secondary btn-xs *:size-4">
         @include('elements.icon.home')
     </a>
     @foreach ($links as $label => $link)
         <span aria-hidden="true">@include('elements.icon.arrow-right')</span>
-        <a href="{{ $link }}" class="-my-2.5 py-2.5 text-sm">{!! $label !!}</a>
+        <a href="{{ $link }}" class="btn btn-white btn-xs" @if ($link === url()->current()) aria-current="page" @endif>{!! $label !!}</a>
     @endforeach
 </nav>

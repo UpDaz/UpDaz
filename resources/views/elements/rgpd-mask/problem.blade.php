@@ -1,9 +1,9 @@
 <section id="probleme" class="-mt-24 pt-24">
     <div class="container mx-auto flex flex-col">
         <div class="mt-10 flex flex-col items-center gap-8 sm:flex-row sm:items-start md:gap-16">
-            <div class="border-b border-gray sm:mt-0 sm:border-l sm:pb-8 sm:pl-8 sm:text-left md:pb-16 md:pl-16">
+            <div class="border-b-4 border-gray sm:mt-0 sm:border-l sm:pb-8 sm:pl-8 sm:text-left md:pb-16 md:pl-16">
                 <div class="flex items-center gap-8">
-                    <div class="*:h-auto *:w-12">
+                    <div class="box box-secondary box-sm shrink-0 *:h-auto *:w-12">
                         @include('elements.icon.warning')
                     </div>
                     <h2>Vos automatisations IA envoient-elles des <span class="text-yellow">données

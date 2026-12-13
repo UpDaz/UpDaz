@@ -3,7 +3,7 @@
         <div class="flex flex-col-reverse gap-16 sm:flex-row sm:gap-0">
             <div class="border-gray flex flex-col items-start justify-start gap-8 sm:w-3/4 sm:border-r sm:border-t-0 sm:py-8 sm:pr-8 sm:text-left md:py-16 md:pr-16">
                 <div class="flex items-center gap-8">
-                    <div class="*:h-auto *:w-12">
+                    <div class="box box-secondary box-sm shrink-0 *:h-auto *:w-12">
                         @include('elements.icon.check-list')
                     </div>
                     <h2>
@@ -27,7 +27,7 @@
                     </li>
                     <li>
                         <b>Des données hébergées en France</b> : votre boutique est hébergée dans l’agglomération
-                        bordelaise par <a href="https://www.zaka-services.com/" target="_blank" class="underline">ZakaServices</a>,
+                        bordelaise par <a href="https://www.zaka-services.com/" target="_blank" class="btn btn-white btn-xs">ZakaServices</a>,
                         un prestataire de confiance avec qui je travaille au quotidien.
                     </li>
                     <li>
@@ -59,30 +59,11 @@
             </div>
             <div class="max-w-full sm:pl-8 sm:pt-8 md:w-1/4 md:pt-16 lg:px-12">
                 <div class="sticky flex flex-col gap-16 sm:top-24">
-                    <div class="relative mx-8 md:mx-0">
+                    <div class="relative mx-8 md:mx-0 overflow-hidden rounded-md">
                         <img src="{{ asset('img/logos/laravel.svg') }}" class="w-full bg-white p-5" alt="Logo Laravel" width="50" height="52">
-                        <div data-element="line-horizontal" class="absolute left-1/2 top-0 h-[1px] w-[150%] -translate-x-1/2 bg-gradient-to-r">
-                        </div>
-                        <div data-element="line-horizontal" class="absolute bottom-0 left-1/2 h-[1px] w-[150%] -translate-x-1/2 bg-gradient-to-r">
-                        </div>
-                        <div data-element="line-vertical" class="absolute left-0 top-1/2 h-[150%] w-[1px] -translate-y-1/2 bg-gradient-to-b">
-                        </div>
-                        <div data-element="line-vertical" class="absolute right-0 top-1/2 h-[150%] w-[1px] -translate-y-1/2 bg-gradient-to-b">
-                        </div>
                     </div>
-                    <div class="flex justify-center">
-                        @include('elements.icon.plus')
-                    </div>
-                    <div class="relative mx-8 md:mx-0">
+                    <div class="relative mx-8 md:mx-0 overflow-hidden rounded-md">
                         <img src="{{ asset('img/logos/lunar.svg') }}" class="bg-blue-dark w-full p-5" alt="Logo Lunar" width="204" height="58">
-                        <div data-element="line-horizontal" class="absolute left-1/2 top-0 h-[1px] w-[150%] -translate-x-1/2 bg-gradient-to-r">
-                        </div>
-                        <div data-element="line-horizontal" class="absolute bottom-0 left-1/2 h-[1px] w-[150%] -translate-x-1/2 bg-gradient-to-r">
-                        </div>
-                        <div data-element="line-vertical" class="absolute left-0 top-1/2 h-[150%] w-[1px] -translate-y-1/2 bg-gradient-to-b">
-                        </div>
-                        <div data-element="line-vertical" class="absolute right-0 top-1/2 h-[150%] w-[1px] -translate-y-1/2 bg-gradient-to-b">
-                        </div>
                     </div>
                 </div>
             </div>

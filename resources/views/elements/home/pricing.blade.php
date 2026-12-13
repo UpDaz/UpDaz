@@ -1,7 +1,7 @@
 <section id="offres" class="pt-24 -mt-24">
     <div class="container !px-0 flex flex-col gap-8 mx-auto md:gap-16">
         <h2 class="w-full mx-auto text-3xl text-center sm:text-4xl">Une offre adaptée pour<br/><span class="text-yellow">chaque projet</span></h2>
-        <div class="grid md:grid-cols-3">
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             <x-price>
                 <x-slot:title>
                     <h3 class="text-white text-md font-text font-light">Site web</h3>
@@ -23,7 +23,7 @@
                 </div>
             </x-price>
 
-            <div class="relative">
+            <div class="card relative mb-2 md:order-3 lg:order-2 md:col-span-2 lg:col-span-1">
                 <x-price>
                     <x-slot:title>
                         <h3 class="text-white text-md font-text font-light">Application web</h3>
@@ -45,16 +45,9 @@
                         </x-button.primary>
                     </div>
                 </x-price>
-                <div class="hidden md:block">
-                    <div data-element="line-vertical" class="absolute w-[1px] top-1/2 h-[125%] -translate-y-1/2 left-0"></div>
-                    <div data-element="line-vertical" class="absolute w-[1px] top-1/2 h-[125%] -translate-y-1/2 right-0"></div>
-                </div>
-                <div class="md:hidden">
-                    <div data-element="line-horizontal" class="absolute h-[1px] left-1/2 w-[125%] -translate-x-1/2 top-0"></div>
-                    <div data-element="line-horizontal" class="absolute h-[1px] left-1/2 w-[125%] -translate-x-1/2 bottom-0"></div>
-                </div>
             </div>
 
+            <div class="md:order-2 lg:order-3">
             <x-price>
                 <x-slot:title>
                     <h3 class="text-white font-text font-light">Site</h3>
@@ -76,6 +69,7 @@
                     </x-button.secondary>
                 </div>
             </x-price>
+        </div>
         </div>
     </div>
 </section>

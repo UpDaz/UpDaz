@@ -31,7 +31,7 @@
     <div class="container mx-auto">
         <div class="flex flex-col w-full max-w-4xl gap-8 mx-auto mb-8 md:gap-16 md:mb-16">
             <div class="flex items-center justify-center gap-8">
-                <div class="*:w-12 *:h-auto">
+                <div class="box box-secondary box-sm shrink-0 *:h-auto *:w-12">
                     @include('elements.icon.question-mark')
                 </div>
                 <h2>Questions fréquentes sur le développement Laravel</h2>

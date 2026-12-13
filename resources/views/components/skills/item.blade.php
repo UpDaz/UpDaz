@@ -6,7 +6,7 @@
     @endif
     @isset($text)
         @if ($href)
-            <a href="{{ $href }}" class="underline">{{ $text }}</a>
+            <a href="{{ $href }}" class="btn btn-white btn-xs">{{ $text }}</a>
         @else
             <span>{{ $text }}</span>
         @endif

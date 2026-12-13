@@ -26,10 +26,10 @@
     };
 @endphp
 
-<div class="relative flex flex-col gap-5 p-6">
+<div class="card relative flex flex-col gap-5 p-6">
     <div class="flex items-start justify-between gap-4">
         <div class="flex items-center gap-3">
-            <div class="flex items-center justify-center size-10 shrink-0 bg-blue text-white text-sm font-semibold">
+            <div class="flex items-center justify-center size-10 shrink-0 rounded-md border-2 border-dark bg-blue text-white text-sm font-semibold">
                 {{ $initials }}
             </div>
             <div class="flex flex-col gap-1">
@@ -56,9 +56,4 @@
         @endif
     </div>
     <p class="text-white before:content-['«\00a0'] after:content-['\00a0»'] italic text-left">{{ $slot }}</p>
-
-    <div data-element="line-horizontal" class="absolute h-[1px] left-1/2 w-[110%] -translate-x-1/2 top-0 bg-gradient-to-r from-transparent via-gray to-transparent"></div>
-    <div data-element="line-horizontal" class="absolute h-[1px] left-1/2 w-[110%] -translate-x-1/2 bottom-0 bg-gradient-to-r from-transparent via-gray to-transparent"></div>
-    <div data-element="line-vertical" class="absolute w-[1px] top-1/2 h-[110%] -translate-y-1/2 left-0 bg-gradient-to-b from-transparent via-gray to-transparent"></div>
-    <div data-element="line-vertical" class="absolute w-[1px] top-1/2 h-[110%] -translate-y-1/2 right-0 bg-gradient-to-b from-transparent via-gray to-transparent"></div>
 </div>

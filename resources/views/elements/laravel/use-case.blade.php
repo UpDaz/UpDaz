@@ -9,19 +9,19 @@
 
         <div class="grid grid-cols-1 gap-8 text-center sm:grid-cols-3 lg:grid-cols-5">
             <x-reference style="flex items-center">
-                <dl class="flex flex-col items-center justify-center gap-2">
+                <dl class="box box-secondary w-full flex-col gap-2 self-stretch font-text">
                     <dt class="order-2">de la première réunion à la mise en ligne</dt>
                     <dd class="font-title text-yellow order-1 text-3xl font-bold">2 mois</dd>
                 </dl>
             </x-reference>
             <x-reference style="flex items-center">
-                <dl class="flex flex-col items-center justify-center gap-2">
+                <dl class="box box-secondary w-full flex-col gap-2 self-stretch font-text">
                     <dt class="order-2">enchérisseurs et acheteurs inscrits en ligne pour la vente</dt>
                     <dd class="font-title text-yellow order-1 text-3xl font-bold">≈ 30</dd>
                 </dl>
             </x-reference>
             <x-reference style="flex items-center">
-                <dl class="flex flex-col items-center justify-center gap-2">
+                <dl class="box box-secondary w-full flex-col gap-2 self-stretch font-text">
                     <dt class="order-2">lots mis en avant sur le site avant la vente</dt>
                     <dd class="font-title text-yellow order-1 text-3xl font-bold">12</dd>
                 </dl>
@@ -38,7 +38,6 @@
         <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
             <div class="flex flex-col gap-4">
                 <h3 class="text-lg text-yellow">Le besoin</h3>
-                <div data-element="line-horizontal" class="-translate-x-1/12 bg-linear-to-r via-gray h-px w-[75%] from-transparent to-transparent"></div>
                 <ul class="flex list-disc flex-col gap-2 pl-5">
                     <li>Être visible sur internet pour préparer la vente aux enchères</li>
                     <li>Un site capable d'évoluer avec l'activité</li>
@@ -48,7 +47,6 @@
             </div>
             <div class="flex flex-col gap-4">
                 <h3 class="text-lg text-yellow">La solution</h3>
-                <div data-element="line-horizontal" class="-translate-x-1/12 bg-linear-to-r via-gray h-px w-[75%] from-transparent to-transparent"></div>
                 <ul class="flex list-disc flex-col gap-2 pl-5">
                     <li>Un site sur mesure en stack TALL : Tailwind CSS, Alpine.js, Laravel et Livewire</li>
                     <li>La gestion des ventes aux enchères (lieu, horaires, informations pratiques) et des lots présentés</li>
@@ -58,7 +56,6 @@
             </div>
             <div class="flex flex-col gap-4">
                 <h3 class="text-lg text-yellow">Le suivi</h3>
-                <div data-element="line-horizontal" class="-translate-x-1/12 bg-linear-to-r via-gray h-px w-[75%] from-transparent to-transparent"></div>
                 <ul class="flex list-disc flex-col gap-2 pl-5">
                     <li>Maintenance et hébergement assurés depuis la mise en ligne</li>
                     <li>Ajout du suivi interne des lots réellement vendus</li>

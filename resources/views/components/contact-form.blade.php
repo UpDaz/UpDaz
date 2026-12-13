@@ -1,4 +1,4 @@
-<form x-data="contactForm" id="contact-form" method="POST" action="{{ route('contact') }}" @submit.prevent="submitForm()" class="flex flex-col gap-4 mb-4">
+<form x-data="contactForm" id="contact-form" method="POST" action="{{ route('contact') }}" @submit.prevent="submitForm()" class="mb-4 flex flex-col gap-4">
     @csrf
     @if (request('contact') === 'envoye')
         <p class="flex gap-4 text-lg" role="status">
@@ -9,33 +9,24 @@
         </p>
     @endif
     <div class="flex flex-col gap-1">
-        <label for="lastname" class="text-sm font-title">Nom*</label>
-        <input name="lastname"
-            class="w-full px-3 py-2 leading-tight border appearance-none text-blue placeholder-gray bg-white"
-            id="lastname" type="text" autocomplete="family-name" maxlength="100" required>
+        <label for="lastname" class="font-title text-sm">Nom<sup class="text-yellow">*</sup></label>
+        <input name="lastname" id="lastname" type="text" autocomplete="family-name" maxlength="100" required>
     </div>
     <div class="flex flex-col gap-1">
-        <label for="firstname" class="text-sm font-title">Prénom*</label>
-        <input name="firstname"
-            class="w-full px-3 py-2 leading-tight border appearance-none text-blue placeholder-gray bg-white"
-            id="firstname" type="text" autocomplete="given-name" maxlength="100" required>
+        <label for="firstname" class="font-title text-sm">Prénom<sup class="text-yellow">*</sup></label>
+        <input name="firstname" id="firstname" type="text" autocomplete="given-name" maxlength="100" required>
     </div>
     <div class="flex flex-col gap-1">
-        <label for="email" class="text-sm font-title">Email*</label>
-        <input name="email"
-            class="w-full px-3 py-2 leading-tight border appearance-none text-blue placeholder-gray bg-white"
-            id="email" type="email" autocomplete="email" maxlength="255" required>
+        <label for="email" class="font-title text-sm">Email<sup class="text-yellow">*</sup></label>
+        <input name="email" id="email" type="email" autocomplete="email" maxlength="255" required>
     </div>
     <div class="flex flex-col gap-1">
-        <label for="phone" class="text-sm font-title">Téléphone</label>
-        <input name="phone"
-            class="w-full px-3 py-2 leading-tight border appearance-none text-blue placeholder-gray bg-white"
-            id="phone" type="tel" autocomplete="tel" maxlength="30">
+        <label for="phone" class="font-title text-sm">Téléphone</label>
+        <input name="phone" id="phone" type="tel" autocomplete="tel" maxlength="30">
     </div>
     <div class="flex flex-col gap-1">
-        <label for="message" class="text-sm font-title">Message*</label>
-        <textarea name="message" id="message" cols="30" rows="10" maxlength="5000" required
-            class="w-full px-3 py-2 leading-tight border appearance-none text-blue placeholder-gray bg-white"></textarea>
+        <label for="message" class="font-title text-sm">Message<sup class="text-yellow">*</sup></label>
+        <textarea name="message" id="message" cols="30" rows="10" maxlength="5000" required></textarea>
     </div>
     <div class="absolute -left-[9999px]" aria-hidden="true">
         <label for="company">Ne pas remplir ce champ</label>
@@ -66,13 +57,12 @@
                 Certains champs sont invalides. Vérifiez votre adresse email et la longueur de votre message, puis renvoyez-le.
             </span>
             <span x-show="error === 'failed'" class="text-lg">
-                Votre message n'a pas pu être envoyé. Réessayez, ou écrivez-moi directement à <a
-                    href="mailto:matthieu@updaz.fr" title="email de contact UpDaz" class="underline">matthieu@updaz.fr</a>
+                Votre message n'a pas pu être envoyé. Réessayez, ou écrivez-moi directement à <a href="mailto:matthieu@updaz.fr" title="email de contact UpDaz" class="underline">matthieu@updaz.fr</a>
             </span>
         </p>
     </div>
     <p x-show="!submitting && !success" class="text-xs text-white/75">
-        * Champs requis
+        <sup class="text-yellow">*</sup> Champs requis
     </p>
 </form>
 

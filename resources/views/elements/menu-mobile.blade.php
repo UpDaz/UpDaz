@@ -1,36 +1,31 @@
 <div class="lg:hidden" @keydown.escape.window="openMobileMenu && closeMobileMenu()">
-    <button x-ref="mobileMenuOpenButton" @click.prevent="toggleMobileMenu()" aria-label="Ouvrir le menu" type="button"
-        class="-m-2.5 inline-flex items-center p-2.5 text-sm text-white" aria-controls="mobile-menu" :aria-expanded="openMobileMenu.toString()">
-        <span class="*:w-full">
+    <button x-ref="mobileMenuOpenButton" @click.prevent="toggleMobileMenu()" aria-label="Ouvrir le menu" type="button" class="-m-2.5 inline-flex items-center p-2.5 text-sm text-white" aria-controls="mobile-menu" :aria-expanded="openMobileMenu.toString()">
+        <span class="btn btn-secondary btn-xs *:w-full">
             @include('elements.icon.plus')
         </span>
     </button>
-    <div x-bind:class="openMobileMenu ? 'translate-x-0! opacity-100!' : ''"
-        class="fixed top-0 left-0 z-50 w-screen h-screen overflow-y-scroll overscroll-contain translate-x-full transition-transform duration-300 ease-out-expo motion-reduce:translate-x-0 motion-reduce:opacity-0 motion-reduce:transition-opacity motion-reduce:duration-200 bg-linear-to-br from-blue to-blue-dark lg:bg-none"
-        id="mobile-menu" @keydown.tab="trapMobileMenuFocus($event)" :inert="!openMobileMenu" role="dialog" aria-modal="true" aria-label="Menu">
-        <div class="relative flex flex-col gap-8 h-full">
-            <div class="container mx-auto border-b border-gray py-4 ">
+    <div x-bind:class="openMobileMenu ? 'translate-x-0! opacity-100!' : ''" class="ease-out-expo bg-linear-to-br from-blue to-blue-dark fixed left-0 top-0 z-50 h-screen w-screen translate-x-full overflow-y-scroll overscroll-contain transition-transform duration-300 motion-reduce:translate-x-0 motion-reduce:opacity-0 motion-reduce:transition-opacity motion-reduce:duration-200 lg:bg-none" id="mobile-menu" @keydown.tab="trapMobileMenuFocus($event)" :inert="!openMobileMenu" role="dialog" aria-modal="true" aria-label="Menu">
+        <div class="relative flex h-full flex-col gap-8">
+            <div class="border-gray container mx-auto py-4">
                 <div class="flex flex-wrap items-center justify-between">
                     <a href="{{ route('home') }}" class="flex items-center" title="UpDaz">
-                        <img src="{{ asset('img/logo.svg') }}" class="w-auto h-8" width="100" height="32"
-                            alt="UpDaz Logo" title="UpDaz" />
+                        <img src="{{ asset('img/logo.svg') }}" class="h-8 w-auto" width="100" height="32" alt="UpDaz Logo" title="UpDaz" />
                     </a>
-                    <button x-ref="mobileMenuCloseButton" @click.prevent="closeMobileMenu()" type="button" aria-label="Fermer le menu"
-                        class="-m-2.5 p-2.5 text-sm text-white" aria-controls="mobile-menu">
-                        @include('elements.icon.close')
+                    <button x-ref="mobileMenuCloseButton" @click.prevent="closeMobileMenu()" type="button" aria-label="Fermer le menu" class="-m-2.5 p-2.5 text-sm text-white" aria-controls="mobile-menu">
+                        <span class="btn btn-secondary btn-xs *:w-full">
+                            @include('elements.icon.close')
+                        </span>
                     </button>
                 </div>
             </div>
-            <ul class="flex flex-col items-stretch gap-8 px-16 text-lg text-center justify-stretch h-2/3">
+            <ul class="flex h-2/3 flex-wrap items-stretch justify-stretch gap-8 px-16 text-center text-lg">
                 <li>
-                    <x-button.secondary href="{{ route('home') }}#presentation"
-                        @click.prevent="scrollToTarget('#presentation')" title="Présentation">
+                    <x-button.secondary href="{{ route('home') }}#presentation" @click.prevent="scrollToTarget('#presentation')" title="Présentation">
                         À propos
                     </x-button.secondary>
                 </li>
                 <li>
-                    <x-button.secondary href="{{ route('home') }}#competences"
-                        @click.prevent="scrollToTarget('#competences')" title="Mes competences">
+                    <x-button.secondary href="{{ route('home') }}#competences" @click.prevent="scrollToTarget('#competences')" title="Mes competences">
                         Compétences
                     </x-button.secondary>
                 </li>
@@ -69,23 +64,9 @@
                         J'ai un projet
                     </x-button.primary>
                 </li>
-                <li>
-                    <div class="flex justify-center gap-10 my-4 align-middle md:hidden">
-                        <a href="https://fr.linkedin.com/in/matthieu-dazord" target="_blank" title="Linkedin"
-                            class="block text-white md:p-0 hover:underline">
-                            <img src="{{ asset('img/logos/white/linkedin.svg') }}" width="30" height="30"
-                                alt="Logo Linkedin" title="Linkedin" class="mx-auto">
-                        </a>
-                        <a href="https://github.com/UpDaz" target="_blank" title="Github"
-                            class="block text-white md:p-0 hover:underline">
-                            <img src="{{ asset('img/logos/white/github.svg') }}" width="30" height="30"
-                                alt="Logo Github" title="GIthub" class="mx-auto">
-                        </a>
-                    </div>
-                </li>
             </ul>
-            <div class="absolute top-0 left-0 w-2 h-full md:w-4 background"></div>
-            <div class="absolute top-0 right-0 w-2 h-full md:w-4 background"></div>
+            <div class="background absolute left-0 top-0 h-full w-2 md:w-4"></div>
+            <div class="background absolute right-0 top-0 h-full w-2 md:w-4"></div>
         </div>
     </div>
 </div>

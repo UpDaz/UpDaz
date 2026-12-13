@@ -1,6 +1,6 @@
 <section>
     <div class="relative flex items-center justify-center py-16 pb-8 lg:min-h-[80vh] lg:pt-8">
-        <div class="container mx-auto flex flex-col items-center gap-20 md:flex-row">
+        <div class="container mx-auto flex flex-col items-center gap-16 md:flex-row">
             <div class="flex flex-col gap-12 lg:w-1/2 md:items-start md:text-left lg:grow">
                 <h1 class="font-title text-4xl font-bold text-white xl:text-5xl">
                     Développeur Laravel à <span class="whitespace-nowrap">Bordeaux :</span> applications web sur mesure

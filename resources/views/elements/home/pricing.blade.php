@@ -1,7 +1,7 @@
 <section id="offres" class="pt-24 -mt-24">
     <div class="container !px-0 flex flex-col gap-8 mx-auto md:gap-16">
         <h2 class="w-full mx-auto text-3xl text-center sm:text-4xl">Une offre adaptée pour<br/><span class="text-yellow">chaque projet</span></h2>
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 lg:gap-16">
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             <x-price>
                 <x-slot:title>
                     <h3 class="text-white text-md font-text font-light">Site web</h3>
@@ -47,6 +47,7 @@
                 </x-price>
             </div>
 
+            <div class="md:order-2 lg:order-3">
             <x-price>
                 <x-slot:title>
                     <h3 class="text-white font-text font-light">Site</h3>
@@ -68,6 +69,7 @@
                     </x-button.secondary>
                 </div>
             </x-price>
+        </div>
         </div>
     </div>
 </section>

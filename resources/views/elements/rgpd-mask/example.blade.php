@@ -3,8 +3,7 @@
         <span class="text-xs text-gray">Votre prompt</span>
         <p>
             Rédige une réponse à <span class="text-yellow">Claire Martin</span>
-            (<span class="text-yellow">claire.martin@exemple.fr</span>, <span class="text-yellow">06 12 34 56
-                78</span>) au sujet de sa facture.
+            (<span class="text-yellow">claire.martin@exemple.fr</span>, <span class="text-yellow text-nowrap">06 12 34 56 78</span>) au sujet de sa facture.
         </p>
     </div>
     <div class="flex flex-col gap-2 box box-secondary items-start text-left">

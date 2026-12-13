@@ -123,6 +123,7 @@ button {
     }
 
     .box {
+        @apply py-4! m-0;
         border-color: transparent;
     }
 

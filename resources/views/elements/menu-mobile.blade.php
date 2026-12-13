@@ -4,7 +4,7 @@
             @include('elements.icon.plus')
         </span>
     </button>
-    <div x-bind:class="openMobileMenu ? 'translate-x-0! opacity-100!' : ''" class="ease-out-expo bg-linear-to-br from-blue to-blue-dark fixed left-0 top-0 z-50 h-screen w-screen translate-x-full overflow-y-scroll overscroll-contain transition-transform duration-300 motion-reduce:translate-x-0 motion-reduce:opacity-0 motion-reduce:transition-opacity motion-reduce:duration-200 lg:bg-none" id="mobile-menu" @keydown.tab="trapMobileMenuFocus($event)" :inert="!openMobileMenu" role="dialog" aria-modal="true" aria-label="Menu">
+    <div x-bind:class="openMobileMenu ? 'translate-x-0! opacity-100!' : ''" class="ease-out-expo bg-linear-to-br from-blue to-blue-dark fixed left-0 top-0 z-50 h-dvh w-screen translate-x-full overflow-y-scroll overscroll-contain transition-transform duration-300 motion-reduce:translate-x-0 motion-reduce:opacity-0 motion-reduce:transition-opacity motion-reduce:duration-200 lg:bg-none" id="mobile-menu" @keydown.tab="trapMobileMenuFocus($event)" :inert="!openMobileMenu" role="dialog" aria-modal="true" aria-label="Menu">
         <div class="relative flex flex-col gap-8 pb-8">
             <div class="border-gray container mx-auto py-4">
                 <div class="flex flex-wrap items-center justify-between">
@@ -18,7 +18,7 @@
                     </button>
                 </div>
             </div>
-            <ul class="flex h-2/3 flex-wrap items-stretch justify-stretch gap-8 px-16 text-center text-lg">
+            <ul class="flex flex-wrap items-stretch justify-stretch px-7 gap-4 md:gap-8 md:px-16 text-center text-lg">
                 <li>
                     <x-button.secondary href="{{ route('home') }}#presentation" @click.prevent="scrollToTarget('#presentation')" title="Présentation">
                         À propos

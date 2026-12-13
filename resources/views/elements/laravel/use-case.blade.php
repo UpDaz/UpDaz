@@ -1,6 +1,6 @@
 <section id="etude-de-cas" class="-mt-24 pt-24">
     <div class="container mx-auto flex flex-col gap-8 md:gap-16">
-        <div class="flex flex-col gap-4 text-center">
+        <div class="flex flex-col gap-4 md:text-center">
             <h2>Étude de cas :<br />maison de ventes aux enchères <span class="text-yellow">Solart</span></h2>
             <p>
                 Une maison de ventes aux enchères bordelaise, dirigée par David, commissaire-priseur, nécessitait un site et une présence en ligne pour organiser sa première vente aux enchères.

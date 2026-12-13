@@ -22,7 +22,7 @@
 <section id="tarifs" class="-mt-24 pt-24">
     <div class="container mx-auto flex flex-col gap-8 md:gap-16">
         <div class="flex flex-col items-center gap-8 text-center">
-            <div class="flex items-center justify-center gap-8">
+            <div class="flex flex-col items-start md:flex-row md:items-center justify-center gap-8">
                 <div class="box box-secondary box-sm shrink-0 *:h-auto *:w-12">
                     @include('elements.icon.hand-tag')
                 </div>

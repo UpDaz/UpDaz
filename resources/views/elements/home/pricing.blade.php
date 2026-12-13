@@ -1,11 +1,11 @@
-<section id="offres" class="pt-24 -mt-24">
-    <div class="container !px-0 flex flex-col gap-8 mx-auto md:gap-16">
-        <h2 class="w-full mx-auto text-3xl text-center sm:text-4xl">Une offre adaptée pour<br/><span class="text-yellow">chaque projet</span></h2>
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+<section id="offres" class="-mt-24 pt-24">
+    <div class="container mx-auto flex flex-col gap-8 !px-0 md:gap-16">
+        <h2 class="mx-auto w-full text-left md:text-center text-3xl sm:text-4xl pl-8 md:pl-0">Une offre pour <span class="text-yellow">chaque projet</span></h2>
+        <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             <x-price>
                 <x-slot:title>
-                    <h3 class="text-white text-md font-text font-light">Site web</h3>
-                    <h4 class="pb-4 mb-4 text-4xl leading-none text-yellow">
+                    <h3 class="text-md font-text font-light text-white">Site web</h3>
+                    <h4 class="text-yellow mb-4 pb-4 text-4xl leading-none">
                         <span>CMS</span>
                     </h4>
                 </x-slot:title>
@@ -23,53 +23,55 @@
                 </div>
             </x-price>
 
-            <div class="card relative mb-2 md:order-3 lg:order-2 md:col-span-2 lg:col-span-1">
-                <x-price>
-                    <x-slot:title>
-                        <h3 class="text-white text-md font-text font-light">Application web</h3>
-                        <h4 class="pb-4 mb-4 text-4xl leading-none text-yellow">
-                            <span>sur mesure</span>
-                        </h4>
-                    </x-slot:title>
-                    <div class="flex flex-col gap-2">
-                        <x-skills.item text="Digitalisation de vos processus métier" />
-                        <x-skills.item text="Architecture robuste et sécurisée" />
-                        <x-skills.item text="Performances accrues" />
-                        <x-skills.item text="Scalable - Montée en puissance" />
-                        <x-skills.item text="Écosystème poussé" />
-                        <x-skills.item text="Mises à jour régulières de la technologie" />
-                    </div>
-                    <div class="mt-8">
-                        <x-button.primary href="{{ route('laravel') }}" title="Développement d’application Laravel à Bordeaux">
-                            Découvrir<span class="sr-only"> le développement d’applications web sur mesure</span>
-                        </x-button.primary>
-                    </div>
-                </x-price>
+            <div class="px-8 md:p-0 mb-2 md:order-3 md:col-span-2 lg:order-2 lg:col-span-1">
+                <div class="card relative">
+                    <x-price>
+                        <x-slot:title>
+                            <h3 class="text-md font-text font-light text-white">Application web</h3>
+                            <h4 class="text-yellow mb-4 pb-4 text-4xl leading-none">
+                                <span>sur mesure</span>
+                            </h4>
+                        </x-slot:title>
+                        <div class="flex flex-col gap-2">
+                            <x-skills.item text="Digitalisation de vos processus métier" />
+                            <x-skills.item text="Architecture robuste et sécurisée" />
+                            <x-skills.item text="Performances accrues" />
+                            <x-skills.item text="Scalable - Montée en puissance" />
+                            <x-skills.item text="Écosystème poussé" />
+                            <x-skills.item text="Mises à jour régulières de la technologie" />
+                        </div>
+                        <div class="mt-8">
+                            <x-button.primary href="{{ route('laravel') }}" title="Développement d’application Laravel à Bordeaux">
+                                Découvrir<span class="sr-only"> le développement d’applications web sur mesure</span>
+                            </x-button.primary>
+                        </div>
+                    </x-price>
+                </div>
             </div>
 
             <div class="md:order-2 lg:order-3">
-            <x-price>
-                <x-slot:title>
-                    <h3 class="text-white font-text font-light">Site</h3>
-                    <h4 class="pb-4 mb-4 text-4xl leading-none text-yellow">
-                        <span>e-commerce</span>
-                    </h4>
-                </x-slot:title>
-                <div class="flex flex-col gap-2">
-                    <x-skills.item text="Tout ce qu'intègre une application web sur mesure" />
-                    <x-skills.item text="Application sur mesure e-commerce grâce à l'extension LunarPHP" />
-                    <x-skills.item text="Gestion des produits et des commandes via un panneau d'administration" />
-                    <x-skills.item text="Tunnel de commande optimisé pour convertir le visiteur en client" />
-                    <x-skills.item text="Aucun frais de transaction sur les ventes" />
-                    <x-skills.item text="Interface d'administration personnalisable" />
-                </div>
-                <div class="mt-8">
-                    <x-button.secondary href="{{ route('ecommerce') }}" title="Création de site e-commerce sur mesure">
-                        En savoir plus<span class="sr-only"> sur les sites e-commerce sur mesure</span>
-                    </x-button.secondary>
-                </div>
-            </x-price>
-        </div>
+                <x-price>
+                    <x-slot:title>
+                        <h3 class="font-text font-light text-white">Site</h3>
+                        <h4 class="text-yellow mb-4 pb-4 text-4xl leading-none">
+                            <span>e-commerce</span>
+                        </h4>
+                    </x-slot:title>
+                    <div class="flex flex-col gap-2">
+                        <x-skills.item text="Tout ce qu'intègre une application web sur mesure" />
+                        <x-skills.item text="Application sur mesure e-commerce grâce à l'extension LunarPHP" />
+                        <x-skills.item text="Gestion des produits et des commandes via un panneau d'administration" />
+                        <x-skills.item text="Tunnel de commande optimisé pour convertir le visiteur en client" />
+                        <x-skills.item text="Aucun frais de transaction sur les ventes" />
+                        <x-skills.item text="Interface d'administration personnalisable" />
+                    </div>
+                    <div class="mt-8">
+                        <x-button.secondary href="{{ route('ecommerce') }}" title="Création de site e-commerce sur mesure">
+                            En savoir plus<span class="sr-only"> sur les sites e-commerce sur mesure</span>
+                        </x-button.secondary>
+                    </div>
+                </x-price>
+            </div>
         </div>
     </div>
 </section>

@@ -118,7 +118,7 @@ button {
 
         &:is(.btn-xs, .box-xs) {
             --btn-offset: 2px;
-            @apply px-2 py-1 text-xs;
+            @apply px-2 py-1 text-sm sm:text-xs;
         }
     }
 

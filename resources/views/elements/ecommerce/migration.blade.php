@@ -2,7 +2,7 @@
     <div class="container mx-auto flex flex-col">
         <div class="flex flex-col items-center gap-8 sm:flex-row sm:items-start md:gap-16">
             <div class="border-gray mt-8 sm:border-r pt-8 sm:pr-8 sm:text-left md:pt-16 md:pr-16">
-                <div class="flex items-center gap-8">
+                <div class="flex flex-col items-start md:flex-row md:items-center gap-8">
                     <div class="box box-secondary box-sm shrink-0 *:h-auto *:w-12">
                         @include('elements.icon.window-cloud')
                     </div>

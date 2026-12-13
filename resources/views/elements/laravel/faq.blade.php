@@ -30,7 +30,7 @@
 <section id="faq" class="pt-24 -mt-24">
     <div class="container mx-auto">
         <div class="flex flex-col w-full max-w-4xl gap-8 mx-auto mb-8 md:gap-16 md:mb-16">
-            <div class="flex items-center justify-center gap-8">
+            <div class="flex flex-col items-start md:flex-row md:items-center justify-center gap-8">
                 <div class="box box-secondary box-sm shrink-0 *:h-auto *:w-12">
                     @include('elements.icon.question-mark')
                 </div>

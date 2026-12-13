@@ -1,7 +1,7 @@
 <section id="confiance" class="-mt-24 pt-24">
     <div class="container mx-auto">
         <div class="flex flex-col gap-8 border-gray sm:border-r-4 sm:py-8 sm:pr-8 sm:text-left md:py-16 md:pr-16">
-            <div class="flex items-center gap-8">
+            <div class="flex flex-col items-start md:flex-row md:items-center gap-8">
                 <div class="box box-secondary box-sm shrink-0 *:h-auto *:w-12">
                     @include('elements.icon.fingerprint')
                 </div>

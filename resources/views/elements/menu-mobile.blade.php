@@ -5,7 +5,7 @@
         </span>
     </button>
     <div x-bind:class="openMobileMenu ? 'translate-x-0! opacity-100!' : ''" class="ease-out-expo bg-linear-to-br from-blue to-blue-dark fixed left-0 top-0 z-50 h-screen w-screen translate-x-full overflow-y-scroll overscroll-contain transition-transform duration-300 motion-reduce:translate-x-0 motion-reduce:opacity-0 motion-reduce:transition-opacity motion-reduce:duration-200 lg:bg-none" id="mobile-menu" @keydown.tab="trapMobileMenuFocus($event)" :inert="!openMobileMenu" role="dialog" aria-modal="true" aria-label="Menu">
-        <div class="relative flex h-full flex-col gap-8">
+        <div class="relative flex flex-col gap-8 pb-8">
             <div class="border-gray container mx-auto py-4">
                 <div class="flex flex-wrap items-center justify-between">
                     <a href="{{ route('home') }}" class="flex items-center" title="UpDaz">
@@ -30,7 +30,7 @@
                     </x-button.secondary>
                 </li>
                 <li>
-                    <x-button.secondary href="{{ route('home') }}#references" title="Mes Références">
+                    <x-button.secondary href="{{ route('home') }}#references" @click.prevent="scrollToTarget('#references')" title="Mes Références">
                         Références
                     </x-button.secondary>
                 </li>
@@ -60,7 +60,7 @@
                     </x-button.secondary>
                 </li>
                 <li>
-                    <x-button.primary href="{{ route('home') }}#contact" title="Me contacter">
+                    <x-button.primary href="{{ route('home') }}#contact" @click.prevent="scrollToTarget('#contact')" title="Me contacter">
                         J'ai un projet
                     </x-button.primary>
                 </li>

@@ -1,8 +1,8 @@
 <section id="accompagnement" class="pt-24 -mt-24">
     <div class="container flex flex-col gap-8 mx-auto md:gap-16">
-        <h2 class="text-3xl text-center sm:text-4xl">Mon accompagnement,<br/>pour votre <span class="text-yellow">application Laravel</span></h2>
-        <p class="text-center">Laravel est un outil puissant mais obtenir un résultat professionnel demande méthode et expertise.<br/>En tant que développeur Laravel à Bordeaux, <span class="text-nowrap">je vous aide à :</span></p>
-        <div class="grid grid-cols-1 md:gap-x-8 md:gap-y-16 md:grid-cols-3">
+        <h2 class="text-3xl md:text-center sm:text-4xl">Mon accompagnement,<br/>pour votre <span class="text-yellow">application Laravel</span></h2>
+        <p class="md:text-center">Laravel est un outil puissant mais obtenir un résultat professionnel demande méthode et expertise.<br/>En tant que développeur Laravel à Bordeaux, <span class="text-nowrap">je vous aide à :</span></p>
+        <div class="grid grid-cols-1 gap-4 md:gap-x-8 md:gap-y-16 md:grid-cols-3">
 
             <x-skills.box>
                 <x-slot:icon>

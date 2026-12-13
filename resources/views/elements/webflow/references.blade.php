@@ -1,6 +1,6 @@
 <section id="references" class="pt-24 -mt-24">
     <div class="container flex flex-col gap-16 mx-auto">
-        <div class="flex items-center justify-center gap-4 sm:gap-8">
+        <div class="flex flex-col items-start md:flex-row md:items-center justify-center gap-4 sm:gap-8">
             <div class="box box-secondary box-sm shrink-0 *:h-auto *:w-12">
                 @include('elements.icon.users-check')
             </div>

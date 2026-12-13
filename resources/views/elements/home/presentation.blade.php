@@ -1,7 +1,7 @@
 <section id="presentation" class="-mt-24 pt-24">
     <div class="container mx-auto flex flex-col">
         <div class="mt-12 flex flex-col items-center gap-12 lg:flex-row lg:items-start md:gap-16">
-            <div class="lg:w-100 top-24 inline-flex items-center justify-center rounded-full lg:sticky lg:flex-col gap-12">
+            <div class="lg:w-100 top-24 inline-flex items-center justify-center rounded-full lg:sticky flex-col gap-12">
                 <div class="relative overflow-hidden rounded-md border-2 border-dark">
                     @include('elements.html.webp-image', [
                         'source' => asset('img/profile.jpg'),
@@ -12,7 +12,7 @@
                         'title' => 'Matthieu DAZORD',
                     ])
                 </div>
-                <ul class="flex w-full flex-wrap items-center justify-center gap-16 sm:justify-start md:w-auto md:gap-4" aria-label="Profils de Matthieu DAZORD">
+                <ul class="flex w-full flex-wrap items-center justify-center gap-8 sm:justify-start md:w-auto md:gap-4" aria-label="Profils de Matthieu DAZORD">
                     <li>
                         <a href="https://fr.linkedin.com/in/matthieu-dazord" target="_blank" rel="me noopener" class="btn btn-secondary btn-sm" title="Profil LinkedIn de Matthieu DAZORD">
                             <img src="{{ asset('img/logos/white/linkedin.svg') }}" width="24" height="24" alt="" loading="lazy">
@@ -31,7 +31,7 @@
                 </ul>
             </div>
             <div class="sm:mt-0 sm:pb-8 sm:pl-8 sm:text-left md:pb-16 lg:pl-16">
-                <div class="flex flex-row items-center justify-center gap-8 lg:justify-start">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-center gap-8 lg:justify-start">
                     <div class="box box-secondary box-sm shrink-0 *:h-auto *:w-12 *:rotate-45">
                         @include('elements.icon.hand-check')
                     </div>

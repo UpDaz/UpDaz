@@ -1,8 +1,8 @@
 <section id="pourquoi-sur-mesure" class="-mt-24 pt-24">
     <div class="container mx-auto">
-        <div class="flex flex-col-reverse gap-16 sm:flex-row sm:gap-0">
-            <div class="border-gray flex flex-col items-start justify-start gap-8 sm:w-3/4 sm:border-r sm:border-t-0 sm:py-8 sm:pr-8 sm:text-left md:py-16 md:pr-16">
-                <div class="flex items-center gap-8">
+        <div class="mt-10 flex flex-col items-center gap-8 sm:flex-row sm:items-start md:gap-16">
+            <div class="border-gray flex flex-col items-start justify-start gap-8 sm:w-3/4 sm:border-r-2 sm:border-t-0 sm:p-8 sm:pr-8 sm:text-left md:py-16 md:pr-16">
+                <div class="flex flex-col items-start md:flex-row md:items-center gap-8">
                     <div class="box box-secondary box-sm shrink-0 *:h-auto *:w-12">
                         @include('elements.icon.check-list')
                     </div>

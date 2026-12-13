@@ -2,7 +2,7 @@
     <div class="container flex flex-col mx-auto">
         <div class="flex flex-col items-center gap-8 mt-10 md:gap-16 sm:flex-row sm:items-start">
             <div class="border-b border-gray sm:pl-8 sm:pb-8 md:pl-16 md:pb-16 sm:border-l sm:mt-0 sm:text-left">
-                <div class="flex items-center gap-8">
+                <div class="flex flex-col items-start md:flex-row md:items-center gap-8">
                     <div class="box box-secondary box-sm shrink-0 *:h-auto *:w-12">
                         @include('elements.icon.question-mark')
                     </div>

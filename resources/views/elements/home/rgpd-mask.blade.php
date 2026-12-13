@@ -1,6 +1,6 @@
 <section id="rgpd-mask" class="-mt-24 pt-24">
     <div class="container mx-auto flex flex-col gap-12">
-        <div class="flex items-center gap-8">
+        <div class="flex flex-col items-start md:items-center gap-8">
             <div class="box box-secondary box-sm shrink-0 *:h-auto *:w-12">
                 <img src="{{ asset('img/logos/rgpd-mask-symbol.svg') }}" alt="Logo RGPD Mask" />
             </div>
@@ -17,7 +17,7 @@
                     <x-skills.item text="16 fournisseurs d’IA pris en charge dont OpenAI, Anthropic, Mistral, etc" />
                     <x-skills.item text="Hébergé à Bordeaux, offre gratuite sans carte bancaire" />
                 </div>
-                <div class="*:inline-block *:!w-auto flex gap-4">
+                <div class="*:inline-block *:!w-auto flex flex-col md:flex-row gap-4">
                     <x-button.secondary href="{{ route('rgpdMask') }}" title="En savoir plus sur RGPD Mask">
                         En savoir plus
                     </x-button.secondary>

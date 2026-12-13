@@ -1,6 +1,6 @@
 <section id="etude-de-cas" class="-mt-24 pt-24">
     <div class="container mx-auto flex flex-col gap-8 md:gap-16">
-        <div class="flex flex-col gap-4 text-center">
+        <div class="flex flex-col gap-4 md:text-center">
             <h2>Étude de cas :<br />la boutique en ligne <span class="text-yellow">PadelReference</span></h2>
             <p>
                 <a href="https://www.padelreference.com/fr/" target="_blank" class="btn btn-white btn-xs" title="PadelReference">PadelReference</a>,

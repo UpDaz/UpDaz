@@ -3,7 +3,7 @@
         <div class="flex flex-col-reverse gap-16 sm:gap-0 sm:flex-row ">
             <div
                 class="flex flex-col items-start justify-start gap-8 border-gray sm:w-3/4 sm:pr-8 sm:py-8 md:pr-16 md:py-16 sm:border-r sm:border-t-0 sm:text-left">
-                <div class="flex items-center gap-8">
+                <div class="flex flex-col items-start md:flex-row md:items-center gap-8">
                     <div class="box box-secondary box-sm shrink-0 *:h-auto *:w-12">
                         @include('elements.icon.check-list')
                     </div>
@@ -16,7 +16,7 @@
                     visuelle intuitive permet de concevoir des designs sur mesure, tout en profitant de performances
                     dignes des meilleurs CMS.
                 </p>
-                <div class="flex items-center gap-8">
+                <div class="flex flex-col items-start md:flex-row md:items-center gap-8">
                     <div class="box box-secondary box-sm shrink-0 *:h-auto *:w-12">
                         @include('elements.icon.www')
                     </div>

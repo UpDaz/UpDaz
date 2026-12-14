@@ -1,17 +1,20 @@
-<nav id="menu" x-data="menu" x-init="manageMenuDisplay();" class="sticky top-0 z-50 w-full py-4 transition-[translate,background-color] duration-300 ease-out-expo motion-reduce:transition-none md:py-6"
-    :class="displayMenu ? (windowScrollY > 0 ? 'bg-blue-dark shadow-md' : '') : 'md:-translate-y-full bg-blue'"
-    @scroll.window="manageMenuDisplay();">
-    <div class="container mx-auto">
-        <div class="flex flex-wrap items-center justify-between">
-            <a href="{{ route('home') }}" class="flex items-center" title="UpDaz">
-                <img src="{{ asset('img/logo.svg') }}" class="w-auto h-8" width="100" height="32"
-                    alt="UpDaz Logo" title="UpDaz" />
-            </a>
-            @include('elements.menu-mobile')
-            @include('elements.menu-desktop')
+<div x-data="menu" x-init="manageMenuDisplay();" class="ease-out-expo sticky top-0 z-50 w-full transition-[translate] duration-300 motion-reduce:transition-none" :class="displayMenu ? '' : '-translate-y-[calc(100%-2.5rem)]'" @scroll.window="manageMenuDisplay();" x-cloak>
+    <nav id="menu" class="ease-out-expo mx-2 py-4 transition-[background-color] duration-300 motion-reduce:transition-none md:mx-4 md:py-6" :class="displayMenu ? (windowScrollY > 0 ? 'bg-blue-dark border-b border-dark' : 'bg-blue') : ''" x-cloak>
+        <div class="container mx-auto">
+            <div class="flex flex-wrap items-center justify-between">
+                <a href="{{ route('home') }}" class="flex items-center" title="UpDaz">
+                    <img src="{{ asset('img/logo.svg') }}" class="h-8 w-auto" width="100" height="32" alt="UpDaz Logo" title="UpDaz" />
+                </a>
+                @include('elements.menu-mobile')
+                @include('elements.menu-desktop')
+            </div>
         </div>
-    </div>
-</nav>
+    </nav>
+    <a href="https://www.rgpd-mask.fr/" target="_blank" rel="noopener" class="bg-blue-dark mx-2 flex h-10 items-center justify-center gap-2 border-white/10 px-4 text-xs font-medium text-white hover:underline md:mx-4 md:text-sm" :class="displayMenu ? (windowScrollY > 0 ? 'shadow-md' : '') : ''" x-cloak>
+        <span class="text-yellow font-semibold">Nouveau :</span> <span class="hidden md:inline-block">protégez vos données personnelles avec</span> RGPD Mask <span class="btn btn-white btn-xs text-dark">@include('elements.icon.arrow-right')</span>
+        <span class="sr-only">(nouvel onglet)</span>
+    </a>
+</div>
 
 <script type="text/javascript">
     document.addEventListener('alpine:init', () => {
@@ -47,7 +50,7 @@
                     return;
                 }
 
-                if (! event.shiftKey && document.activeElement === lastElement) {
+                if (!event.shiftKey && document.activeElement === lastElement) {
                     event.preventDefault();
                     firstElement.focus();
                 }

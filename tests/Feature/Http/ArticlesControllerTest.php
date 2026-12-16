@@ -133,6 +133,41 @@ class ArticlesControllerTest extends TestCase
         );
     }
 
+    public function testArticlePageShowsAndDeclaresItsLastUpdate(): void
+    {
+        $category = Category::factory()->create();
+
+        $article = Article::factory()->create([
+            'category_id' => $category->id,
+            'is_published' => true,
+            'published_at' => '2026-09-30 08:00:00',
+        ]);
+        Article::query()->whereKey($article->id)->update(['content_updated_at' => '2026-12-16 14:30:00']);
+
+        $response = $this->get(route('article', ['categorySlug' => $category->slug, 'slug' => $article->slug]));
+
+        $response->assertOk()
+            ->assertSeeText('Le 30/09/2026, mis à jour le 16/12/2026, par')
+            ->assertSee('<meta property="article:modified_time" content="' . $article->refresh()->content_updated_at->toIso8601String() . '" />', escape: false)
+            ->assertSee('"dateModified": "' . $article->content_updated_at->toIso8601String() . '"', escape: false);
+    }
+
+    public function testArticlePageHidesTheUpdateMadeOnThePublicationDay(): void
+    {
+        $category = Category::factory()->create();
+
+        $article = Article::factory()->create([
+            'category_id' => $category->id,
+            'is_published' => true,
+            'published_at' => '2026-09-30 08:00:00',
+        ]);
+        Article::query()->whereKey($article->id)->update(['content_updated_at' => '2026-09-30 18:00:00']);
+
+        $this->get(route('article', ['categorySlug' => $category->slug, 'slug' => $article->slug]))
+            ->assertOk()
+            ->assertDontSeeText('mis à jour');
+    }
+
     public function testRelatedArticlesOnlyListReadableArticles(): void
     {
         $category = Category::factory()->create();

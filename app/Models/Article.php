@@ -53,6 +53,7 @@ class Article extends Model
         'content' => CastMarkdown::class,
         'is_published' => 'boolean',
         'published_at' => 'datetime',
+        'content_updated_at' => 'datetime',
         'tags' => 'array',
         'generated_by_agent' => 'boolean',
         'ai_review' => 'array',
@@ -127,6 +128,36 @@ class Article extends Model
         }
 
         return route('article', ['categorySlug' => $category->slug, 'slug' => $slug], false);
+    }
+
+    /**
+     * What readers see changing, unlike updated_at, which an AI review or
+     * a category change also moves.
+     */
+    public const PUBLIC_CONTENT_FIELDS = ['title', 'catch_phrase', 'content'];
+
+    /**
+     * The date given to readers and search engines as the last update.
+     */
+    public function lastModifiedAt(): ?Carbon
+    {
+        if ($this->content_updated_at === null) {
+            return $this->published_at;
+        }
+
+        return $this->content_updated_at->max($this->published_at);
+    }
+
+    /**
+     * Updated on a later day than its publication: worth showing.
+     */
+    public function wasUpdatedAfterPublication(): bool
+    {
+        if ($this->content_updated_at === null) {
+            return false;
+        }
+
+        return $this->content_updated_at->isAfter($this->published_at->copy()->endOfDay());
     }
 
     public function wasReadable(): bool

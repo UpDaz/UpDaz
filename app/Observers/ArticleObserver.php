@@ -13,6 +13,23 @@ class ArticleObserver
         $this->regenerateSitemapIfPublished($article);
     }
 
+    /**
+     * Only an edit readers can see, once the article is online, counts as
+     * an update.
+     */
+    public function updating(Article $article): void
+    {
+        if (! $article->wasReadable()) {
+            return;
+        }
+
+        if (! $article->isDirty(Article::PUBLIC_CONTENT_FIELDS)) {
+            return;
+        }
+
+        $article->content_updated_at = now();
+    }
+
     public function updated(Article $article): void
     {
         $previousPath = $article->publicPath(original: true);
@@ -24,7 +41,7 @@ class ArticleObserver
             Redirect::register($previousPath, $currentPath);
         }
 
-        if (! $article->wasChanged('is_published') && ! $hasMoved) {
+        if (! $article->wasChanged(['is_published', 'content_updated_at']) && ! $hasMoved) {
             return;
         }
 

@@ -105,7 +105,7 @@ class GenerateSitemap extends Command
                     ->setPriority(0.5)
                     ->setChangeFrequency(Url::CHANGE_FREQUENCY_MONTHLY);
 
-                $lastModified = $article->updated_at ?? $article->published_at;
+                $lastModified = $article->lastModifiedAt();
 
                 if ($lastModified) {
                     $articlePage->setLastModificationDate($lastModified);
@@ -124,7 +124,8 @@ class GenerateSitemap extends Command
         $updatedAt = Article::query()
             ->readable()
             ->when($categoryId, fn ($query) => $query->whereRelation('categories', 'categories.id', $categoryId))
-            ->max('updated_at');
+            ->selectRaw('max(coalesce(content_updated_at, published_at)) as last_update')
+            ->value('last_update');
 
         return $updatedAt ? Carbon::parse($updatedAt) : null;
     }

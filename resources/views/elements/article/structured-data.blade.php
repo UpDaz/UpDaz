@@ -10,7 +10,7 @@
             'headline' => $article->title,
             'description' => $article->meta_description,
             'datePublished' => $article->published_at->toIso8601String(),
-            'dateModified' => ($article->updated_at ?? $article->published_at)->toIso8601String(),
+            'dateModified' => $article->lastModifiedAt()->toIso8601String(),
             'mainEntityOfPage' => $articleUrl,
             'url' => $articleUrl,
             'inLanguage' => 'fr-FR',

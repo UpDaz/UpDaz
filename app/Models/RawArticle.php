@@ -6,6 +6,7 @@ use Database\Factories\RawArticleFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Str;
 
 class RawArticle extends Model
 {
@@ -37,6 +38,15 @@ class RawArticle extends Model
             'analyzed_at' => 'datetime',
             'digested_at' => 'datetime',
         ];
+    }
+
+    /**
+     * The scraped text given to the AI writer and reviewer, cut so that a
+     * long page does not crowd out the other sources.
+     */
+    public function promptText(): string
+    {
+        return Str::limit(trim((string) $this->content), 6000);
     }
 
     public function source(): BelongsTo

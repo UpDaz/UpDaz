@@ -163,6 +163,7 @@ class WeeklyDigest extends Model
                 Média : {$sourceName}
                 URL : {$rawArticle->url}
                 Résumé : {$summary}
+                Texte : {$rawArticle->promptText()}
                 </source>
                 SOURCE;
             })

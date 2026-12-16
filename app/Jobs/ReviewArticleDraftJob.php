@@ -28,12 +28,6 @@ class ReviewArticleDraftJob implements ShouldQueue
     use Queueable;
 
     /**
-     * Bounds the prompt: the full text of each source is sent so the
-     * reviewer can check facts the per-article summaries left out.
-     */
-    private const SOURCE_TEXT_MAX_LENGTH = 6000;
-
-    /**
      * Enum sentinel for an issue without a local fix (see the matching
      * comment in AnalyzeAndGroupArticlesJob on nullable enums).
      */
@@ -191,7 +185,7 @@ class ReviewArticleDraftJob implements ShouldQueue
                 Titre : {$rawArticle->title}
                 Média : {$rawArticle->source?->name}
                 URL : {$rawArticle->url}
-                Texte : {$this->sourceText($rawArticle)}
+                Texte : {$rawArticle->promptText()}
                 </source>
                 SOURCE)
             ->implode("\n");
@@ -216,11 +210,6 @@ class ReviewArticleDraftJob implements ShouldQueue
         {$experience}
         </experience>
         BRIEF;
-    }
-
-    private function sourceText(RawArticle $rawArticle): string
-    {
-        return Str::limit(trim((string) $rawArticle->content), self::SOURCE_TEXT_MAX_LENGTH);
     }
 
     private function issueSchema(string $name): ObjectSchema

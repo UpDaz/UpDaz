@@ -13,7 +13,7 @@ class WeeklyDigestTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function testWriterBriefContainsTheSynthesisAndEverySourceWithItsSummary(): void
+    public function testWriterBriefContainsTheSynthesisAndEverySourceWithItsSummaryAndText(): void
     {
         $source = Source::factory()->create(['name' => 'Laravel News']);
 
@@ -22,6 +22,7 @@ class WeeklyDigestTest extends TestCase
             'title' => 'Laravel 13 est disponible',
             'url' => 'https://example.com/laravel-13',
             'summary' => 'Laravel 13 introduit un nouveau système de queues.',
+            'content' => '  Laravel 13 ships with a new queue system. ' . str_repeat('Detail. ', 1000),
         ]);
 
         $digest = WeeklyDigest::factory()->create([
@@ -35,7 +36,8 @@ class WeeklyDigestTest extends TestCase
         $this->assertStringContainsString('Titre : Laravel 13 est disponible', $brief);
         $this->assertStringContainsString('Média : Laravel News', $brief);
         $this->assertStringContainsString('URL : https://example.com/laravel-13', $brief);
-        $this->assertStringContainsString('Résumé : Laravel 13 introduit un nouveau système de queues.', $brief);
+        $this->assertStringContainsString("Résumé : Laravel 13 introduit un nouveau système de queues.\nTexte : Laravel 13 ships with a new queue system.", $brief);
+        $this->assertStringNotContainsString(str_repeat('Detail. ', 1000), $brief);
     }
 
     public function testSourcesMarkdownStripsHtmlTagsFromTitleAndSourceName(): void

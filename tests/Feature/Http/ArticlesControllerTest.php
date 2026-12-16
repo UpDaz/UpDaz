@@ -147,7 +147,7 @@ class ArticlesControllerTest extends TestCase
         $response = $this->get(route('article', ['categorySlug' => $category->slug, 'slug' => $article->slug]));
 
         $response->assertOk()
-            ->assertSeeText('Le 30/09/2026, mis à jour le 16/12/2026, par')
+            ->assertSeeTextInOrder(['Publié le 30/09/2026', 'Mis à jour le 16/12/2026', 'Par Matthieu DAZORD'])
             ->assertSee('<meta property="article:modified_time" content="' . $article->refresh()->content_updated_at->toIso8601String() . '" />', escape: false)
             ->assertSee('"dateModified": "' . $article->content_updated_at->toIso8601String() . '"', escape: false);
     }
@@ -165,7 +165,7 @@ class ArticlesControllerTest extends TestCase
 
         $this->get(route('article', ['categorySlug' => $category->slug, 'slug' => $article->slug]))
             ->assertOk()
-            ->assertDontSeeText('mis à jour');
+            ->assertDontSeeText('Mis à jour');
     }
 
     public function testRelatedArticlesOnlyListReadableArticles(): void

@@ -229,7 +229,7 @@ class WeeklyDigest extends Model
      * The interview as question/answer pairs, or an explicit "none" so the
      * writer never fills the gap with made-up experience.
      */
-    private function experienceBrief(): string
+    public function experienceBrief(): string
     {
         if (! $this->hasFieldExperience()) {
             return 'Aucune expérience fournie.';

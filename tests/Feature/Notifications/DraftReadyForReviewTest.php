@@ -162,6 +162,32 @@ class DraftReadyForReviewTest extends TestCase
         $this->assertStringContainsString("Texte de l'article.", $message->embed['description']);
     }
 
+    public function testEmbedShowsTheAiReviewScoreAndIssues(): void
+    {
+        $article = Article::factory()->create([
+            'ai_review' => [
+                'score' => 84,
+                'blocking_issues' => [['problem' => 'Chiffre non sourcé.', 'field' => null, 'before' => '', 'after' => '']],
+                'improvements' => [['problem' => 'Ajouter un tableau.', 'field' => null, 'before' => '', 'after' => '']],
+                'auto_revised' => true,
+            ],
+        ]);
+
+        $message = (new DraftReadyForReview($article))->toDiscord(new AnonymousNotifiable());
+        $reviewField = collect($message->embed['fields'])->firstWhere('name', 'Relecture IA');
+
+        $this->assertSame("**84/100** après une correction automatique\n⚠️ Chiffre non sourcé.\n• Ajouter un tableau.", $reviewField['value']);
+    }
+
+    public function testEmbedHasNoReviewFieldWithoutAnAiReview(): void
+    {
+        $article = Article::factory()->create(['ai_review' => null]);
+
+        $message = (new DraftReadyForReview($article))->toDiscord(new AnonymousNotifiable());
+
+        $this->assertNull(collect($message->embed['fields'])->firstWhere('name', 'Relecture IA'));
+    }
+
     public function testEmbedHasNoImageKeyWhenTheArticleHasNoImage(): void
     {
         $article = Article::factory()->create(['content' => "## Introduction\n\nTexte de l'article."]);

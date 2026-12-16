@@ -56,4 +56,31 @@ return [
 
     'max_image_kilobytes' => (int) env('BLOG_MAX_IMAGE_KILOBYTES', 500),
 
+    /*
+    |--------------------------------------------------------------------------
+    | AI Review Threshold
+    |--------------------------------------------------------------------------
+    |
+    | ReviewArticleDraftJob scores each generated draft out of 100. A draft
+    | below this score, or with any blocking issue (e.g. a fact missing from
+    | its sources), is revised once automatically before the editor sees it.
+    |
+    */
+
+    'review_min_score' => (int) env('BLOG_REVIEW_MIN_SCORE', 80),
+
+    /*
+    |--------------------------------------------------------------------------
+    | PHP CLI Binary
+    |--------------------------------------------------------------------------
+    |
+    | The PHP CLI used to run Artisan commands in the background (AI steps
+    | started from Discord or the admin panel). Null means the `php` found
+    | on the PATH, which may not be the site's version, e.g. on a Herd site
+    | isolated to another PHP version than Herd's default.
+    |
+    */
+
+    'php_binary' => env('BLOG_PHP_BINARY'),
+
 ];

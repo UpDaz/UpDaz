@@ -22,7 +22,9 @@ class ArticleForm
     {
         return $schema
             ->columns(2)
+            ->disabled(fn (?Article $record): bool => (bool) $record?->isLockedByAiCorrection())
             ->components([
+                AiReviewFieldset::make(),
                 TextInput::make('title')
                     ->columnSpan(1)
                     ->autofocus()

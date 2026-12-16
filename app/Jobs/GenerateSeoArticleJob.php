@@ -7,10 +7,8 @@ use App\Enums\TopicStatus;
 use App\Models\Article;
 use App\Models\Category;
 use App\Models\WeeklyDigest;
-use App\Notifications\DraftReadyForReview;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
-use Illuminate\Support\Facades\Notification;
 use Prism\Prism\Schema\ArraySchema;
 use Prism\Prism\Schema\ObjectSchema;
 use Prism\Prism\Schema\StringSchema;
@@ -18,7 +16,7 @@ use Throwable;
 
 /**
  * Writes the draft of a topic chosen on Discord, from its sources and
- * the interview answers (if any), then asks for a review.
+ * the interview answers (if any), then hands it to the AI reviewer.
  */
 class GenerateSeoArticleJob implements ShouldQueue
 {
@@ -96,19 +94,6 @@ class GenerateSeoArticleJob implements ShouldQueue
             'title' => $post->title,
         ]);
 
-        try {
-            Notification::route('discord', config('blog.discord_channel_id'))
-                ->notify(new DraftReadyForReview($post));
-        } catch (Throwable $e) {
-            warning('[GenerateSeoArticleJob] Échec d\'envoi de la demande de relecture Discord', [
-                'article_id' => $post->id,
-                'channel_id' => config('blog.discord_channel_id'),
-                'error' => $e->getMessage(),
-            ]);
-
-            return;
-        }
-
-        notice('[GenerateSeoArticleJob] Demande de relecture envoyée', ['article_id' => $post->id]);
+        (new ReviewArticleDraftJob($post))->handle();
     }
 }

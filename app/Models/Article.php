@@ -10,6 +10,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection as SupportCollection;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
 
@@ -22,6 +24,12 @@ class Article extends Model
      */
     public const PREVIEW_LINK_VALIDITY_DAYS = 30;
 
+    /**
+     * Fields an AI review fix can rewrite (see ReviewArticleDraftJob). The
+     * slug is left out: changing it would move a published article's URL.
+     */
+    public const AI_FIXABLE_FIELDS = ['title', 'catch_phrase', 'meta_description', 'content'];
+
     protected $fillable = [
         'title',
         'content',
@@ -33,6 +41,7 @@ class Article extends Model
         'meta_description',
         'tags',
         'generated_by_agent',
+        'ai_review',
     ];
 
     /**
@@ -46,6 +55,7 @@ class Article extends Model
         'published_at' => 'datetime',
         'tags' => 'array',
         'generated_by_agent' => 'boolean',
+        'ai_review' => 'array',
     ];
 
     /**
@@ -148,5 +158,141 @@ class Article extends Model
             now()->addDays(self::PREVIEW_LINK_VALIDITY_DAYS),
             ['article' => $this->id],
         );
+    }
+
+    /**
+     * The issues of the last AI review, blocking ones first. Reviews stored
+     * before fixes existed hold plain strings, and those before issue ids
+     * have none: they read as issues without any action.
+     *
+     * @return SupportCollection<int, array{id: ?string, severity: string, problem: string, field: ?string, before: string, after: string, choices: array<int, array{label: string, instruction: string}>}>
+     */
+    public function aiReviewIssues(): SupportCollection
+    {
+        return collect(['blocking_issues', 'improvements'])
+            ->flatMap(fn (string $severity): array => collect($this->ai_review[$severity] ?? [])
+                ->map(fn (array|string $issue): array => is_string($issue) ? ['problem' => $issue] : $issue)
+                ->map(fn (array $issue): array => [
+                    'id' => $issue['id'] ?? null,
+                    'severity' => $severity,
+                    'problem' => $issue['problem'],
+                    'field' => $issue['field'] ?? null,
+                    'before' => $issue['before'] ?? '',
+                    'after' => $issue['after'] ?? '',
+                    'choices' => $issue['choices'] ?? [],
+                ])
+                ->all())
+            ->values();
+    }
+
+    /**
+     * An AI correction runs in a detached process (see ApplyAiReviewChoice):
+     * the edit page stays locked meanwhile. The lock expires on its own if
+     * that process dies before releasing it.
+     */
+    public function lockForAiCorrection(): void
+    {
+        Cache::put("article:{$this->id}:ai-correction", true, now()->addMinutes(10));
+    }
+
+    public function unlockAiCorrection(): void
+    {
+        Cache::forget("article:{$this->id}:ai-correction");
+    }
+
+    public function isLockedByAiCorrection(): bool
+    {
+        return Cache::has("article:{$this->id}:ai-correction");
+    }
+
+    /**
+     * @return ?array{id: ?string, severity: string, problem: string, field: ?string, before: string, after: string, choices: array<int, array{label: string, instruction: string}>}
+     */
+    public function aiReviewIssue(string $id): ?array
+    {
+        return $this->aiReviewIssues()->firstWhere('id', $id);
+    }
+
+    /**
+     * The `ai_review` value once the given issue is solved.
+     *
+     * @return array<string, mixed>
+     */
+    public function aiReviewWithout(string $issueId): array
+    {
+        $review = $this->ai_review;
+
+        foreach (['blocking_issues', 'improvements'] as $severity) {
+            $review[$severity] = collect($review[$severity] ?? [])
+                ->reject(fn (array|string $issue): bool => is_array($issue) && ($issue['id'] ?? null) === $issueId)
+                ->values()
+                ->all();
+        }
+
+        return $review;
+    }
+
+    /**
+     * Short fields are fixed by rewriting their whole value; the content,
+     * by replacing one passage of it.
+     */
+    public static function isAiWholeValueField(string $field): bool
+    {
+        return $field !== 'content';
+    }
+
+    /**
+     * The stored value an AI fix applies to: raw Markdown for the content.
+     */
+    public function aiFixableText(string $field): string
+    {
+        return (string) ($this->getAttributes()[$field] ?? '');
+    }
+
+    /**
+     * Applies an AI review fix with `$after` as its new text, then drops the
+     * issue. Refused when the field changed since the review: a short field
+     * no longer holds the reviewed value, or the content no longer holds the
+     * passage exactly once.
+     */
+    public function applyAiFix(string $issueId, string $after): bool
+    {
+        $issue = $this->aiReviewIssue($issueId);
+
+        if (! in_array($issue['field'] ?? null, self::AI_FIXABLE_FIELDS, true)) {
+            return false;
+        }
+
+        $fixedText = $this->aiFixedText($issue['field'], $issue['before'], $after);
+
+        if ($fixedText === null) {
+            return false;
+        }
+
+        $this->update([
+            $issue['field'] => $fixedText,
+            'ai_review' => $this->aiReviewWithout($issueId),
+        ]);
+
+        return true;
+    }
+
+    private function aiFixedText(string $field, string $before, string $after): ?string
+    {
+        $currentText = $this->aiFixableText($field);
+
+        if (self::isAiWholeValueField($field)) {
+            return $currentText === $before ? $after : null;
+        }
+
+        if ($before === '') {
+            return null;
+        }
+
+        if (substr_count($currentText, $before) !== 1) {
+            return null;
+        }
+
+        return Str::replaceFirst($before, $after, $currentText);
     }
 }

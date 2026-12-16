@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Articles\Pages;
 
+use App\Filament\Resources\Articles\Actions\ReviewWithAiAction;
 use App\Filament\Resources\Articles\ArticleResource;
 use App\Filament\Resources\Articles\Schemas\ObsoleteUrlTargetSelect;
 use App\Models\Article;
@@ -24,11 +25,33 @@ class EditArticle extends EditRecord
         return [
             Action::make('viewOnline')
                 ->label('Voir en ligne')
+                ->color('success')
                 ->icon(Heroicon::Eye)
                 ->url(fn (Article $record): string => $record->frontendUrl())
                 ->openUrlInNewTab(),
+            ReviewWithAiAction::make(),
             ObsoleteUrlTargetSelect::configureDeleteAction(DeleteAction::make()),
         ];
+    }
+
+    protected function getSaveFormAction(): Action
+    {
+        return parent::getSaveFormAction()
+            ->disabled(fn (): bool => $this->record->isLockedByAiCorrection());
+    }
+
+    /**
+     * Polled while an AI correction runs (see AiReviewFieldset): once it is
+     * done, the form shows the corrected article.
+     */
+    public function reloadAfterAiCorrection(): void
+    {
+        if ($this->record->isLockedByAiCorrection()) {
+            return;
+        }
+
+        $this->record->refresh();
+        $this->fillForm();
     }
 
     protected function beforeSave(): void

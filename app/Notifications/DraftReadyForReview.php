@@ -115,12 +115,41 @@ class DraftReadyForReview extends Notification implements ShouldQueue
                     'name' => 'Tags',
                     'value' => collect($this->article->tags)->implode(', ') ?: '—',
                 ],
+                ...$this->reviewField(),
                 [
                     'name' => 'Édition (admin)',
                     'value' => $editUrl,
                 ],
             ],
         ], fn ($value) => $value !== null);
+    }
+
+    /**
+     * Discord renders Markdown in field values, capped at 1024 characters.
+     *
+     * @return array<int, array{name: string, value: string}>
+     */
+    private function reviewField(): array
+    {
+        $review = $this->article->ai_review;
+
+        if (! $review) {
+            return [];
+        }
+
+        $summary = "**{$review['score']}/100**" . ($review['auto_revised'] ? ' après une correction automatique' : '');
+
+        $issues = $this->article->aiReviewIssues()
+            ->map(fn (array $issue): string => $issue['severity'] === 'blocking_issues'
+                ? "⚠️ {$issue['problem']}"
+                : "• {$issue['problem']}");
+
+        return [
+            [
+                'name' => 'Relecture IA',
+                'value' => Str::limit(collect([$summary, ...$issues])->implode("\n"), 1020),
+            ],
+        ];
     }
 
     private function firstImageUrl(string $rawContent): ?string

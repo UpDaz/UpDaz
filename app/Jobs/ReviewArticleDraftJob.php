@@ -10,6 +10,7 @@ use App\Models\WeeklyDigest;
 use App\Notifications\DraftReadyForReview;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Str;
 use Prism\Prism\Schema\ArraySchema;
@@ -52,7 +53,9 @@ class ReviewArticleDraftJob implements ShouldQueue
             $review = $this->reviseThenReviewAgain($review, $factCheck);
         }
 
-        $this->article->update(['ai_review' => $review]);
+        $searchConsoleSuggestions = Arr::only($this->article->ai_review ?? [], ['seo_suggestions', 'seo_suggested_at']);
+
+        $this->article->update(['ai_review' => [...($review ?? []), ...$searchConsoleSuggestions] ?: null]);
 
         if (! $this->notifiesEditor) {
             return;

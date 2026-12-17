@@ -32,6 +32,13 @@ class Article extends Model
      */
     public const AI_FIXABLE_FIELDS = ['title', 'catch_phrase', 'meta_description', 'content'];
 
+    /**
+     * Where `ai_review` keeps its issues: the AI reviewer's blocking issues
+     * and improvements, then the Search Console suggestions (see
+     * SearchConsoleReportJob), which outlive a new review.
+     */
+    public const AI_REVIEW_SEVERITIES = ['blocking_issues', 'improvements', 'seo_suggestions'];
+
     protected $fillable = [
         'title',
         'content',
@@ -270,7 +277,7 @@ class Article extends Model
      */
     public function aiReviewIssues(): SupportCollection
     {
-        return collect(['blocking_issues', 'improvements'])
+        return collect(self::AI_REVIEW_SEVERITIES)
             ->flatMap(fn (string $severity): array => collect($this->ai_review[$severity] ?? [])
                 ->map(fn (array|string $issue): array => is_string($issue) ? ['problem' => $issue] : $issue)
                 ->map(fn (array $issue): array => [
@@ -323,7 +330,7 @@ class Article extends Model
     {
         $review = $this->ai_review;
 
-        foreach (['blocking_issues', 'improvements'] as $severity) {
+        foreach (self::AI_REVIEW_SEVERITIES as $severity) {
             $review[$severity] = collect($review[$severity] ?? [])
                 ->reject(fn (array|string $issue): bool => is_array($issue) && ($issue['id'] ?? null) === $issueId)
                 ->values()

@@ -44,4 +44,28 @@ return [
         'public_key' => env('DISCORD_PUBLIC_KEY'),
     ],
 
+    'google_search_console' => [
+        /*
+         * A domain property reads "sc-domain:updaz.fr", a URL-prefix
+         * property its exact URL, such as "https://www.updaz.fr/".
+         */
+        'site_url' => env('GOOGLE_SEARCH_CONSOLE_SITE_URL', 'sc-domain:updaz.fr'),
+
+        /*
+         * An OAuth client of the Google Cloud project, and the refresh
+         * token of an owner of the property who authorized it once.
+         * Not a service account: Search Console refuses to add new ones
+         * as users ("email not found").
+         */
+        'client_id' => env('GOOGLE_SEARCH_CONSOLE_CLIENT_ID'),
+        'client_secret' => env('GOOGLE_SEARCH_CONSOLE_CLIENT_SECRET'),
+        'refresh_token' => env('GOOGLE_SEARCH_CONSOLE_REFRESH_TOKEN'),
+
+        /*
+         * Search Console only knows the live site's URLs, even when the
+         * report runs locally.
+         */
+        'public_url' => env('GOOGLE_SEARCH_CONSOLE_PUBLIC_URL', 'https://www.updaz.fr'),
+    ],
+
 ];

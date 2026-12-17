@@ -85,7 +85,7 @@ class ArticlesTable
                     ->query(fn (Builder $query, array $data): Builder => match ($data['value'] ?? null) {
                         'passed' => $query->where('ai_review->score', '>=', config('blog.review_min_score')),
                         'failed' => $query->where('ai_review->score', '<', config('blog.review_min_score')),
-                        'unreviewed' => $query->whereNull('ai_review'),
+                        'unreviewed' => $query->whereNull('ai_review->score'),
                         default => $query,
                     }),
             ])

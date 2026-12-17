@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Notification;
 use Prism\Prism\Enums\FinishReason;
 use Prism\Prism\Facades\Prism;
 use Prism\Prism\Structured\Response as StructuredResponse;
+use Prism\Prism\Testing\TextResponseFake;
 use Prism\Prism\ValueObjects\Meta;
 use Prism\Prism\ValueObjects\Usage;
 use Tests\TestCase;
@@ -108,6 +109,7 @@ class ReviseSeoArticleJobTest extends TestCase
 
         $fake = Prism::fake([
             $this->fakeRevisedResponse("## Introduction revue\n\nContenu révisé."),
+            TextResponseFake::make()->withText('Aucun fait hors sources.'),
             $this->fakeReview(50, ['Fait non sourcé.']),
         ]);
 
@@ -115,7 +117,7 @@ class ReviseSeoArticleJobTest extends TestCase
 
         (new ReviseSeoArticleJob($article, 'Raccourcir l\'introduction.'))->handle();
 
-        $fake->assertCallCount(2);
+        $fake->assertCallCount(3);
         $this->assertSame(50, $article->refresh()->ai_review['score']);
         $this->assertSame('Fait non sourcé.', $article->ai_review['blocking_issues'][0]['problem']);
         Notification::assertSentOnDemand(DraftReadyForReview::class);

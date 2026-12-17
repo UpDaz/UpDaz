@@ -3,6 +3,7 @@
 namespace App\Jobs;
 
 use App\AI\Agents\ArticleReviewerAgent;
+use App\AI\Agents\FactCheckerAgent;
 use App\Models\Article;
 use App\Models\RawArticle;
 use App\Models\WeeklyDigest;
@@ -19,8 +20,8 @@ use Prism\Prism\Schema\StringSchema;
 use Throwable;
 
 /**
- * Scores a generated draft against its sources before the editor sees it,
- * fixes it once automatically when it falls short, then asks for the
+ * Checks online the facts its sources do not back, scores a generated draft
+ * against both before the editor sees it, fixes it once automatically when it falls short, then asks for the
  * editor's review on Discord. A failing review never blocks that request.
  */
 class ReviewArticleDraftJob implements ShouldQueue
@@ -33,6 +34,8 @@ class ReviewArticleDraftJob implements ShouldQueue
      */
     private const NO_FIX = 'aucun';
 
+    private const FACT_CHECK_UNAVAILABLE = 'Vérification indisponible.';
+
     public function __construct(
         public readonly Article $article,
         public readonly bool $allowsAutomaticRevision = true,
@@ -42,10 +45,11 @@ class ReviewArticleDraftJob implements ShouldQueue
 
     public function handle(): void
     {
-        $review = $this->review();
+        $factCheck = $this->factCheck();
+        $review = $this->review($factCheck);
 
         if ($this->needsAutomaticRevision($review)) {
-            $review = $this->reviseThenReviewAgain($review);
+            $review = $this->reviseThenReviewAgain($review, $factCheck);
         }
 
         $this->article->update(['ai_review' => $review]);
@@ -73,9 +77,29 @@ class ReviewArticleDraftJob implements ShouldQueue
     }
 
     /**
+     * Runs once per job: the revision only fixes what the review reported,
+     * so a fact it adds afterwards is unchecked and the reviewer blocks it.
+     */
+    private function factCheck(): string
+    {
+        try {
+            $report = trim((string) (new FactCheckerAgent())->prompt($this->brief())->text);
+        } catch (Throwable $e) {
+            warning('[ReviewArticleDraftJob] Échec de la vérification des faits', [
+                'article_id' => $this->article->id,
+                'error' => $e->getMessage(),
+            ]);
+
+            return self::FACT_CHECK_UNAVAILABLE;
+        }
+
+        return $report !== '' ? $report : self::FACT_CHECK_UNAVAILABLE;
+    }
+
+    /**
      * @return ?array{score: int, blocking_issues: array<int, array{id: string, problem: string, field: ?string, before: string, after: string, choices: array<int, array{label: string, instruction: string}>}>, improvements: array<int, array{id: string, problem: string, field: ?string, before: string, after: string, choices: array<int, array{label: string, instruction: string}>}>, auto_revised: bool, reviewed_at: string}
      */
-    private function review(): ?array
+    private function review(string $factCheck): ?array
     {
         $schema = new ObjectSchema('review', 'Relecture d\'article', [
             new NumberSchema('score', 'Note entière sur 100'),
@@ -86,7 +110,7 @@ class ReviewArticleDraftJob implements ShouldQueue
         try {
             $result = (new ArticleReviewerAgent())
                 ->withSchema($schema)
-                ->prompt($this->brief());
+                ->prompt("{$this->brief()}\n\n<verification>\n{$factCheck}\n</verification>");
         } catch (Throwable $e) {
             warning('[ReviewArticleDraftJob] Échec de la relecture IA', [
                 'article_id' => $this->article->id,
@@ -132,7 +156,7 @@ class ReviewArticleDraftJob implements ShouldQueue
      * @param  array{score: int, blocking_issues: array<int, array{id: string, problem: string, field: ?string, before: string, after: string, choices: array<int, array{label: string, instruction: string}>}>, improvements: array<int, array{id: string, problem: string, field: ?string, before: string, after: string, choices: array<int, array{label: string, instruction: string}>}>, auto_revised: bool, reviewed_at: string}  $review
      * @return ?array{score: int, blocking_issues: array<int, array{id: string, problem: string, field: ?string, before: string, after: string, choices: array<int, array{label: string, instruction: string}>}>, improvements: array<int, array{id: string, problem: string, field: ?string, before: string, after: string, choices: array<int, array{label: string, instruction: string}>}>, auto_revised: bool, reviewed_at: string}
      */
-    private function reviseThenReviewAgain(array $review): ?array
+    private function reviseThenReviewAgain(array $review, string $factCheck): ?array
     {
         notice('[ReviewArticleDraftJob] Révision automatique', [
             'article_id' => $this->article->id,
@@ -151,7 +175,7 @@ class ReviewArticleDraftJob implements ShouldQueue
             return $review;
         }
 
-        $secondReview = $this->review();
+        $secondReview = $this->review($factCheck);
 
         if ($secondReview === null) {
             return null;

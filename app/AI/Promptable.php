@@ -8,6 +8,7 @@ use Prism\Prism\Contracts\Schema;
 use Prism\Prism\Exceptions\PrismProviderOverloadedException;
 use Prism\Prism\Exceptions\PrismRateLimitedException;
 use Prism\Prism\Facades\Prism;
+use Prism\Prism\ValueObjects\ProviderTool;
 use ReflectionClass;
 use RuntimeException;
 
@@ -43,6 +44,7 @@ trait Promptable
                 $response = Prism::structured()
                     ->using($provider, $model)
                     ->withSchema($this->schema)
+                    ->withProviderTools($this->providerTools())
                     ->withSystemPrompt($this->instructions())
                     ->withPrompt($input)
                     ->asStructured();
@@ -52,6 +54,7 @@ trait Promptable
 
             return Prism::text()
                 ->using($provider, $model)
+                ->withProviderTools($this->providerTools())
                 ->withSystemPrompt($this->instructions())
                 ->withPrompt($input)
                 ->asText();
@@ -60,6 +63,16 @@ trait Promptable
         debug('[Promptable] Réponse LLM reçue', ['agent' => static::class]);
 
         return $result;
+    }
+
+    /**
+     * Tools the provider runs itself, such as web search. None by default.
+     *
+     * @return array<int, ProviderTool>
+     */
+    protected function providerTools(): array
+    {
+        return [];
     }
 
     protected function withRateLimitRetries(callable $callback): object

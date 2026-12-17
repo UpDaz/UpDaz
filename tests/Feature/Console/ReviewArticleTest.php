@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Notification;
 use Prism\Prism\Enums\FinishReason;
 use Prism\Prism\Facades\Prism;
 use Prism\Prism\Structured\Response as StructuredResponse;
+use Prism\Prism\Testing\TextResponseFake;
 use Prism\Prism\ValueObjects\Meta;
 use Prism\Prism\ValueObjects\Usage;
 use RuntimeException;
@@ -23,6 +24,7 @@ class ReviewArticleTest extends TestCase
     {
         Notification::fake();
         $fake = Prism::fake([
+            TextResponseFake::make()->withText('Aucun fait hors sources.'),
             new StructuredResponse(
                 steps: new Collection(),
                 text: '',
@@ -41,7 +43,7 @@ class ReviewArticleTest extends TestCase
 
         $article->refresh();
 
-        $fake->assertCallCount(1);
+        $fake->assertCallCount(2);
         $this->assertSame('Titre écrit à la main', $article->title);
         $this->assertSame(40, $article->ai_review['score']);
         Notification::assertNothingSent();
@@ -50,6 +52,7 @@ class ReviewArticleTest extends TestCase
     public function testNotifiesTheAdminInThePanelOnceDone(): void
     {
         Prism::fake([
+            TextResponseFake::make()->withText('Aucun fait hors sources.'),
             new StructuredResponse(
                 steps: new Collection(),
                 text: '',

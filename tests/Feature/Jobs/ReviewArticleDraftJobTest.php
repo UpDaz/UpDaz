@@ -15,6 +15,8 @@ use Illuminate\Support\Facades\Notification;
 use Prism\Prism\Enums\FinishReason;
 use Prism\Prism\Facades\Prism;
 use Prism\Prism\Structured\Response as StructuredResponse;
+use Prism\Prism\Testing\TextResponseFake;
+use Prism\Prism\Text\Response as TextResponse;
 use Prism\Prism\ValueObjects\Meta;
 use Prism\Prism\ValueObjects\Usage;
 use RuntimeException;
@@ -29,6 +31,11 @@ class ReviewArticleDraftJobTest extends TestCase
         parent::setUp();
 
         config(['blog.review_min_score' => 80]);
+    }
+
+    private function fakeFactCheck(string $report = 'Aucun fait hors sources.'): TextResponse
+    {
+        return TextResponseFake::make()->withText($report);
     }
 
     /**
@@ -113,7 +120,7 @@ class ReviewArticleDraftJobTest extends TestCase
     public function testStoresAGoodReviewAndAsksTheEditorWithoutRevising(): void
     {
         Notification::fake();
-        $fake = Prism::fake([$this->fakeReview(88, improvements: ['Ajouter un tableau comparatif.'])]);
+        $fake = Prism::fake([$this->fakeFactCheck(), $this->fakeReview(88, improvements: ['Ajouter un tableau comparatif.'])]);
 
         $article = $this->draftWithDigest();
 
@@ -130,9 +137,9 @@ class ReviewArticleDraftJobTest extends TestCase
         $this->assertFalse($article->ai_review['auto_revised']);
         $this->assertTrue(now()->isSameMinute($article->ai_review['reviewed_at']));
 
-        $fake->assertCallCount(1);
+        $fake->assertCallCount(2);
         $fake->assertRequest(function (array $requests): void {
-            $prompt = $requests[0]->prompt();
+            $prompt = $requests[1]->prompt();
 
             $this->assertStringContainsString('Texte complet de la source avec un chiffre précis : 42 %.', $prompt);
             $this->assertStringContainsString('Contenu initial.', $prompt);
@@ -146,6 +153,7 @@ class ReviewArticleDraftJobTest extends TestCase
     {
         Notification::fake();
         $fake = Prism::fake([
+            $this->fakeFactCheck(),
             $this->fakeReview(92, blockingIssues: ['Le chiffre "40 %" n\'apparaît dans aucune source.']),
             $this->fakeRevisedArticle(),
             $this->fakeReview(90),
@@ -161,9 +169,9 @@ class ReviewArticleDraftJobTest extends TestCase
         $this->assertSame(90, $article->ai_review['score']);
         $this->assertTrue($article->ai_review['auto_revised']);
 
-        $fake->assertCallCount(3);
+        $fake->assertCallCount(4);
         $fake->assertRequest(function (array $requests): void {
-            $this->assertStringContainsString('Bloquant : Le chiffre "40 %" n\'apparaît dans aucune source.', $requests[1]->prompt());
+            $this->assertStringContainsString('Bloquant : Le chiffre "40 %" n\'apparaît dans aucune source.', $requests[2]->prompt());
         });
 
         Notification::assertSentOnDemandTimes(DraftReadyForReview::class, 1);
@@ -173,6 +181,7 @@ class ReviewArticleDraftJobTest extends TestCase
     {
         Notification::fake();
         $fake = Prism::fake([
+            $this->fakeFactCheck(),
             $this->fakeReview(60, improvements: ['Le premier H2 est vague.']),
             $this->fakeRevisedArticle(),
             $this->fakeReview(70),
@@ -182,20 +191,20 @@ class ReviewArticleDraftJobTest extends TestCase
 
         (new ReviewArticleDraftJob($article))->handle();
 
-        $fake->assertCallCount(3);
+        $fake->assertCallCount(4);
         $this->assertSame(70, $article->refresh()->ai_review['score']);
     }
 
     public function testNeverRevisesAutomaticallyWhenNotAllowed(): void
     {
         Notification::fake();
-        $fake = Prism::fake([$this->fakeReview(40, blockingIssues: ['Expérience inventée.'])]);
+        $fake = Prism::fake([$this->fakeFactCheck(), $this->fakeReview(40, blockingIssues: ['Expérience inventée.'])]);
 
         $article = $this->draftWithDigest();
 
         (new ReviewArticleDraftJob($article, allowsAutomaticRevision: false))->handle();
 
-        $fake->assertCallCount(1);
+        $fake->assertCallCount(2);
         $this->assertSame('Titre initial', $article->refresh()->title);
         $this->assertFalse($article->ai_review['auto_revised']);
     }
@@ -204,6 +213,7 @@ class ReviewArticleDraftJobTest extends TestCase
     {
         Notification::fake();
         Prism::fake([
+            $this->fakeFactCheck(),
             $this->structured([
                 'score' => 85,
                 'blocking_issues' => [],
@@ -234,7 +244,7 @@ class ReviewArticleDraftJobTest extends TestCase
     public function testShowsTheReviewerTheStoredValuesRatherThanTheirFallbacks(): void
     {
         Notification::fake();
-        $fake = Prism::fake([$this->fakeReview(90)]);
+        $fake = Prism::fake([$this->fakeFactCheck(), $this->fakeReview(90)]);
 
         $article = $this->draftWithDigest();
         $article->update(['catch_phrase' => 'Accroche de l\'article.', 'meta_description' => null]);
@@ -242,7 +252,7 @@ class ReviewArticleDraftJobTest extends TestCase
         (new ReviewArticleDraftJob($article))->handle();
 
         $fake->assertRequest(function (array $requests): void {
-            $this->assertStringContainsString('Meta description : (vide)', $requests[0]->prompt());
+            $this->assertStringContainsString('Meta description : (vide)', $requests[1]->prompt());
         });
     }
 
@@ -250,6 +260,7 @@ class ReviewArticleDraftJobTest extends TestCase
     {
         Notification::fake();
         Prism::fake([
+            $this->fakeFactCheck(),
             $this->structured([
                 'score' => 85,
                 'blocking_issues' => [],
@@ -284,7 +295,7 @@ class ReviewArticleDraftJobTest extends TestCase
     public function testShowsTheReviewerTheOnlineArticlesItMayLinkToButNotItself(): void
     {
         Notification::fake();
-        $fake = Prism::fake([$this->fakeReview(90)]);
+        $fake = Prism::fake([$this->fakeFactCheck(), $this->fakeReview(90)]);
 
         $category = Category::factory()->create();
         $online = Article::factory()->create(['category_id' => $category->id, 'is_published' => true, 'published_at' => now()->subWeek()]);
@@ -294,8 +305,37 @@ class ReviewArticleDraftJobTest extends TestCase
         (new ReviewArticleDraftJob($article))->handle();
 
         $fake->assertRequest(function (array $requests) use ($online, $article): void {
-            $this->assertStringContainsString("<articles_publies>\n- {$online->frontendUrl()} :", $requests[0]->prompt());
-            $this->assertStringNotContainsString($article->frontendUrl(), $requests[0]->prompt());
+            $this->assertStringContainsString("<articles_publies>\n- {$online->frontendUrl()} :", $requests[1]->prompt());
+            $this->assertStringNotContainsString($article->frontendUrl(), $requests[1]->prompt());
+        });
+    }
+
+    public function testChecksUnsourcedFactsOnlineAndGivesTheReportToTheReviewer(): void
+    {
+        Notification::fake();
+        $fake = Prism::fake([
+            $this->fakeFactCheck('- « Laravel 13 » : CONTREDIT. La dernière version est Laravel 12. https://laravel.com/docs'),
+            $this->fakeReview(90),
+        ]);
+
+        (new ReviewArticleDraftJob($this->draftWithDigest()))->handle();
+
+        $fake->assertRequest(function (array $requests): void {
+            $this->assertSame('web_search', $requests[0]->providerTools()[0]->name);
+            $this->assertStringContainsString('Contenu initial.', $requests[0]->prompt());
+            $this->assertStringContainsString("<verification>\n- « Laravel 13 » : CONTREDIT.", $requests[1]->prompt());
+        });
+    }
+
+    public function testStillReviewsWhenTheFactCheckFails(): void
+    {
+        Notification::fake();
+        $fake = Prism::fake([$this->fakeFactCheck(''), $this->fakeReview(90)]);
+
+        (new ReviewArticleDraftJob($this->draftWithDigest()))->handle();
+
+        $fake->assertRequest(function (array $requests): void {
+            $this->assertStringContainsString("<verification>\nVérification indisponible.\n</verification>", $requests[1]->prompt());
         });
     }
 

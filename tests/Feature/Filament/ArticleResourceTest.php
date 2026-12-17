@@ -19,6 +19,7 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Process;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Livewire\Livewire;
 use Mockery;
 use Tests\TestCase;
@@ -203,19 +204,22 @@ class ArticleResourceTest extends TestCase
             ->assertMountedActionModalSeeHtml('href="https://gemini.google.com/image"');
     }
 
-    public function testUploadedCoverIsSavedOnThePublicDisk(): void
+    public function testUploadedCoverIsStoredAsJpegAndWebpAndReplacesThePreviousOne(): void
     {
-        $article = Article::factory()->create(['cover_image' => null]);
+        Storage::disk('public')->put('articles/covers/old.jpg', 'ancienne');
+        Storage::disk('public')->put('articles/covers/old.webp', 'ancienne');
+        $article = Article::factory()->create(['cover_image' => 'articles/covers/old.jpg']);
 
         Livewire::test(EditArticle::class, ['record' => $article->getRouteKey()])
-            ->fillForm(['cover_image' => UploadedFile::fake()->image('illustration.png', 1200, 630)])
+            ->fillForm(['cover_image' => [UploadedFile::fake()->image('illustration.png', 1200, 630)]])
             ->call('save')
             ->assertHasNoFormErrors();
 
         $article->refresh();
 
-        $this->assertStringStartsWith('articles/covers/', $article->cover_image);
-        Storage::disk('public')->assertExists($article->cover_image);
+        $this->assertMatchesRegularExpression('#^articles/covers/\w+\.jpg$#', $article->cover_image);
+        Storage::disk('public')->assertExists([$article->cover_image, Str::replaceLast('.jpg', '.webp', $article->cover_image)]);
+        Storage::disk('public')->assertMissing(['articles/covers/old.jpg', 'articles/covers/old.webp']);
     }
 
     public function testFixingAShortFieldRewritesItsWholeValueEvenWhenEmpty(): void

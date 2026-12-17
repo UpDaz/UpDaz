@@ -8,7 +8,6 @@ use App\Models\RawArticle;
 use App\Models\Source;
 use App\Models\WeeklyDigest;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 class WeeklyDigestTest extends TestCase
@@ -121,61 +120,5 @@ class WeeklyDigestTest extends TestCase
         $digest = WeeklyDigest::factory()->create(['raw_article_ids' => []]);
 
         $this->assertSame('', $digest->sourcesMarkdown());
-    }
-
-    public function testInjectSourceImagesInsertsOneImagePerHeadingUntilImagesRunOut(): void
-    {
-        Http::fake(['*' => Http::response('', 200, ['Content-Type' => 'image/jpeg', 'Content-Length' => 80 * 1024])]);
-
-        $rawArticles = RawArticle::factory()->count(3)->sequence(
-            ['image_url' => 'https://example.com/one.jpg'],
-            ['image_url' => null],
-            ['image_url' => 'https://example.com/two.jpg'],
-        )->create();
-
-        $digest = WeeklyDigest::factory()->create([
-            'raw_article_ids' => $rawArticles->pluck('id')->all(),
-        ]);
-
-        $markdown = <<<'MARKDOWN'
-        Intro sans titre.
-
-        ## Premier titre
-
-        Texte.
-
-        ## Deuxième titre
-
-        Texte.
-
-        ## Troisième titre
-
-        Texte.
-        MARKDOWN;
-
-        $result = $digest->injectSourceImages($markdown);
-
-        $this->assertStringContainsString(
-            "<img src=\"https://example.com/one.jpg\" alt=\"\" loading=\"lazy\" onerror=\"this.remove()\">\n\n## Premier titre",
-            $result
-        );
-        $this->assertStringContainsString(
-            "<img src=\"https://example.com/two.jpg\" alt=\"\" loading=\"lazy\" onerror=\"this.remove()\">\n\n## Deuxième titre",
-            $result
-        );
-        $this->assertStringNotContainsString('onerror="this.remove()">' . "\n\n" . '## Troisième titre', $result);
-    }
-
-    public function testInjectSourceImagesLeavesMarkdownUnchangedWhenNoImageAvailable(): void
-    {
-        $rawArticle = RawArticle::factory()->create(['image_url' => null]);
-
-        $digest = WeeklyDigest::factory()->create([
-            'raw_article_ids' => [$rawArticle->id],
-        ]);
-
-        $markdown = "## Un titre\n\nTexte.";
-
-        $this->assertSame($markdown, $digest->injectSourceImages($markdown));
     }
 }

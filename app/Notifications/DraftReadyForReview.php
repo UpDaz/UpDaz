@@ -84,12 +84,9 @@ class DraftReadyForReview extends Notification implements ShouldQueue
     {
         $rawContent = (string) $this->article->getRawOriginal('content');
 
-        // Discord doesn't render arbitrary HTML: the source images injected
-        // before each H2 (see WeeklyDigest::injectSourceImages()) would show
-        // up as literal `<img ...>` text in the description. We show one of
-        // them as the embed's own image instead and strip the rest from the
-        // text.
-        $imageUrl = $this->firstImageUrl($rawContent);
+        // Discord doesn't render HTML: `<img>` tags would show up as literal
+        // text in the description. The cover is the embed's own image.
+        $imageUrl = $this->article->coverUrl();
         $textContent = $this->stripImageTags($rawContent);
 
         $truncationNotice = "\n\n*(contenu tronqué — [voir la version complète]({$previewUrl}))*";
@@ -150,13 +147,6 @@ class DraftReadyForReview extends Notification implements ShouldQueue
                 'value' => Str::limit(collect([$summary, ...$issues])->implode("\n"), 1020),
             ],
         ];
-    }
-
-    private function firstImageUrl(string $rawContent): ?string
-    {
-        preg_match('/<img src="([^"]*)"/', $rawContent, $matches);
-
-        return $matches[1] ?? null;
     }
 
     private function stripImageTags(string $rawContent): string

@@ -8,6 +8,7 @@ use App\Models\Redirect;
 use Illuminate\Contracts\Console\Kernel as ConsoleKernel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Storage;
 use Mockery;
 use Tests\TestCase;
 
@@ -166,6 +167,40 @@ class ArticlesControllerTest extends TestCase
         $this->get(route('article', ['categorySlug' => $category->slug, 'slug' => $article->slug]))
             ->assertOk()
             ->assertDontSeeText('Mis à jour');
+    }
+
+    public function testArticlePageShowsItsCoverAndSharesIt(): void
+    {
+        $category = Category::factory()->create();
+        $article = Article::factory()->create([
+            'category_id' => $category->id,
+            'is_published' => true,
+            'published_at' => now()->subDay(),
+            'cover_image' => 'articles/covers/1-cover.png',
+        ]);
+        $coverUrl = Storage::disk('public')->url('articles/covers/1-cover.png');
+
+        $this->get(route('article', ['categorySlug' => $category->slug, 'slug' => $article->slug]))
+            ->assertOk()
+            ->assertSee('<img src="' . $coverUrl . '"', escape: false)
+            ->assertSee('<meta property="og:image" content="' . $coverUrl . '" />', escape: false)
+            ->assertSee('"image": "' . $coverUrl . '"', escape: false);
+    }
+
+    public function testArticlePageWithoutCoverSharesTheDefaultImage(): void
+    {
+        $category = Category::factory()->create();
+        $article = Article::factory()->create([
+            'category_id' => $category->id,
+            'is_published' => true,
+            'published_at' => now()->subDay(),
+            'cover_image' => null,
+        ]);
+
+        $this->get(route('article', ['categorySlug' => $category->slug, 'slug' => $article->slug]))
+            ->assertOk()
+            ->assertDontSee('/storage/articles/covers/', escape: false)
+            ->assertSee('<meta property="og:image" content="' . asset('img/og/updaz.png') . '" />', escape: false);
     }
 
     public function testRelatedArticlesOnlyListReadableArticles(): void

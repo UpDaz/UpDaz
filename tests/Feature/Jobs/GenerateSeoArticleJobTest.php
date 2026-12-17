@@ -11,7 +11,6 @@ use App\Models\WeeklyDigest;
 use App\Notifications\DraftReadyForReview;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Notification;
 use Prism\Prism\Enums\FinishReason;
 use Prism\Prism\Facades\Prism;
@@ -36,6 +35,7 @@ class GenerateSeoArticleJobTest extends TestCase
                 'slug' => 'ia-generative-ce-quil-faut-retenir',
                 'content' => "## Introduction\n\nContenu généré.",
                 'tags' => ['ia', 'llm', 'agent'],
+                'image_prompt' => 'Un robot trie des journaux sur un bureau.',
             ],
             finishReason: FinishReason::Stop,
             usage: new Usage(10, 10),
@@ -117,45 +117,35 @@ class GenerateSeoArticleJobTest extends TestCase
         });
     }
 
-    public function testInjectsASourceImageBeforeGeneratedHeadings(): void
+    public function testDoesNotInsertSourceImages(): void
     {
         Notification::fake();
         Prism::fake([$this->fakeArticle()]);
-        Http::fake(['*' => Http::response('', 200, ['Content-Type' => 'image/jpeg', 'Content-Length' => 80 * 1024])]);
 
         $rawArticle = RawArticle::factory()->create(['image_url' => 'https://example.com/cover.jpg']);
-
-        $digest = WeeklyDigest::factory()->create([
-            'week_start' => now()->startOfWeek(),
-            'post_id' => null,
-            'raw_article_ids' => [$rawArticle->id],
-        ]);
-
-        (new GenerateSeoArticleJob($digest))->handle();
-
-        $digest->refresh();
-        $article = Article::find($digest->post_id);
-        $rawContent = $article->getRawOriginal('content');
-
-        $this->assertStringContainsString(
-            "<img src=\"https://example.com/cover.jpg\" alt=\"\" loading=\"lazy\" onerror=\"this.remove()\">\n\n## Introduction",
-            $rawContent
-        );
-        $this->assertStringNotContainsString('onerror="this.remove()">' . "\n\n" . '## Sources', $rawContent);
-    }
-
-    public function testLeavesOutSourceImagesThatAreTooHeavy(): void
-    {
-        Notification::fake();
-        Prism::fake([$this->fakeArticle()]);
-        Http::fake(['*' => Http::response('', 200, ['Content-Type' => 'image/png', 'Content-Length' => 2 * 1024 * 1024])]);
-
-        $rawArticle = RawArticle::factory()->create(['image_url' => 'https://example.com/heavy.png']);
         $digest = WeeklyDigest::factory()->create(['raw_article_ids' => [$rawArticle->id]]);
 
         (new GenerateSeoArticleJob($digest))->handle();
 
-        $this->assertStringNotContainsString('heavy.png', Article::find($digest->fresh()->post_id)->getRawOriginal('content'));
+        $this->assertStringNotContainsString('<img', Article::find($digest->fresh()->post_id)->getRawOriginal('content'));
+    }
+
+    public function testKeepsTheSceneToIllustrateForTheNanoBananaPrompt(): void
+    {
+        Notification::fake();
+        Prism::fake([$this->fakeArticle()]);
+
+        $digest = WeeklyDigest::factory()->create(['raw_article_ids' => []]);
+
+        (new GenerateSeoArticleJob($digest))->handle();
+
+        $article = Article::find($digest->fresh()->post_id);
+
+        $this->assertNull($article->cover_image);
+        $this->assertSame(
+            '@editorial_tech_minimaliste Un robot trie des journaux sur un bureau. Format paysage 1200×630. Aucun texte, aucune lettre, aucun logo.',
+            $article->nanoBananaPrompt()
+        );
     }
 
     public function testLeavesCategoryNullWhenNoCategoryMatchesTheDigestTheme(): void

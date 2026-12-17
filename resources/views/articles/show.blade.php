@@ -6,6 +6,10 @@
 
 @section('og-type', 'article')
 
+@if ($article->coverUrl())
+    @section('og-image', $article->coverUrl())
+@endif
+
 @push('meta')
     <meta property="article:published_time" content="{{ $article->published_at->toIso8601String() }}" />
     <meta property="article:modified_time" content="{{ $article->lastModifiedAt()->toIso8601String() }}" />
@@ -61,6 +65,9 @@
             </div>
         </div>
         <div class="flex flex-col gap-4">
+            @if ($article->coverUrl())
+                <img src="{{ $article->coverUrl() }}" alt="{{ $article->title }}" width="1200" height="630" fetchpriority="high" class="w-full h-auto rounded-lg">
+            @endif
             <div class="article-content">
                 {!! $article->content !!}
             </div>

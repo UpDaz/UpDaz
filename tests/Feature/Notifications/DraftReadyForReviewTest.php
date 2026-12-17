@@ -8,6 +8,7 @@ use App\Notifications\DraftReadyForReview;
 use Discord\Builders\Components\Button;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Notifications\AnonymousNotifiable;
+use Illuminate\Support\Facades\Storage;
 use NotificationChannels\Discord\DiscordChannel;
 use Tests\TestCase;
 
@@ -148,16 +149,16 @@ class DraftReadyForReviewTest extends TestCase
             ->assertForbidden();
     }
 
-    public function testInjectedSourceImageBecomesTheEmbedImageAndIsStrippedFromTheDescription(): void
+    public function testCoverBecomesTheEmbedImageAndImageTagsAreStrippedFromTheDescription(): void
     {
         $article = Article::factory()->create([
-            'content' => "<img src=\"https://example.com/cover.jpg\" alt=\"\" loading=\"lazy\" onerror=\"this.remove()\">\n\n## Introduction\n\nTexte de l'article.",
+            'cover_image' => 'articles/covers/1-cover.png',
+            'content' => "<img src=\"/img/articles/schema.png\" alt=\"Schéma\">\n\n## Introduction\n\nTexte de l'article.",
         ]);
 
-        $notification = new DraftReadyForReview($article);
-        $message = $notification->toDiscord(new AnonymousNotifiable());
+        $message = (new DraftReadyForReview($article))->toDiscord(new AnonymousNotifiable());
 
-        $this->assertSame('https://example.com/cover.jpg', $message->embed['image']['url']);
+        $this->assertSame(Storage::disk('public')->url('articles/covers/1-cover.png'), $message->embed['image']['url']);
         $this->assertStringNotContainsString('<img', $message->embed['description']);
         $this->assertStringContainsString("Texte de l'article.", $message->embed['description']);
     }

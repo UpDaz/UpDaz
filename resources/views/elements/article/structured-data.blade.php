@@ -11,6 +11,7 @@
             'description' => $article->meta_description,
             'datePublished' => $article->published_at->toIso8601String(),
             'dateModified' => $article->lastModifiedAt()->toIso8601String(),
+            'image' => $article->coverUrl() ?? asset('img/og/updaz.png'),
             'mainEntityOfPage' => $articleUrl,
             'url' => $articleUrl,
             'inLanguage' => 'fr-FR',

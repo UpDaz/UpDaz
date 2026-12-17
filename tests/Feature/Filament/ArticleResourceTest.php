@@ -14,9 +14,11 @@ use Filament\Actions\DeleteAction;
 use Filament\Actions\Testing\TestAction;
 use Illuminate\Contracts\Console\Kernel as ConsoleKernel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Process;
+use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
 use Mockery;
 use Tests\TestCase;
@@ -188,6 +190,32 @@ class ArticleResourceTest extends TestCase
             ->assertSchemaStateSet(['title' => 'Titre corrigé par l\'IA'])
             ->assertFormFieldIsEnabled('title')
             ->assertDontSeeText('Correction IA en cours');
+    }
+
+    public function testNanoBananaActionGivesThePromptAndOpensGeminiImage(): void
+    {
+        $article = Article::factory()->create(['image_prompt' => 'Un développeur pilote des agents robotisés.']);
+
+        Livewire::test(EditArticle::class, ['record' => $article->getRouteKey()])
+            ->mountAction('nanoBananaImage')
+            ->assertSchemaStateSet(['prompt' => $article->nanoBananaPrompt()], 'mountedActionSchema0')
+            ->assertMountedActionModalSee('Copier le prompt')
+            ->assertMountedActionModalSeeHtml('href="https://gemini.google.com/image"');
+    }
+
+    public function testUploadedCoverIsSavedOnThePublicDisk(): void
+    {
+        $article = Article::factory()->create(['cover_image' => null]);
+
+        Livewire::test(EditArticle::class, ['record' => $article->getRouteKey()])
+            ->fillForm(['cover_image' => UploadedFile::fake()->image('illustration.png', 1200, 630)])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $article->refresh();
+
+        $this->assertStringStartsWith('articles/covers/', $article->cover_image);
+        Storage::disk('public')->assertExists($article->cover_image);
     }
 
     public function testFixingAShortFieldRewritesItsWholeValueEvenWhenEmpty(): void

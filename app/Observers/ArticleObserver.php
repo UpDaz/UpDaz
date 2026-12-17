@@ -5,6 +5,7 @@ namespace App\Observers;
 use App\Models\Article;
 use App\Models\Redirect;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Storage;
 
 class ArticleObserver
 {
@@ -50,6 +51,10 @@ class ArticleObserver
 
     public function deleted(Article $article): void
     {
+        if ($article->cover_image) {
+            Storage::disk('public')->delete($article->cover_image);
+        }
+
         $this->regenerateSitemapIfPublished($article);
     }
 

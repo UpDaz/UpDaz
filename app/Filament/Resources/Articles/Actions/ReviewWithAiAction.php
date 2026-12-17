@@ -26,6 +26,7 @@ class ReviewWithAiAction extends Action
         $this->label('Lancer la relecture IA')
             ->icon(Heroicon::OutlinedSparkles)
             ->color('info')
+            ->outlined()
             ->requiresConfirmation()
             ->modalDescription('L\'IA note l\'article et liste ses problèmes, sans modifier son contenu. Tu recevras une notification quand elle aura terminé, en général après une minute.')
             ->modalSubmitActionLabel('Lancer')

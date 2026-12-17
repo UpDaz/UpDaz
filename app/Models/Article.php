@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection as SupportCollection;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
 
@@ -42,6 +43,8 @@ class Article extends Model
         'tags',
         'generated_by_agent',
         'ai_review',
+        'cover_image',
+        'image_prompt',
     ];
 
     /**
@@ -128,6 +131,39 @@ class Article extends Model
         }
 
         return route('article', ['categorySlug' => $category->slug, 'slug' => $slug], false);
+    }
+
+    /**
+     * Where the editor opens Gemini to draw the cover by hand: image
+     * generation is not free through the API.
+     */
+    public const NANO_BANANA_URL = 'https://gemini.google.com/image';
+
+    /**
+     * The cover uploaded in the admin, shown atop the article and shared
+     * as its og:image; null when it has none.
+     */
+    public function coverUrl(): ?string
+    {
+        if (! $this->cover_image) {
+            return null;
+        }
+
+        return Storage::disk('public')->url($this->cover_image);
+    }
+
+    /**
+     * The prompt to paste in Gemini: the scene the writer described, or the
+     * title and catch phrase for articles written before it did. The
+     * look itself comes from the editor's saved Gemini style.
+     */
+    public function nanoBananaPrompt(): string
+    {
+        $scene = filled($this->image_prompt)
+            ? $this->image_prompt
+            : "Une métaphore visuelle du sujet de l'article « {$this->title} » : {$this->catch_phrase}";
+
+        return "@editorial_tech_minimaliste {$scene} Format paysage 1200×630. Aucun texte, aucune lettre, aucun logo.";
     }
 
     /**

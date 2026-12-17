@@ -33,7 +33,6 @@ class AiReviewFieldset
     {
         return Fieldset::make(fn ($record) => 'Relecture IA - ' . self::reviewDate($record))
             ->columnSpanFull()
-            ->columns(2)
             ->visible(fn (?Article $record): bool => filled($record?->ai_review))
             ->schema(fn (?Article $record): array => $record?->ai_review ? [
                 Callout::make('Correction IA en cours')

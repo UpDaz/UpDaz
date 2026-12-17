@@ -9,6 +9,7 @@ use Illuminate\Contracts\Console\Kernel as ConsoleKernel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Testing\TestResponse;
 use Mockery;
 use Tests\TestCase;
 
@@ -55,10 +56,10 @@ class ArticlesControllerTest extends TestCase
         $articlesUrl = route('articles');
         $categoryUrl = route('category', ['slug' => $mainCategory->slug]);
 
-        $response->assertSeeInOrder([
-            "<a href=\"{$articlesUrl}\" class=\"-my-2.5 py-2.5 text-sm\">Articles</a>",
-            "<a href=\"{$categoryUrl}\" class=\"-my-2.5 py-2.5 text-sm\">Laravel</a>",
-        ], false);
+        $this->assertBreadcrumbLinksInOrder($response, [
+            'Articles' => $articlesUrl,
+            'Laravel' => $categoryUrl,
+        ]);
     }
 
     public function testArticleUnderASecondaryCategoryRedirectsToItsCanonicalUrl(): void
@@ -327,5 +328,19 @@ class ArticlesControllerTest extends TestCase
         $response = $this->get('/articles/developpement/retire');
 
         $response->assertStatus(410);
+    }
+
+    /**
+     * @param  array<string, string>  $links  label => URL
+     */
+    private function assertBreadcrumbLinksInOrder(TestResponse $response, array $links): void
+    {
+        $this->assertSame(1, preg_match('#<nav aria-label="Fil d\'Ariane".*?</nav>#s', $response->getContent(), $breadcrumb));
+
+        $pattern = collect($links)
+            ->map(fn (string $url, string $label): string => 'href="' . preg_quote($url, '#') . '"[^>]*>' . preg_quote($label, '#') . '</a>')
+            ->implode('.*');
+
+        $this->assertMatchesRegularExpression("#{$pattern}#s", $breadcrumb[0]);
     }
 }

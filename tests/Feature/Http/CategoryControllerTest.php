@@ -7,6 +7,7 @@ use App\Models\Category;
 use Illuminate\Contracts\Console\Kernel as ConsoleKernel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Testing\TestResponse;
 use Mockery;
 use Tests\TestCase;
 
@@ -41,10 +42,10 @@ class CategoryControllerTest extends TestCase
         $articlesUrl = route('articles');
         $categoryUrl = route('category', ['slug' => $category->slug]);
 
-        $response->assertSeeInOrder([
-            "<a href=\"{$articlesUrl}\" class=\"-my-2.5 py-2.5 text-sm\">Articles</a>",
-            "<a href=\"{$categoryUrl}\" class=\"-my-2.5 py-2.5 text-sm\">Laravel</a>",
-        ], false);
+        $this->assertBreadcrumbLinksInOrder($response, [
+            'Articles' => $articlesUrl,
+            'Laravel' => $categoryUrl,
+        ]);
     }
 
     public function testCategoryTitleDoesNotRepeatTheBrand(): void
@@ -88,5 +89,19 @@ class CategoryControllerTest extends TestCase
 
         $response->assertOk();
         $response->assertSee($article->title);
+    }
+
+    /**
+     * @param  array<string, string>  $links  label => URL
+     */
+    private function assertBreadcrumbLinksInOrder(TestResponse $response, array $links): void
+    {
+        $this->assertSame(1, preg_match('#<nav aria-label="Fil d\'Ariane".*?</nav>#s', $response->getContent(), $breadcrumb));
+
+        $pattern = collect($links)
+            ->map(fn (string $url, string $label): string => 'href="' . preg_quote($url, '#') . '"[^>]*>' . preg_quote($label, '#') . '</a>')
+            ->implode('.*');
+
+        $this->assertMatchesRegularExpression("#{$pattern}#s", $breadcrumb[0]);
     }
 }

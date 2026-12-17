@@ -66,7 +66,15 @@
         </div>
         <div class="flex flex-col gap-4">
             @if ($article->coverUrl())
-                <img src="{{ $article->coverUrl() }}" alt="{{ $article->title }}" width="1200" height="630" fetchpriority="high" class="w-full h-auto rounded-lg">
+                @include('elements.html.webp-image', [
+                    'source' => $article->coverUrl(),
+                    'alt' => $article->title,
+                    'width' => 1200,
+                    'height' => 630,
+                    'loading' => 'eager',
+                    'fetchpriority' => 'high',
+                    'class' => 'w-full h-auto rounded-lg',
+                ])
             @endif
             <div class="article-content">
                 {!! $article->content !!}

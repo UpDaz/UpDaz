@@ -4,8 +4,8 @@ namespace App\Observers;
 
 use App\Models\Article;
 use App\Models\Redirect;
+use App\Services\CoverImage;
 use Illuminate\Support\Facades\Artisan;
-use Illuminate\Support\Facades\Storage;
 
 class ArticleObserver
 {
@@ -33,6 +33,12 @@ class ArticleObserver
 
     public function updated(Article $article): void
     {
+        $previousCover = $article->getOriginal('cover_image');
+
+        if ($article->wasChanged('cover_image') && $previousCover) {
+            CoverImage::delete($previousCover);
+        }
+
         $previousPath = $article->publicPath(original: true);
         $currentPath = $article->publicPath();
 
@@ -52,7 +58,7 @@ class ArticleObserver
     public function deleted(Article $article): void
     {
         if ($article->cover_image) {
-            Storage::disk('public')->delete($article->cover_image);
+            CoverImage::delete($article->cover_image);
         }
 
         $this->regenerateSitemapIfPublished($article);

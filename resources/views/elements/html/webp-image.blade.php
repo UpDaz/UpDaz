@@ -5,6 +5,7 @@
         alt="{{ $alt ?? '' }}" 
         title="{{ $title ?? ($alt ?? '') }}"
         loading="{{ $loading ?? 'lazy' }}"
+        @isset($fetchpriority) fetchpriority="{{ $fetchpriority }}" @endisset
         width="{{ $width ?? 'auto'}}"
         height="{{ $height ?? 'auto' }}"
         class="{{ $class ?? '' }}" >

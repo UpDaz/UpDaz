@@ -152,13 +152,13 @@ class DraftReadyForReviewTest extends TestCase
     public function testCoverBecomesTheEmbedImageAndImageTagsAreStrippedFromTheDescription(): void
     {
         $article = Article::factory()->create([
-            'cover_image' => 'articles/covers/1-cover.png',
+            'cover_image' => 'articles/covers/1-cover.jpg',
             'content' => "<img src=\"/img/articles/schema.png\" alt=\"Schéma\">\n\n## Introduction\n\nTexte de l'article.",
         ]);
 
         $message = (new DraftReadyForReview($article))->toDiscord(new AnonymousNotifiable());
 
-        $this->assertSame(Storage::disk('public')->url('articles/covers/1-cover.png'), $message->embed['image']['url']);
+        $this->assertSame(Storage::disk('public')->url('articles/covers/1-cover.jpg'), $message->embed['image']['url']);
         $this->assertStringNotContainsString('<img', $message->embed['description']);
         $this->assertStringContainsString("Texte de l'article.", $message->embed['description']);
     }

@@ -2,7 +2,12 @@
     <div class="col-span-3 flex flex-col justify-start gap-4 self-start">
         @if ($article->coverUrl())
             <a href="{{ route('article', ['categorySlug' => $article->category->slug, 'slug' => $article->slug]) }}" tabindex="-1" aria-hidden="true" class="w-full btn btn-secondary p-0!">
-                <img src="{{ $article->coverUrl() }}" alt="" width="1200" height="630" loading="lazy" class="h-auto w-full rounded-lg">
+                @include('elements.html.webp-image', [
+                    'source' => $article->coverUrl(),
+                    'width' => 1200,
+                    'height' => 630,
+                    'class' => 'h-auto w-full rounded-lg',
+                ])
             </a>
         @endif
         <h3 class="text-xl text-white">

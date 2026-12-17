@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Casts\Markdown as CastMarkdown;
+use App\Services\CoverImage;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -150,6 +151,18 @@ class Article extends Model
         }
 
         return Storage::disk('public')->url($this->cover_image);
+    }
+
+    /**
+     * The WebP twin of the cover, stored next to it (see CoverImage).
+     */
+    public function coverWebpUrl(): ?string
+    {
+        if (! $this->cover_image) {
+            return null;
+        }
+
+        return Storage::disk('public')->url(CoverImage::webpPath($this->cover_image));
     }
 
     /**

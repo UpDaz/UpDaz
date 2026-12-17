@@ -177,13 +177,17 @@ class ArticlesControllerTest extends TestCase
             'category_id' => $category->id,
             'is_published' => true,
             'published_at' => now()->subDay(),
-            'cover_image' => 'articles/covers/1-cover.png',
+            'cover_image' => 'articles/covers/1-cover.jpg',
         ]);
-        $coverUrl = Storage::disk('public')->url('articles/covers/1-cover.png');
+        $coverUrl = Storage::disk('public')->url('articles/covers/1-cover.jpg');
 
         $this->get(route('article', ['categorySlug' => $category->slug, 'slug' => $article->slug]))
             ->assertOk()
-            ->assertSee('<img src="' . $coverUrl . '"', escape: false)
+            ->assertSeeInOrder([
+                '<source srcset="' . Storage::disk('public')->url('articles/covers/1-cover.webp') . '" type="image/webp">',
+                'src="' . $coverUrl . '"',
+                'fetchpriority="high"',
+            ], escape: false)
             ->assertSee('<meta property="og:image" content="' . $coverUrl . '" />', escape: false)
             ->assertSee('"image": "' . $coverUrl . '"', escape: false);
     }
@@ -195,7 +199,7 @@ class ArticlesControllerTest extends TestCase
             'category_id' => $category->id,
             'is_published' => true,
             'published_at' => now()->subDay(),
-            'cover_image' => 'articles/covers/1-cover.png',
+            'cover_image' => 'articles/covers/1-cover.jpg',
         ]);
         $withoutCover = Article::factory()->create([
             'category_id' => $category->id,
@@ -206,8 +210,8 @@ class ArticlesControllerTest extends TestCase
 
         $response = $this->get(route('articles'))->assertOk();
 
-        $response->assertSee('<img src="' . Storage::disk('public')->url('articles/covers/1-cover.png') . '"', escape: false);
-        $this->assertSame(1, substr_count($response->getContent(), '/storage/articles/covers/'));
+        $response->assertSee('<source srcset="' . Storage::disk('public')->url('articles/covers/1-cover.webp') . '" type="image/webp">', escape: false);
+        $this->assertSame(1, substr_count($response->getContent(), '<picture>'));
         $response->assertSeeText($withoutCover->title);
     }
 

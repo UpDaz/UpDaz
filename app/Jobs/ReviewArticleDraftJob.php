@@ -209,6 +209,10 @@ class ReviewArticleDraftJob implements ShouldQueue
         <experience>
         {$experience}
         </experience>
+
+        <articles_publies>
+        {$this->internalLinks()}
+        </articles_publies>
         BRIEF;
     }
 
@@ -234,6 +238,11 @@ class ReviewArticleDraftJob implements ShouldQueue
      * The value as stored, not as accessors read it: an empty meta
      * description otherwise shows up as the catch phrase it falls back to.
      */
+    private function internalLinks(): string
+    {
+        return Article::internalLinksBrief([$this->article->id]);
+    }
+
     private function storedValue(string $field): string
     {
         return $this->article->aiFixableText($field) ?: '(vide)';

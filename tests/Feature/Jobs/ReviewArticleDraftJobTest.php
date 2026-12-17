@@ -4,6 +4,7 @@ namespace Tests\Feature\Jobs;
 
 use App\Jobs\ReviewArticleDraftJob;
 use App\Models\Article;
+use App\Models\Category;
 use App\Models\RawArticle;
 use App\Models\WeeklyDigest;
 use App\Notifications\DraftReadyForReview;
@@ -278,6 +279,24 @@ class ReviewArticleDraftJobTest extends TestCase
 
         $this->assertNotEmpty($issue['id']);
         $this->assertSame(['Réécrire la section', 'Fusionner la section', 'Supprimer la section'], array_column($issue['choices'], 'label'));
+    }
+
+    public function testShowsTheReviewerTheOnlineArticlesItMayLinkToButNotItself(): void
+    {
+        Notification::fake();
+        $fake = Prism::fake([$this->fakeReview(90)]);
+
+        $category = Category::factory()->create();
+        $online = Article::factory()->create(['category_id' => $category->id, 'is_published' => true, 'published_at' => now()->subWeek()]);
+        $article = $this->draftWithDigest();
+        $article->update(['category_id' => $category->id, 'is_published' => true, 'published_at' => now()->subDay()]);
+
+        (new ReviewArticleDraftJob($article))->handle();
+
+        $fake->assertRequest(function (array $requests) use ($online, $article): void {
+            $this->assertStringContainsString("<articles_publies>\n- {$online->frontendUrl()} :", $requests[0]->prompt());
+            $this->assertStringNotContainsString($article->frontendUrl(), $requests[0]->prompt());
+        });
     }
 
     public function testStillAsksTheEditorWhenTheReviewFails(): void

@@ -181,7 +181,16 @@ class WeeklyDigest extends Model
         <experience>
         {$this->experienceBrief()}
         </experience>
+
+        <articles_publies>
+        {$this->internalLinksBrief()}
+        </articles_publies>
         BRIEF;
+    }
+
+    private function internalLinksBrief(): string
+    {
+        return Article::internalLinksBrief([$this->post_id, $this->overlapping_article_id]);
     }
 
     /**

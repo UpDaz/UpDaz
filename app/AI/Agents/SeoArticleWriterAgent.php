@@ -102,6 +102,15 @@ class SeoArticleWriterAgent implements Agent
         - https://www.updaz.fr/application-web-bordeaux/e-commerce-sur-mesure : sujets e-commerce
         - https://www.updaz.fr/webflow-bordeaux : sujets Webflow, sites vitrines, no-code
         Varie le texte d'ancre d'un article à l'autre.
+
+        Liens vers le blog : <articles_publies> liste les articles déjà en ligne
+        (URL, titre, accroche).
+        - Insère 1 à 3 liens vers ceux qui prolongent réellement le propos, là
+          où le lecteur en a besoin dans le texte : un prérequis, un sujet voisin,
+          une étape suivante. Aucun s'il n'y en a pas de pertinent.
+        - Recopie l'URL exactement ; n'invente jamais une URL du blog.
+        - Ancre descriptive tirée du sujet de l'article lié (jamais « cet
+          article », « ici » ni l'URL brute).
         </maillage>
 
         <style>

@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\Models;
 
+use App\Models\Article;
+use App\Models\Category;
 use App\Models\RawArticle;
 use App\Models\Source;
 use App\Models\WeeklyDigest;
@@ -38,6 +40,29 @@ class WeeklyDigestTest extends TestCase
         $this->assertStringContainsString('URL : https://example.com/laravel-13', $brief);
         $this->assertStringContainsString("Résumé : Laravel 13 introduit un nouveau système de queues.\nTexte : Laravel 13 ships with a new queue system.", $brief);
         $this->assertStringNotContainsString(str_repeat('Detail. ', 1000), $brief);
+    }
+
+    public function testWriterBriefListsOtherOnlineArticlesToLinkTo(): void
+    {
+        $category = Category::factory()->create(['slug' => 'laravel']);
+        $online = Article::factory()->create([
+            'slug' => 'reprise-laravel',
+            'title' => 'Reprendre une application Laravel',
+            'catch_phrase' => 'Les étapes clés.',
+            'category_id' => $category->id,
+            'is_published' => true,
+            'published_at' => now()->subWeek(),
+        ]);
+        $draft = Article::factory()->create(['slug' => 'brouillon', 'category_id' => $category->id, 'is_published' => false]);
+        $articleBeingWritten = Article::factory()->create(['slug' => 'en-cours', 'category_id' => $category->id, 'is_published' => true, 'published_at' => now()->subDay()]);
+
+        $digest = WeeklyDigest::factory()->create(['raw_article_ids' => [], 'post_id' => $articleBeingWritten->id]);
+
+        $brief = $digest->writerBrief();
+
+        $this->assertStringContainsString("<articles_publies>\n- {$online->frontendUrl()} : Reprendre une application Laravel. Les étapes clés.\n</articles_publies>", $brief);
+        $this->assertStringNotContainsString($draft->slug, $brief);
+        $this->assertStringNotContainsString($articleBeingWritten->slug, $brief);
     }
 
     public function testSourcesMarkdownStripsHtmlTagsFromTitleAndSourceName(): void

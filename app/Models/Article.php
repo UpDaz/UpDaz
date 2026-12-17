@@ -131,6 +131,27 @@ class Article extends Model
     }
 
     /**
+     * Published articles the AI writer may link to, and the reviewer accept
+     * links to, one per line: URL, title and catch phrase.
+     *
+     * @param  array<int, ?int>  $excludedIds  the article being written or updated
+     */
+    public static function internalLinksBrief(array $excludedIds = []): string
+    {
+        // ponytail: newest 60 only, to bound the prompt; pick by topic if the blog outgrows it
+        return self::query()
+            ->readable()
+            ->whereNotNull('category_id')
+            ->whereNotIn('id', array_filter($excludedIds))
+            ->with('category')
+            ->latest('published_at')
+            ->limit(60)
+            ->get()
+            ->map(fn (self $article): string => "- {$article->frontendUrl()} : {$article->title}. {$article->catch_phrase}")
+            ->implode("\n") ?: 'Aucun article publié.';
+    }
+
+    /**
      * What readers see changing, unlike updated_at, which an AI review or
      * a category change also moves.
      */

@@ -7,10 +7,8 @@ use App\Enums\TopicStatus;
 use App\Models\Article;
 use App\Models\Category;
 use App\Models\WeeklyDigest;
-use App\Notifications\DraftReadyForReview;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
-use Illuminate\Support\Facades\Notification;
 use Prism\Prism\Schema\ArraySchema;
 use Prism\Prism\Schema\ObjectSchema;
 use Prism\Prism\Schema\StringSchema;
@@ -18,7 +16,7 @@ use Throwable;
 
 /**
  * Writes the draft of a topic chosen on Discord, from its sources and
- * the interview answers (if any), then asks for a review.
+ * the interview answers (if any), then hands it to the AI reviewer.
  */
 class GenerateSeoArticleJob implements ShouldQueue
 {
@@ -52,7 +50,8 @@ class GenerateSeoArticleJob implements ShouldQueue
             new StringSchema('slug', 'Slug de 3 à 6 mots en minuscules séparés par des tirets'),
             new StringSchema('content', 'Contenu en Markdown, sans H1 ni section Sources'),
             new ArraySchema('tags', 'Entre 3 et 5 tags', new StringSchema('tag', '')),
-        ], ['title', 'catch_phrase', 'meta_description', 'slug', 'content', 'tags']);
+            new StringSchema('image_prompt', 'Scène à illustrer pour l\'image de l\'article, en 2 ou 3 phrases : une métaphore visuelle concrète de l\'idée centrale (objets, personnages, actions), jamais le titre ni aucun texte, lettre ou logo'),
+        ], ['title', 'catch_phrase', 'meta_description', 'slug', 'content', 'tags', 'image_prompt']);
 
         try {
             $article = (new SeoArticleWriterAgent())
@@ -71,7 +70,7 @@ class GenerateSeoArticleJob implements ShouldQueue
             return;
         }
 
-        $content = $this->digest->injectSourceImages($article->content) . $this->digest->sourcesMarkdown();
+        $content = $article->content . $this->digest->sourcesMarkdown();
 
         $post = Article::create([
             'title' => $article->title,
@@ -80,6 +79,7 @@ class GenerateSeoArticleJob implements ShouldQueue
             'meta_description' => $article->meta_description,
             'content' => $content,
             'tags' => $article->tags,
+            'image_prompt' => $article->image_prompt ?? null,
             'category_id' => Category::where('name', $this->digest->theme)->value('id'),
             'is_published' => false, // jamais publié automatiquement
             'generated_by_agent' => true,
@@ -96,19 +96,6 @@ class GenerateSeoArticleJob implements ShouldQueue
             'title' => $post->title,
         ]);
 
-        try {
-            Notification::route('discord', config('blog.discord_channel_id'))
-                ->notify(new DraftReadyForReview($post));
-        } catch (Throwable $e) {
-            warning('[GenerateSeoArticleJob] Échec d\'envoi de la demande de relecture Discord', [
-                'article_id' => $post->id,
-                'channel_id' => config('blog.discord_channel_id'),
-                'error' => $e->getMessage(),
-            ]);
-
-            return;
-        }
-
-        notice('[GenerateSeoArticleJob] Demande de relecture envoyée', ['article_id' => $post->id]);
+        (new ReviewArticleDraftJob($post))->handle();
     }
 }

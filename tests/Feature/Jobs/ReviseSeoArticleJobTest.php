@@ -95,13 +95,63 @@ class ReviseSeoArticleJobTest extends TestCase
         $this->assertStringContainsString('rel="nofollow noopener noreferrer"', $rawContent);
 
         $fake->assertRequest(function (array $requests): void {
-            foreach ($requests as $request) {
-                $this->assertStringNotContainsString('## Sources', $request->prompt());
-                $this->assertStringContainsString('URL : https://example.com/article-source', $request->prompt());
-            }
+            $this->assertStringNotContainsString('## Sources', $requests[0]->prompt());
+            $this->assertStringContainsString('URL : https://example.com/article-source', $requests[0]->prompt());
         });
 
         Notification::assertSentOnDemand(DraftReadyForReview::class);
+    }
+
+    public function testAnEditorRevisionIsReviewedAgainButNeverRevisedAutomatically(): void
+    {
+        Notification::fake();
+
+        $fake = Prism::fake([
+            $this->fakeRevisedResponse("## Introduction revue\n\nContenu révisé."),
+            $this->fakeReview(50, ['Fait non sourcé.']),
+        ]);
+
+        $article = $this->articleWithImageAndSources();
+
+        (new ReviseSeoArticleJob($article, 'Raccourcir l\'introduction.'))->handle();
+
+        $fake->assertCallCount(2);
+        $this->assertSame(50, $article->refresh()->ai_review['score']);
+        $this->assertSame('Fait non sourcé.', $article->ai_review['blocking_issues'][0]['problem']);
+        Notification::assertSentOnDemand(DraftReadyForReview::class);
+    }
+
+    public function testAnAutomaticRevisionLeavesTheReviewToItsCaller(): void
+    {
+        Notification::fake();
+
+        $fake = Prism::fake([$this->fakeRevisedResponse("## Introduction revue\n\nContenu révisé.")]);
+
+        $article = $this->articleWithImageAndSources();
+
+        (new ReviseSeoArticleJob($article, 'Corrige les problèmes.', isAutomatic: true))->handle();
+
+        $fake->assertCallCount(1);
+        Notification::assertNothingSent();
+    }
+
+    /**
+     * @param  array<int, string>  $blockingIssues
+     */
+    private function fakeReview(int $score, array $blockingIssues = []): StructuredResponse
+    {
+        return new StructuredResponse(
+            steps: new Collection(),
+            text: '',
+            structured: [
+                'score' => $score,
+                'blocking_issues' => array_map(fn (string $problem): array => ['problem' => $problem, 'field' => 'aucun', 'before' => '', 'after' => ''], $blockingIssues),
+                'improvements' => [],
+            ],
+            finishReason: FinishReason::Stop,
+            usage: new Usage(10, 10),
+            meta: new Meta('fake', 'claude-sonnet-5'),
+        );
     }
 
     /**
@@ -130,9 +180,7 @@ class ReviseSeoArticleJobTest extends TestCase
         $this->assertStringNotContainsString('<img', $rawContent);
 
         $fake->assertRequest(function (array $requests): void {
-            foreach ($requests as $request) {
-                $this->assertStringContainsString('<img src="https://example.com/cover.jpg"', $request->prompt());
-            }
+            $this->assertStringContainsString('<img src="https://example.com/cover.jpg"', $requests[0]->prompt());
         });
     }
 }

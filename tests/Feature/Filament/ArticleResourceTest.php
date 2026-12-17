@@ -2,16 +2,23 @@
 
 namespace Tests\Feature\Filament;
 
+use App\Filament\Resources\Articles\Pages\CreateArticle;
 use App\Filament\Resources\Articles\Pages\EditArticle;
+use App\Filament\Resources\Articles\Pages\ListArticles;
 use App\Filament\Resources\Articles\Schemas\ObsoleteUrlTargetSelect;
 use App\Models\Article;
 use App\Models\Category;
 use App\Models\Redirect;
 use App\Models\User;
 use Filament\Actions\DeleteAction;
+use Filament\Actions\Testing\TestAction;
 use Illuminate\Contracts\Console\Kernel as ConsoleKernel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Process;
+use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
 use Mockery;
 use Tests\TestCase;
@@ -29,6 +36,312 @@ class ArticleResourceTest extends TestCase
         $kernel = Mockery::mock(ConsoleKernel::class)->makePartial();
         $kernel->shouldReceive('call')->with('sitemap:generate')->zeroOrMoreTimes();
         Artisan::swap($kernel);
+    }
+
+    public function testTableShowsTheAiReviewScoreAndDate(): void
+    {
+        $reviewedArticle = Article::factory()->create([
+            'ai_review' => [
+                'score' => 84,
+                'blocking_issues' => [],
+                'improvements' => [],
+                'auto_revised' => false,
+                'reviewed_at' => Carbon::parse('2026-12-16 14:30')->toIso8601String(),
+            ],
+        ]);
+        $unreviewedArticle = Article::factory()->create(['ai_review' => null]);
+
+        Livewire::test(ListArticles::class)
+            ->assertCanSeeTableRecords([$reviewedArticle, $unreviewedArticle])
+            ->assertTableColumnStateSet('ai_review.score', 84, $reviewedArticle)
+            ->assertTableColumnFormattedStateSet('ai_review.reviewed_at', '16/12/2026 14:30', $reviewedArticle)
+            ->assertTableColumnStateNotSet('ai_review.score', 84, $unreviewedArticle);
+    }
+
+    /**
+     * @param  array<int, array{problem: string, field: ?string, before: string, after: string}>  $blockingIssues
+     * @param  array<int, array{problem: string, field: ?string, before: string, after: string}>  $improvements
+     */
+    private function reviewedArticle(array $blockingIssues = [], array $improvements = []): Article
+    {
+        return Article::factory()->create([
+            'title' => 'Titre de l\'article',
+            'content' => "## Introduction\n\nLaravel 13 est 40 % plus rapide.\n\nSuite de l'article.",
+            'ai_review' => [
+                'score' => 62,
+                'blocking_issues' => $this->withIds($blockingIssues, 'blocking'),
+                'improvements' => $this->withIds($improvements, 'improvement'),
+                'auto_revised' => true,
+                'reviewed_at' => Carbon::parse('2026-12-16 14:30')->toIso8601String(),
+            ],
+        ]);
+    }
+
+    /**
+     * @param  array<int, array<string, mixed>>  $issues
+     * @return array<int, array<string, mixed>>
+     */
+    private function withIds(array $issues, string $prefix): array
+    {
+        return collect($issues)
+            ->map(fn (array $issue, int $index): array => ['id' => "{$prefix}-{$index}", 'choices' => [], ...$issue])
+            ->all();
+    }
+
+    /**
+     * @return array{problem: string, field: string, before: string, after: string}
+     */
+    private function unsourcedFigureIssue(): array
+    {
+        return [
+            'problem' => 'Le chiffre <b>40 %</b> n\'apparaît dans aucune source.',
+            'field' => 'content',
+            'before' => 'Laravel 13 est 40 % plus rapide.',
+            'after' => 'Laravel 13 est plus rapide.',
+        ];
+    }
+
+    public function testEditPageShowsTheAiReviewIssuesBySeverity(): void
+    {
+        $article = $this->reviewedArticle(
+            blockingIssues: [$this->unsourcedFigureIssue()],
+            improvements: [['problem' => 'Ajouter un tableau comparatif.', 'field' => null, 'before' => '', 'after' => '']],
+        );
+
+        Livewire::test(EditArticle::class, ['record' => $article->getRouteKey()])
+            ->assertSeeText('Relecture IA')
+            ->assertSeeText('62/100')
+            ->assertSeeText('Relecture IA - Relu le 16/12/2026 à 14:30, après une correction automatique')
+            ->assertSeeInOrder(['Le chiffre &lt;b&gt;40 %&lt;/b&gt;', 'Ajouter un tableau comparatif.'], escape: false)
+            ->assertDontSeeText('Aucun problème relevé')
+            ->assertActionVisible(TestAction::make('fixAiIssue')->schemaComponent('ai-issue-blocking-0'))
+            ->assertActionDoesNotExist(TestAction::make('fixAiIssue')->schemaComponent('ai-issue-improvement-0'));
+    }
+
+    public function testFixingAnIssueAppliesTheEditedAfterValueAndDropsTheIssue(): void
+    {
+        $article = $this->reviewedArticle(blockingIssues: [$this->unsourcedFigureIssue()]);
+
+        Livewire::test(EditArticle::class, ['record' => $article->getRouteKey()])
+            ->mountAction(TestAction::make('fixAiIssue')->schemaComponent('ai-issue-blocking-0'))
+            ->assertSchemaStateSet([
+                'before' => 'Laravel 13 est 40 % plus rapide.',
+                'after' => 'Laravel 13 est plus rapide.',
+            ])
+            ->setActionData(['after' => 'Laravel 13 accélère les requêtes.'])
+            ->callMountedAction()
+            ->assertNotified('Correction appliquée');
+
+        $article->refresh();
+
+        $this->assertSame("## Introduction\n\nLaravel 13 accélère les requêtes.\n\nSuite de l'article.", $article->getRawOriginal('content'));
+        $this->assertSame([], $article->ai_review['blocking_issues']);
+    }
+
+    public function testEachProposedActionGetsItsOwnButtonThatRunsInTheBackground(): void
+    {
+        Process::fake();
+
+        $article = $this->reviewedArticle(improvements: [[
+            'problem' => 'Section vague.',
+            'field' => null,
+            'before' => '',
+            'after' => '',
+            'choices' => [
+                ['label' => 'Réécrire la section', 'instruction' => 'Réécrire la section X.'],
+                ['label' => 'Supprimer la section', 'instruction' => 'Supprimer la section X.'],
+            ],
+        ]]);
+
+        Livewire::test(EditArticle::class, ['record' => $article->getRouteKey()])
+            ->assertActionDoesNotExist(TestAction::make('fixAiIssue')->schemaComponent('ai-issue-improvement-0'))
+            ->assertActionVisible(TestAction::make('applyAiChoice0')->schemaComponent('ai-issue-improvement-0'))
+            ->callAction(TestAction::make('applyAiChoice1')->schemaComponent('ai-issue-improvement-0'))
+            ->assertNotified('Correction lancée');
+
+        Process::assertRan(fn ($process): bool => str_contains($process->command, "'articles:apply-ai-choice' '{$article->id}' 'improvement-0' '1' '--notify=" . auth()->id() . "'"));
+    }
+
+    public function testAnAiCorrectionLocksThePageUntilItIsDone(): void
+    {
+        Process::fake();
+
+        $article = $this->reviewedArticle(improvements: [[
+            'problem' => 'Section vague.',
+            'field' => null,
+            'before' => '',
+            'after' => '',
+            'choices' => [['label' => 'Supprimer la section', 'instruction' => 'Supprimer la section X.']],
+        ]]);
+
+        $component = Livewire::test(EditArticle::class, ['record' => $article->getRouteKey()])
+            ->callAction(TestAction::make('applyAiChoice0')->schemaComponent('ai-issue-improvement-0'))
+            ->assertSeeText('Correction IA en cours')
+            ->assertFormFieldIsDisabled('title')
+            ->assertActionDisabled(TestAction::make('save')->schemaComponent('form-actions', schema: 'content'))
+            ->assertActionDisabled('reviewWithAi')
+            ->assertActionDisabled(TestAction::make('applyAiChoice0')->schemaComponent('ai-issue-improvement-0'));
+
+        $article->update(['title' => 'Titre corrigé par l\'IA']);
+        $article->unlockAiCorrection();
+
+        $component
+            ->call('reloadAfterAiCorrection')
+            ->assertSchemaStateSet(['title' => 'Titre corrigé par l\'IA'])
+            ->assertFormFieldIsEnabled('title')
+            ->assertDontSeeText('Correction IA en cours');
+    }
+
+    public function testNanoBananaActionGivesThePromptAndOpensGeminiImage(): void
+    {
+        $article = Article::factory()->create(['image_prompt' => 'Un développeur pilote des agents robotisés.']);
+
+        Livewire::test(EditArticle::class, ['record' => $article->getRouteKey()])
+            ->mountAction('nanoBananaImage')
+            ->assertSchemaStateSet(['prompt' => $article->nanoBananaPrompt()], 'mountedActionSchema0')
+            ->assertMountedActionModalSee('Copier le prompt')
+            ->assertMountedActionModalSeeHtml('href="https://gemini.google.com/image"');
+    }
+
+    public function testUploadedCoverIsSavedOnThePublicDisk(): void
+    {
+        $article = Article::factory()->create(['cover_image' => null]);
+
+        Livewire::test(EditArticle::class, ['record' => $article->getRouteKey()])
+            ->fillForm(['cover_image' => UploadedFile::fake()->image('illustration.png', 1200, 630)])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $article->refresh();
+
+        $this->assertStringStartsWith('articles/covers/', $article->cover_image);
+        Storage::disk('public')->assertExists($article->cover_image);
+    }
+
+    public function testFixingAShortFieldRewritesItsWholeValueEvenWhenEmpty(): void
+    {
+        $article = $this->reviewedArticle(improvements: [
+            ['problem' => 'Meta description absente.', 'field' => 'meta_description', 'before' => '', 'after' => 'Une meta description proposée.'],
+        ]);
+        $article->update(['meta_description' => null]);
+
+        Livewire::test(EditArticle::class, ['record' => $article->getRouteKey()])
+            ->callAction(TestAction::make('fixAiIssue')->schemaComponent('ai-issue-improvement-0'), ['after' => 'Une meta description relue.'])
+            ->assertNotified('Correction appliquée');
+
+        $this->assertSame('Une meta description relue.', $article->refresh()->getRawOriginal('meta_description'));
+    }
+
+    public function testFixingAShortFieldIsRefusedWhenItChangedSinceTheReview(): void
+    {
+        $article = $this->reviewedArticle(improvements: [
+            ['problem' => 'Titre trop long.', 'field' => 'title', 'before' => 'Titre de l\'article', 'after' => 'Titre court'],
+        ]);
+
+        $component = Livewire::test(EditArticle::class, ['record' => $article->getRouteKey()]);
+
+        $article->update(['title' => 'Titre changé à la main']);
+
+        $component
+            ->callAction(TestAction::make('fixAiIssue')->schemaComponent('ai-issue-improvement-0'))
+            ->assertNotified('Correction impossible');
+
+        $this->assertSame('Titre changé à la main', $article->refresh()->title);
+    }
+
+    public function testFixingAShortFieldRequiresANewValue(): void
+    {
+        $article = $this->reviewedArticle(improvements: [
+            ['problem' => 'Titre trop long.', 'field' => 'title', 'before' => 'Titre de l\'article', 'after' => 'Titre court'],
+        ]);
+
+        Livewire::test(EditArticle::class, ['record' => $article->getRouteKey()])
+            ->callAction(TestAction::make('fixAiIssue')->schemaComponent('ai-issue-improvement-0'), ['after' => ''])
+            ->assertHasActionErrors(['after' => 'required']);
+
+        $this->assertSame('Titre de l\'article', $article->refresh()->title);
+    }
+
+    public function testFixingAnIssueIsRefusedWhenThePassageChangedSinceTheReview(): void
+    {
+        $article = $this->reviewedArticle(blockingIssues: [$this->unsourcedFigureIssue()]);
+
+        $component = Livewire::test(EditArticle::class, ['record' => $article->getRouteKey()]);
+
+        $article->update(['content' => 'Article réécrit à la main.']);
+
+        $component
+            ->callAction(TestAction::make('fixAiIssue')->schemaComponent('ai-issue-blocking-0'))
+            ->assertNotified('Correction impossible');
+
+        $article->refresh();
+
+        $this->assertSame('Article réécrit à la main.', $article->getRawOriginal('content'));
+        $this->assertCount(1, $article->ai_review['blocking_issues']);
+    }
+
+    public function testEditPageSaysWhenTheAiReviewFoundNothing(): void
+    {
+        $article = Article::factory()->create([
+            'ai_review' => [
+                'score' => 95,
+                'blocking_issues' => [],
+                'improvements' => [],
+                'auto_revised' => false,
+                'reviewed_at' => now()->toIso8601String(),
+            ],
+        ]);
+
+        Livewire::test(EditArticle::class, ['record' => $article->getRouteKey()])
+            ->assertSeeText('Aucun problème relevé')
+            ->assertDontSeeText('Problèmes bloquants');
+    }
+
+    public function testEditPageHidesTheAiReviewWhenThereIsNone(): void
+    {
+        $article = Article::factory()->create(['ai_review' => null]);
+
+        Livewire::test(EditArticle::class, ['record' => $article->getRouteKey()])
+            ->assertDontSeeText('Relecture IA');
+    }
+
+    public function testCreatePageHasNoAiReview(): void
+    {
+        Livewire::test(CreateArticle::class)
+            ->assertOk()
+            ->assertDontSeeText('Relecture IA');
+    }
+
+    public function testEditPageStartsTheAiReviewInTheBackground(): void
+    {
+        Process::fake();
+
+        $article = Article::factory()->create();
+
+        Livewire::test(EditArticle::class, ['record' => $article->getRouteKey()])
+            ->callAction('reviewWithAi')
+            ->assertNotified('Relecture IA lancée');
+
+        $this->assertReviewStartedInTheBackground($article);
+    }
+
+    public function testTableStartsTheAiReviewInTheBackground(): void
+    {
+        Process::fake();
+
+        $article = Article::factory()->create();
+
+        Livewire::test(ListArticles::class)
+            ->callAction(TestAction::make('reviewWithAi')->table($article))
+            ->assertNotified('Relecture IA lancée');
+
+        $this->assertReviewStartedInTheBackground($article);
+    }
+
+    private function assertReviewStartedInTheBackground(Article $article): void
+    {
+        Process::assertRan(fn ($process): bool => str_starts_with($process->command, 'nohup ')
+            && str_contains($process->command, "'artisan' 'articles:review' '{$article->id}' '--notify=" . auth()->id() . "'"));
     }
 
     public function testCanAssignSeveralCategoriesAndKeepTheMainOne(): void

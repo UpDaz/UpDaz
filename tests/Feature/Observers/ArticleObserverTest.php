@@ -44,7 +44,31 @@ class ArticleObserverTest extends TestCase
 
         $this->expectNoSitemapRegeneration();
 
+        $article->update(['ai_review' => ['score' => 90, 'blocking_issues' => [], 'improvements' => []]]);
+
+        $this->assertNull($article->refresh()->content_updated_at);
+    }
+
+    public function testDatesAndPublishesTheUpdateWhenAnOnlineArticleChangesItsContent(): void
+    {
+        $article = Article::factory()->create(['is_published' => true, 'published_at' => now()->subMonth()]);
+
+        $this->expectSitemapRegeneration();
+
+        $this->travelTo(now()->startOfMinute());
+        $article->update(['content' => 'Contenu mis à jour.']);
+
+        $this->assertTrue($article->refresh()->content_updated_at->equalTo(now()));
+        $this->assertTrue($article->wasUpdatedAfterPublication());
+    }
+
+    public function testDoesNotDateEditsMadeBeforePublication(): void
+    {
+        $article = Article::factory()->create(['is_published' => false]);
+
         $article->update(['title' => 'Nouveau titre']);
+
+        $this->assertNull($article->refresh()->content_updated_at);
     }
 
     public function testRegeneratesTheSitemapWhenAnArticleGetsUnpublished(): void

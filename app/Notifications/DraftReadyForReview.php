@@ -84,12 +84,9 @@ class DraftReadyForReview extends Notification implements ShouldQueue
     {
         $rawContent = (string) $this->article->getRawOriginal('content');
 
-        // Discord doesn't render arbitrary HTML: the source images injected
-        // before each H2 (see WeeklyDigest::injectSourceImages()) would show
-        // up as literal `<img ...>` text in the description. We show one of
-        // them as the embed's own image instead and strip the rest from the
-        // text.
-        $imageUrl = $this->firstImageUrl($rawContent);
+        // Discord doesn't render HTML: `<img>` tags would show up as literal
+        // text in the description. The cover is the embed's own image.
+        $imageUrl = $this->article->coverUrl();
         $textContent = $this->stripImageTags($rawContent);
 
         $truncationNotice = "\n\n*(contenu tronqué — [voir la version complète]({$previewUrl}))*";
@@ -115,6 +112,7 @@ class DraftReadyForReview extends Notification implements ShouldQueue
                     'name' => 'Tags',
                     'value' => collect($this->article->tags)->implode(', ') ?: '—',
                 ],
+                ...$this->reviewField(),
                 [
                     'name' => 'Édition (admin)',
                     'value' => $editUrl,
@@ -123,11 +121,32 @@ class DraftReadyForReview extends Notification implements ShouldQueue
         ], fn ($value) => $value !== null);
     }
 
-    private function firstImageUrl(string $rawContent): ?string
+    /**
+     * Discord renders Markdown in field values, capped at 1024 characters.
+     *
+     * @return array<int, array{name: string, value: string}>
+     */
+    private function reviewField(): array
     {
-        preg_match('/<img src="([^"]*)"/', $rawContent, $matches);
+        $review = $this->article->ai_review;
 
-        return $matches[1] ?? null;
+        if (! $review) {
+            return [];
+        }
+
+        $summary = "**{$review['score']}/100**" . ($review['auto_revised'] ? ' après une correction automatique' : '');
+
+        $issues = $this->article->aiReviewIssues()
+            ->map(fn (array $issue): string => $issue['severity'] === 'blocking_issues'
+                ? "⚠️ {$issue['problem']}"
+                : "• {$issue['problem']}");
+
+        return [
+            [
+                'name' => 'Relecture IA',
+                'value' => Str::limit(collect([$summary, ...$issues])->implode("\n"), 1020),
+            ],
+        ];
     }
 
     private function stripImageTags(string $rawContent): string

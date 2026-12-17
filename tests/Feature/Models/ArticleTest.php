@@ -28,6 +28,16 @@ class ArticleTest extends TestCase
         Artisan::swap($kernel);
     }
 
+    public function testNanoBananaPromptFallsBackOnTheTitleForOlderArticles(): void
+    {
+        $article = new Article(['title' => 'Laravel IA', 'catch_phrase' => 'Garder la main.', 'image_prompt' => null]);
+
+        $this->assertSame(
+            "@editorial_tech_minimaliste Une métaphore visuelle du sujet de l'article « Laravel IA » : Garder la main. Format paysage 1200×630. Aucun texte, aucune lettre, aucun logo.",
+            $article->nanoBananaPrompt()
+        );
+    }
+
     public function testFrontendUrlIsThePublicRouteWhenPublishedAndCategorized(): void
     {
         $category = Category::factory()->create(['slug' => 'intelligence-artificielle']);

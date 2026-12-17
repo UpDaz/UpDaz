@@ -5,12 +5,30 @@ namespace App\Observers;
 use App\Models\Article;
 use App\Models\Redirect;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Storage;
 
 class ArticleObserver
 {
     public function created(Article $article): void
     {
         $this->regenerateSitemapIfPublished($article);
+    }
+
+    /**
+     * Only an edit readers can see, once the article is online, counts as
+     * an update.
+     */
+    public function updating(Article $article): void
+    {
+        if (! $article->wasReadable()) {
+            return;
+        }
+
+        if (! $article->isDirty(Article::PUBLIC_CONTENT_FIELDS)) {
+            return;
+        }
+
+        $article->content_updated_at = now();
     }
 
     public function updated(Article $article): void
@@ -24,7 +42,7 @@ class ArticleObserver
             Redirect::register($previousPath, $currentPath);
         }
 
-        if (! $article->wasChanged('is_published') && ! $hasMoved) {
+        if (! $article->wasChanged(['is_published', 'content_updated_at']) && ! $hasMoved) {
             return;
         }
 
@@ -33,6 +51,10 @@ class ArticleObserver
 
     public function deleted(Article $article): void
     {
+        if ($article->cover_image) {
+            Storage::disk('public')->delete($article->cover_image);
+        }
+
         $this->regenerateSitemapIfPublished($article);
     }
 

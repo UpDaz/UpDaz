@@ -5,10 +5,8 @@ namespace App\Jobs;
 use App\AI\Agents\SeoArticleWriterAgent;
 use App\Models\Article;
 use App\Models\WeeklyDigest;
-use App\Notifications\DraftReadyForReview;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
-use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Str;
 use Prism\Prism\Schema\ArraySchema;
 use Prism\Prism\Schema\ObjectSchema;
@@ -21,6 +19,7 @@ class ReviseSeoArticleJob implements ShouldQueue
     public function __construct(
         public readonly Article $article,
         public readonly string $feedback,
+        public readonly bool $isAutomatic = false,
     ) {
     }
 
@@ -83,9 +82,12 @@ class ReviseSeoArticleJob implements ShouldQueue
             'tags' => $revised->tags,
         ]);
 
-        Notification::route('discord', config('blog.discord_channel_id'))
-            ->notify(new DraftReadyForReview($this->article));
-
         notice('[ReviseSeoArticleJob] Terminé', ['article_id' => $this->article->id]);
+
+        if ($this->isAutomatic) {
+            return;
+        }
+
+        (new ReviewArticleDraftJob($this->article, allowsAutomaticRevision: false))->handle();
     }
 }

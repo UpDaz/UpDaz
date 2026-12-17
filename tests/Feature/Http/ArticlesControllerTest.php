@@ -8,6 +8,8 @@ use App\Models\Redirect;
 use Illuminate\Contracts\Console\Kernel as ConsoleKernel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Testing\TestResponse;
 use Mockery;
 use Tests\TestCase;
 
@@ -54,10 +56,10 @@ class ArticlesControllerTest extends TestCase
         $articlesUrl = route('articles');
         $categoryUrl = route('category', ['slug' => $mainCategory->slug]);
 
-        $response->assertSeeInOrder([
-            "<a href=\"{$articlesUrl}\" class=\"-my-2.5 py-2.5 text-sm\">Articles</a>",
-            "<a href=\"{$categoryUrl}\" class=\"-my-2.5 py-2.5 text-sm\">Laravel</a>",
-        ], false);
+        $this->assertBreadcrumbLinksInOrder($response, [
+            'Articles' => $articlesUrl,
+            'Laravel' => $categoryUrl,
+        ]);
     }
 
     public function testArticleUnderASecondaryCategoryRedirectsToItsCanonicalUrl(): void
@@ -131,6 +133,98 @@ class ArticlesControllerTest extends TestCase
             ['Accueil', 'Articles', $category->name, $article->title],
             array_column($breadcrumb['itemListElement'], 'name')
         );
+    }
+
+    public function testArticlePageShowsAndDeclaresItsLastUpdate(): void
+    {
+        $category = Category::factory()->create();
+
+        $article = Article::factory()->create([
+            'category_id' => $category->id,
+            'is_published' => true,
+            'published_at' => '2026-09-30 08:00:00',
+        ]);
+        Article::query()->whereKey($article->id)->update(['content_updated_at' => '2026-12-16 14:30:00']);
+
+        $response = $this->get(route('article', ['categorySlug' => $category->slug, 'slug' => $article->slug]));
+
+        $response->assertOk()
+            ->assertSeeTextInOrder(['Publié le 30/09/2026', 'Mis à jour le 16/12/2026', 'Par Matthieu DAZORD'])
+            ->assertSee('<meta property="article:modified_time" content="' . $article->refresh()->content_updated_at->toIso8601String() . '" />', escape: false)
+            ->assertSee('"dateModified": "' . $article->content_updated_at->toIso8601String() . '"', escape: false);
+    }
+
+    public function testArticlePageHidesTheUpdateMadeOnThePublicationDay(): void
+    {
+        $category = Category::factory()->create();
+
+        $article = Article::factory()->create([
+            'category_id' => $category->id,
+            'is_published' => true,
+            'published_at' => '2026-09-30 08:00:00',
+        ]);
+        Article::query()->whereKey($article->id)->update(['content_updated_at' => '2026-09-30 18:00:00']);
+
+        $this->get(route('article', ['categorySlug' => $category->slug, 'slug' => $article->slug]))
+            ->assertOk()
+            ->assertDontSeeText('Mis à jour');
+    }
+
+    public function testArticlePageShowsItsCoverAndSharesIt(): void
+    {
+        $category = Category::factory()->create();
+        $article = Article::factory()->create([
+            'category_id' => $category->id,
+            'is_published' => true,
+            'published_at' => now()->subDay(),
+            'cover_image' => 'articles/covers/1-cover.png',
+        ]);
+        $coverUrl = Storage::disk('public')->url('articles/covers/1-cover.png');
+
+        $this->get(route('article', ['categorySlug' => $category->slug, 'slug' => $article->slug]))
+            ->assertOk()
+            ->assertSee('<img src="' . $coverUrl . '"', escape: false)
+            ->assertSee('<meta property="og:image" content="' . $coverUrl . '" />', escape: false)
+            ->assertSee('"image": "' . $coverUrl . '"', escape: false);
+    }
+
+    public function testArticleListShowsTheCoverOfArticlesThatHaveOne(): void
+    {
+        $category = Category::factory()->create();
+        Article::factory()->create([
+            'category_id' => $category->id,
+            'is_published' => true,
+            'published_at' => now()->subDay(),
+            'cover_image' => 'articles/covers/1-cover.png',
+        ]);
+        $withoutCover = Article::factory()->create([
+            'category_id' => $category->id,
+            'is_published' => true,
+            'published_at' => now()->subDays(2),
+            'cover_image' => null,
+        ]);
+
+        $response = $this->get(route('articles'))->assertOk();
+
+        $response->assertSee('<img src="' . Storage::disk('public')->url('articles/covers/1-cover.png') . '"', escape: false);
+        $this->assertSame(1, substr_count($response->getContent(), '/storage/articles/covers/'));
+        $response->assertSeeText($withoutCover->title);
+    }
+
+    public function testArticlePageWithoutCoverSharesTheDefaultImage(): void
+    {
+        $category = Category::factory()->create();
+        $article = Article::factory()->create([
+            'category_id' => $category->id,
+            'is_published' => true,
+            'published_at' => now()->subDay(),
+            'cover_image' => null,
+        ]);
+
+        $this->get(route('article', ['categorySlug' => $category->slug, 'slug' => $article->slug]))
+            ->assertOk()
+            ->assertDontSee('/storage/articles/covers/', escape: false)
+            ->assertSee('<meta property="og:image" content="' . asset('img/og/updaz.png') . '" />', escape: false);
     }
 
     public function testRelatedArticlesOnlyListReadableArticles(): void
@@ -234,5 +328,19 @@ class ArticlesControllerTest extends TestCase
         $response = $this->get('/articles/developpement/retire');
 
         $response->assertStatus(410);
+    }
+
+    /**
+     * @param  array<string, string>  $links  label => URL
+     */
+    private function assertBreadcrumbLinksInOrder(TestResponse $response, array $links): void
+    {
+        $this->assertSame(1, preg_match('#<nav aria-label="Fil d\'Ariane".*?</nav>#s', $response->getContent(), $breadcrumb));
+
+        $pattern = collect($links)
+            ->map(fn (string $url, string $label): string => 'href="' . preg_quote($url, '#') . '"[^>]*>' . preg_quote($label, '#') . '</a>')
+            ->implode('.*');
+
+        $this->assertMatchesRegularExpression("#{$pattern}#s", $breadcrumb[0]);
     }
 }

@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Articles\Schemas;
 use App\Models\Article;
 use App\Models\Category;
 use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\MarkdownEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -22,7 +23,9 @@ class ArticleForm
     {
         return $schema
             ->columns(2)
+            ->disabled(fn (?Article $record): bool => (bool) $record?->isLockedByAiCorrection())
             ->components([
+                AiReviewFieldset::make(),
                 TextInput::make('title')
                     ->columnSpan(1)
                     ->autofocus()
@@ -80,6 +83,19 @@ class ArticleForm
                     ->columnSpanFull()
                     ->visible(fn (Get $get, ?Article $record): bool => self::isBeingTakenOffline($get, $record))
                     ->required(fn (Get $get, ?Article $record): bool => self::isBeingTakenOffline($get, $record)),
+                FileUpload::make('cover_image')
+                    ->label('Image de l\'article')
+                    ->helperText('Affichée en haut de l\'article et partagée sur les réseaux, recadrée en 1200×630. Le bouton « Générer une image » donne le prompt pour la générer.')
+                    ->image()
+                    ->disk('public')
+                    ->directory('articles/covers')
+                    ->visibility('public')
+                    ->imageAspectRatio('40:21')
+                    ->automaticallyCropImagesToAspectRatio()
+                    ->automaticallyResizeImagesMode('cover')
+                    ->automaticallyResizeImagesToWidth('1200')
+                    ->automaticallyResizeImagesToHeight('630')
+                    ->maxSize(4096),
                 MarkdownEditor::make('content')
                     ->columnSpanFull()
                     ->fileAttachmentsAcceptedFileTypes(['image/png', 'image/jpeg']),

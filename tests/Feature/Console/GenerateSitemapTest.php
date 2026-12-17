@@ -91,7 +91,7 @@ class GenerateSitemapTest extends TestCase
             'category_id' => $artificialIntelligence->id,
         ]);
 
-        Article::query()->update(['updated_at' => '2026-11-02 08:00:00']);
+        Article::query()->update(['content_updated_at' => '2026-11-02 08:00:00']);
 
         $this->artisan('sitemap:generate')->assertExitCode(0);
 

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Articles\Tables;
 
+use App\Filament\Resources\Articles\Actions\ReviewWithAiAction;
 use App\Filament\Resources\Articles\Schemas\ObsoleteUrlTargetSelect;
 use App\Models\Article;
 use Filament\Actions\Action;
@@ -40,6 +41,16 @@ class ArticlesTable
                         0 => 'danger',
                         1 => 'success',
                     }),
+                TextColumn::make('ai_review.score')
+                    ->label('Note IA')
+                    ->suffix('/100')
+                    ->badge()
+                    ->color(fn (int $state): string => $state >= config('blog.review_min_score') ? 'success' : 'danger')
+                    ->placeholder('—'),
+                TextColumn::make('ai_review.reviewed_at')
+                    ->label('Dernière relecture IA')
+                    ->dateTime('d/m/Y H:i')
+                    ->placeholder('—'),
             ])
             ->filters([
                 //
@@ -51,6 +62,7 @@ class ArticlesTable
                         ->icon('heroicon-o-eye')
                         ->url(fn (Article $article): string => $article->frontendUrl())
                         ->openUrlInNewTab(),
+                    ReviewWithAiAction::make(),
                     ObsoleteUrlTargetSelect::configureDeleteAction(DeleteAction::make()),
                 ]),
             ]);

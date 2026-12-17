@@ -4,8 +4,10 @@ namespace App\Providers;
 
 use App\Models\Article;
 use App\Models\Review;
+use App\Models\User;
 use App\Observers\ArticleObserver;
 use App\Observers\ReviewObserver;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -29,5 +31,7 @@ class AppServiceProvider extends ServiceProvider
     {
         Article::observe(ArticleObserver::class);
         Review::observe(ReviewObserver::class);
+
+        Gate::define('viewLogViewer', fn (?User $user): bool => $user !== null);
     }
 }

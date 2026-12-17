@@ -329,6 +329,75 @@ class ArticleResourceTest extends TestCase
         $this->assertReviewStartedInTheBackground($article);
     }
 
+    public function testTableShowsTheMainCategoryAndWhetherTheArticleHasACover(): void
+    {
+        $mainCategory = Category::factory()->create(['name' => 'Laravel']);
+        $otherCategory = Category::factory()->create(['name' => 'Webflow']);
+        $article = Article::factory()->create(['category_id' => $mainCategory->id, 'cover_image' => 'articles/covers/a.jpg']);
+        $article->categories()->syncWithoutDetaching([$mainCategory->id, $otherCategory->id]);
+        $articleWithoutCover = Article::factory()->create(['cover_image' => null]);
+
+        Livewire::test(ListArticles::class)
+            ->assertTableColumnStateSet('category.name', 'Laravel', $article)
+            ->assertTableColumnStateNotSet('category.name', 'Webflow', $article)
+            ->assertTableColumnStateSet('has_cover', true, $article)
+            ->assertTableColumnStateSet('has_cover', false, $articleWithoutCover);
+    }
+
+    public function testTableFiltersOnEachColumn(): void
+    {
+        $category = Category::factory()->create();
+        $recentReviewedWithCover = Article::factory()->create([
+            'title' => 'Laravel Boost en pratique',
+            'category_id' => $category->id,
+            'cover_image' => 'articles/covers/a.jpg',
+            'is_published' => true,
+            'published_at' => '2026-12-10 09:00:00',
+            'ai_review' => [
+                'score' => 90,
+                'blocking_issues' => [],
+                'improvements' => [],
+                'auto_revised' => false,
+                'reviewed_at' => '2026-12-15T10:00:00+01:00',
+            ],
+        ]);
+        $oldDraftWithLowScore = Article::factory()->create([
+            'title' => 'Webflow et le CMS',
+            'cover_image' => null,
+            'is_published' => false,
+            'published_at' => '2026-01-10 09:00:00',
+            'ai_review' => [
+                'score' => 40,
+                'blocking_issues' => [],
+                'improvements' => [],
+                'auto_revised' => false,
+                'reviewed_at' => '2026-02-01T10:00:00+01:00',
+            ],
+        ]);
+        $unreviewed = Article::factory()->create(['ai_review' => null, 'published_at' => '2025-06-01 09:00:00']);
+
+        $table = fn () => Livewire::test(ListArticles::class);
+
+        $table()->searchTable('Boost')
+            ->assertCanSeeTableRecords([$recentReviewedWithCover])
+            ->assertCanNotSeeTableRecords([$oldDraftWithLowScore, $unreviewed]);
+        $table()->filterTable('category_id', $category->id)
+            ->assertCanSeeTableRecords([$recentReviewedWithCover])
+            ->assertCanNotSeeTableRecords([$oldDraftWithLowScore, $unreviewed]);
+        $table()->filterTable('cover_image', false)
+            ->assertCanSeeTableRecords([$oldDraftWithLowScore, $unreviewed])
+            ->assertCanNotSeeTableRecords([$recentReviewedWithCover]);
+        $table()->filterTable('is_published', false)
+            ->assertCanSeeTableRecords([$oldDraftWithLowScore])
+            ->assertCanNotSeeTableRecords([$recentReviewedWithCover]);
+        $table()->filterTable('ai_review_score', 'failed')
+            ->assertCanSeeTableRecords([$oldDraftWithLowScore])
+            ->assertCanNotSeeTableRecords([$recentReviewedWithCover, $unreviewed]);
+        $table()->filterTable('ai_review_score', 'unreviewed')
+            ->assertCanSeeTableRecords([$unreviewed])
+            ->assertCanNotSeeTableRecords([$recentReviewedWithCover, $oldDraftWithLowScore]);
+    }
+
     public function testTableStartsTheAiReviewInTheBackground(): void
     {
         Process::fake();

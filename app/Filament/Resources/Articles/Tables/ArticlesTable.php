@@ -12,25 +12,35 @@ use Filament\Actions\EditAction;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Enums\FiltersLayout;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 
 class ArticlesTable
 {
     public static function configure(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn ($query) => $query->with('categories'))
+            ->modifyQueryUsing(fn (Builder $query): Builder => $query->with('category'))
             ->defaultSort('published_at', 'desc')
             ->columns([
                 TextColumn::make('title')
-                    ->label('Titre'),
+                    ->label('Titre')
+                    ->searchable(),
                 TextColumn::make('published_at')
                     ->label('Date de publication')
                     ->dateTime('d/m/Y')
                     ->sortable(),
-                TextColumn::make('categories.name')
-                    ->label('Catégories')
-                    ->badge(),
+                TextColumn::make('category.name')
+                    ->label('Catégorie')
+                    ->badge()
+                    ->placeholder('—'),
+                IconColumn::make('has_cover')
+                    ->label('Image')
+                    ->state(fn (Article $record): bool => filled($record->cover_image))
+                    ->boolean(),
                 IconColumn::make('is_published')
                     ->label('Publié')
                     ->icon(fn (int $state): Heroicon => match ($state) {
@@ -53,8 +63,35 @@ class ArticlesTable
                     ->placeholder('—'),
             ])
             ->filters([
-                //
+                SelectFilter::make('category_id')
+                    ->label('Catégorie')
+                    ->relationship('category', 'name')
+                    ->searchable()
+                    ->preload(),
+                TernaryFilter::make('cover_image')
+                    ->label('Image')
+                    ->nullable()
+                    ->trueLabel('Avec image')
+                    ->falseLabel('Sans image'),
+                TernaryFilter::make('is_published')
+                    ->label('Publié'),
+                SelectFilter::make('ai_review_score')
+                    ->label('Note IA')
+                    ->options([
+                        'passed' => 'Au-dessus du seuil',
+                        'failed' => 'Sous le seuil',
+                        'unreviewed' => 'Pas encore relu',
+                    ])
+                    ->query(fn (Builder $query, array $data): Builder => match ($data['value'] ?? null) {
+                        'passed' => $query->where('ai_review->score', '>=', config('blog.review_min_score')),
+                        'failed' => $query->where('ai_review->score', '<', config('blog.review_min_score')),
+                        'unreviewed' => $query->whereNull('ai_review'),
+                        default => $query,
+                    }),
             ])
+            ->filtersLayout(FiltersLayout::AboveContent)
+            ->filtersFormColumns(['md' => 2, 'xl' => 4])
+            ->deferFilters(false)
             ->recordActions([
                 ActionGroup::make([
                     EditAction::make(),

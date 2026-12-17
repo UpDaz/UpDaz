@@ -187,6 +187,29 @@ class ArticlesControllerTest extends TestCase
             ->assertSee('"image": "' . $coverUrl . '"', escape: false);
     }
 
+    public function testArticleListShowsTheCoverOfArticlesThatHaveOne(): void
+    {
+        $category = Category::factory()->create();
+        Article::factory()->create([
+            'category_id' => $category->id,
+            'is_published' => true,
+            'published_at' => now()->subDay(),
+            'cover_image' => 'articles/covers/1-cover.png',
+        ]);
+        $withoutCover = Article::factory()->create([
+            'category_id' => $category->id,
+            'is_published' => true,
+            'published_at' => now()->subDays(2),
+            'cover_image' => null,
+        ]);
+
+        $response = $this->get(route('articles'))->assertOk();
+
+        $response->assertSee('<img src="' . Storage::disk('public')->url('articles/covers/1-cover.png') . '"', escape: false);
+        $this->assertSame(1, substr_count($response->getContent(), '/storage/articles/covers/'));
+        $response->assertSeeText($withoutCover->title);
+    }
+
     public function testArticlePageWithoutCoverSharesTheDefaultImage(): void
     {
         $category = Category::factory()->create();

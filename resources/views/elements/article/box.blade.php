@@ -1,5 +1,10 @@
 <div class="article relative flex grid-cols-3 flex-col items-start justify-center gap-8">
     <div class="col-span-3 flex flex-col justify-start gap-4 self-start">
+        @if ($article->coverUrl())
+            <a href="{{ route('article', ['categorySlug' => $article->category->slug, 'slug' => $article->slug]) }}" tabindex="-1" aria-hidden="true" class="w-full btn btn-secondary p-0!">
+                <img src="{{ $article->coverUrl() }}" alt="" width="1200" height="630" loading="lazy" class="h-auto w-full rounded-lg">
+            </a>
+        @endif
         <h3 class="text-xl text-white">
             <a class="hover:underline" href="{{ route('article', ['categorySlug' => $article->category->slug, 'slug' => $article->slug]) }}">{{ $article->title }}</a>
         </h3>

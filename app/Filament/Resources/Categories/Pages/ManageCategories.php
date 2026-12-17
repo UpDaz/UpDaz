@@ -13,7 +13,12 @@ class ManageCategories extends ManageRecords
     protected function getHeaderActions(): array
     {
         return [
-            CreateAction::make(),
+            $this->createAction(),
         ];
+    }
+
+    protected function createAction(): CreateAction
+    {
+        return CreateAction::make();
     }
 }

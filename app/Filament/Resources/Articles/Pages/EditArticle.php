@@ -23,15 +23,30 @@ class EditArticle extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
-            Action::make('viewOnline')
-                ->label('Voir en ligne')
-                ->color('success')
-                ->icon(Heroicon::Eye)
-                ->url(fn (Article $record): string => $record->frontendUrl())
-                ->openUrlInNewTab(),
-            ReviewWithAiAction::make(),
-            ObsoleteUrlTargetSelect::configureDeleteAction(DeleteAction::make()),
+            $this->viewOnlineAction(),
+            $this->reviewWithAiAction(),
+            $this->deleteAction(),
         ];
+    }
+
+    protected function viewOnlineAction(): Action
+    {
+        return Action::make('viewOnline')
+            ->label('Voir en ligne')
+            ->color('success')
+            ->icon(Heroicon::Eye)
+            ->url(fn (Article $record): string => $record->frontendUrl())
+            ->openUrlInNewTab();
+    }
+
+    protected function reviewWithAiAction(): Action
+    {
+        return ReviewWithAiAction::make();
+    }
+
+    protected function deleteAction(): Action
+    {
+        return ObsoleteUrlTargetSelect::configureDeleteAction(DeleteAction::make());
     }
 
     protected function getSaveFormAction(): Action

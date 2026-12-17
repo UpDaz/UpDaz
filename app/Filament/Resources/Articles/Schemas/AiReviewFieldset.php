@@ -31,7 +31,7 @@ class AiReviewFieldset
 
     public static function make(): Fieldset
     {
-        return Fieldset::make(fn ($record) => 'Relecture IA - ' . self::reviewDate($record))
+        return Fieldset::make(fn (?Article $record): string => self::heading($record))
             ->columnSpanFull()
             ->visible(fn (?Article $record): bool => filled($record?->ai_review))
             ->schema(fn (?Article $record): array => $record?->ai_review ? [
@@ -40,9 +40,11 @@ class AiReviewFieldset
                     ->info()
                     ->visible($record->isLockedByAiCorrection())
                     ->columnSpanFull(),
-                Text::make("{$record->ai_review['score']}/100")
-                    ->badge()
-                    ->color($record->ai_review['score'] >= config('blog.review_min_score') ? 'success' : 'danger'),
+                ...(isset($record->ai_review['score']) ? [
+                    Text::make("{$record->ai_review['score']}/100")
+                        ->badge()
+                        ->color($record->ai_review['score'] >= config('blog.review_min_score') ? 'success' : 'danger'),
+                ] : []),
                 ...$record->aiReviewIssues()->map(fn (array $issue): Callout => self::issueCallout($issue))->all(),
                 Callout::make('Aucun problème relevé')
                     ->success()
@@ -56,12 +58,14 @@ class AiReviewFieldset
      */
     private static function issueCallout(array $issue): Callout
     {
-        $isBlocking = $issue['severity'] === 'blocking_issues';
-        $fieldLabel = self::FIELD_LABELS[$issue['field']] ?? null;
-
         return Callout::make($issue['problem'])
             ->key("ai-issue-{$issue['id']}")
-            ->status($isBlocking ? 'danger' : 'warning')
+            ->status(match ($issue['severity']) {
+                'blocking_issues' => 'danger',
+                'seo_suggestions' => 'info',
+                default => 'warning',
+            })
+            ->description($issue['severity'] === 'seo_suggestions' ? 'Suggestion Search Console' : null)
             ->actions(self::issueActions($issue))
             ->columnSpanFull();
     }
@@ -173,12 +177,20 @@ class AiReviewFieldset
             });
     }
 
-    private static function reviewDate(Article $record): string
+    /**
+     * An article analyzed in Search Console but never reviewed has only
+     * suggestions: no score nor review date.
+     */
+    private static function heading(?Article $record): string
     {
+        if (! isset($record?->ai_review['reviewed_at'])) {
+            return 'Suggestions IA';
+        }
+
         $date = Carbon::parse($record->ai_review['reviewed_at'])->format('d/m/Y à H:i');
 
-        return $record->ai_review['auto_revised']
-            ? "Relu le {$date}, après une correction automatique"
-            : "Relu le {$date}";
+        return ($record->ai_review['auto_revised'] ?? false)
+            ? "Relecture IA - Relu le {$date}, après une correction automatique"
+            : "Relecture IA - Relu le {$date}";
     }
 }

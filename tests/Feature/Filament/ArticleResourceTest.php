@@ -301,6 +301,36 @@ class ArticleResourceTest extends TestCase
             ->assertDontSeeText('Problèmes bloquants');
     }
 
+    public function testSearchConsoleSuggestionsApplyOnAnArticleNeverReviewed(): void
+    {
+        $article = Article::factory()->create([
+            'meta_description' => 'Ancienne meta description.',
+            'ai_review' => [
+                'seo_suggestions' => [[
+                    'id' => 'seo-0',
+                    'problem' => 'CTR de 0,4 % en position 6 sur « migration laravel 13 » : meta description à cibler.',
+                    'field' => 'meta_description',
+                    'before' => 'Ancienne meta description.',
+                    'after' => 'Migrer vers Laravel 13 sans casse : étapes et pièges.',
+                    'choices' => [],
+                ]],
+                'seo_suggested_at' => now()->toIso8601String(),
+            ],
+        ]);
+
+        Livewire::test(EditArticle::class, ['record' => $article->getRouteKey()])
+            ->assertSeeText('Suggestions IA')
+            ->assertSeeText('Suggestion Search Console')
+            ->assertDontSeeText('/100')
+            ->callAction(TestAction::make('fixAiIssue')->schemaComponent('ai-issue-seo-0'), ['after' => 'Migrer vers Laravel 13 sans casse : étapes et pièges.'])
+            ->assertNotified('Correction appliquée');
+
+        $article->refresh();
+
+        $this->assertSame('Migrer vers Laravel 13 sans casse : étapes et pièges.', $article->getRawOriginal('meta_description'));
+        $this->assertSame([], $article->ai_review['seo_suggestions']);
+    }
+
     public function testEditPageHidesTheAiReviewWhenThereIsNone(): void
     {
         $article = Article::factory()->create(['ai_review' => null]);

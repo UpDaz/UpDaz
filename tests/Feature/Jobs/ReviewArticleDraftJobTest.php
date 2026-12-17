@@ -149,6 +149,24 @@ class ReviewArticleDraftJobTest extends TestCase
         Notification::assertSentOnDemand(DraftReadyForReview::class);
     }
 
+    public function testKeepsTheSearchConsoleSuggestionsOfAPreviousReview(): void
+    {
+        Notification::fake();
+        Prism::fake([$this->fakeFactCheck(), $this->fakeReview(88)]);
+
+        $article = $this->draftWithDigest();
+        $suggestion = ['id' => 'seo-0', 'problem' => 'Ajouter une section sur la requête « laravel 13 ».', 'field' => null, 'before' => '', 'after' => '', 'choices' => []];
+        $article->update(['ai_review' => ['seo_suggestions' => [$suggestion], 'seo_suggested_at' => '2026-12-14T07:30:00+00:00']]);
+
+        (new ReviewArticleDraftJob($article))->handle();
+
+        $article->refresh();
+
+        $this->assertSame(88, $article->ai_review['score']);
+        $this->assertSame([$suggestion], $article->ai_review['seo_suggestions']);
+        $this->assertSame('2026-12-14T07:30:00+00:00', $article->ai_review['seo_suggested_at']);
+    }
+
     public function testRevisesOnceWhenTheReviewFindsABlockingIssue(): void
     {
         Notification::fake();

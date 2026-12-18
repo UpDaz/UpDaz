@@ -6,7 +6,7 @@
                     <div class="box box-secondary box-sm shrink-0 *:h-auto *:w-12">
                         @include('elements.icon.discussion-question')
                     </div>
-                    <h2>Vous avez un <span class="text-nowrap">projet ?</span><span class="text-nowrap">Une question ?</span></h2>
+                    <h2>Vous avez un <span class="text-nowrap">projet&nbsp;?</span> <span class="text-nowrap">Une question&nbsp;?</span></h2>
                 </div>
                 <p>Envoyez-moi un message grâce à ce formulaire et je vous répondrai dans les plus brefs délais.</p>
                 <div class="text-blue-dark w-1/10 absolute bottom-1/3 hidden *:h-auto *:w-full lg:block">

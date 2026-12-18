@@ -41,6 +41,36 @@ class ArticlesControllerTest extends TestCase
         $response->assertOk();
     }
 
+    public function testAuthorBlockLinksToTheOfferOfTheMainCategory(): void
+    {
+        $webflowCategory = Category::factory()->create(['slug' => 'webflow']);
+
+        $article = Article::factory()->create([
+            'category_id' => $webflowCategory->id,
+            'is_published' => true,
+            'published_at' => now()->subDay(),
+        ]);
+
+        $response = $this->get(route('article', ['categorySlug' => $webflowCategory->slug, 'slug' => $article->slug]));
+
+        $response->assertSeeInOrder(['Pour aller plus loin', route('webflow')], false);
+    }
+
+    public function testAuthorBlockLinksToLaravelOfferForOtherCategories(): void
+    {
+        $freelanceCategory = Category::factory()->create(['slug' => 'freelance']);
+
+        $article = Article::factory()->create([
+            'category_id' => $freelanceCategory->id,
+            'is_published' => true,
+            'published_at' => now()->subDay(),
+        ]);
+
+        $response = $this->get(route('article', ['categorySlug' => $freelanceCategory->slug, 'slug' => $article->slug]));
+
+        $response->assertSeeInOrder(['Pour aller plus loin', route('laravel')], false);
+    }
+
     public function testArticlePageDisplaysABreadcrumbBackToItsMainCategory(): void
     {
         $mainCategory = Category::factory()->create(['name' => 'Laravel']);

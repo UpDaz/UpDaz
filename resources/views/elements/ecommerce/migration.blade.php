@@ -10,8 +10,8 @@
                 </div>
                 <p class="text-md my-4 leading-relaxed">
                     Votre boutique existe déjà, mais elle n’est plus maintenue (code mal développé ou  modules incompatibles) ou son
-                    abonnement pèse sur votre marge ? La migration vers une boutique sur mesure se prépare par
-                    étapes, sans interrompre vos ventes :
+                    abonnement pèse sur votre marge&nbsp;? La migration vers une boutique sur mesure se prépare par
+                    étapes, sans interrompre vos ventes&nbsp;:
                 </p>
                 <ul class="text-md my-4 flex list-disc flex-col gap-2 pl-6 leading-relaxed">
                     <li>

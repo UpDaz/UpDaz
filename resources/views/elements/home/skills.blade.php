@@ -1,6 +1,6 @@
 <section id="competences" class="-mt-24 pt-24">
     <div class="container mx-auto flex flex-col gap-8 md:gap-16">
-        <h2 class="text-center text-3xl sm:text-4xl">Maîtriser votre projet<br /><span class="text-yellow">de A à Z</span></h2>
+        <h2 class="text-center text-3xl sm:text-4xl">Votre projet de A à Z,<br /><span class="text-yellow">à partir de votre métier</span></h2>
         <div class="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-3 md:gap-y-16">
             <x-skills.box>
                 <x-slot:icon>
@@ -15,6 +15,7 @@
                     <x-skills.item text="Gestion et accompagnement des intervenants" />
                     <x-skills.item text="Proposition du retro-planning" />
                     <x-skills.item text="Suivis de projet" />
+                    <x-skills.item text="L’IA relève les oublis et contradictions du cahier des charges" />
                 </div>
             </x-skills.box>
 
@@ -31,6 +32,7 @@
                     <x-skills.item text="Plateforme ergonomique et optimisée" />
                     <x-skills.item text="Système évolutif et adaptatif" />
                     <x-skills.item text="Intégration d'APIs RESTful" />
+                    <x-skills.item text="Chaque fonctionnalité passe une revue IA, puis une revue humaine" />
                 </div>
             </x-skills.box>
 
@@ -39,7 +41,7 @@
                     @include('elements.icon.light')
                 </x-slot:icon>
                 <x-slot:title>
-                    <h3>Intelligence artificielle</h3>
+                    <h3>IA&nbsp;: challenger et automatiser</h3>
                 </x-slot:title>
                 <div class="-mb-1 flex flex-col items-start space-y-2.5 text-left">
                     <x-skills.item text="Intégration d'agents IA dans vos outils métier" />
@@ -79,44 +81,29 @@
                     <x-skills.item text="Optimisation des assets (photos, vidéos, etc)" />
                     <x-skills.item text="Proposition de contenu" />
                     <x-skills.item text="Conseils sur les bonnes pratiques" />
+                    <x-skills.item text="Analyse assistée par IA des contenus et des données structurées" />
                 </div>
             </x-skills.box>
 
             <x-skills.box>
                 <x-slot:icon>
-                    @include('elements.icon.pencil')
+                    @include('elements.icon.database')
                 </x-slot:icon>
                 <x-slot:title>
-                    <h3>Intégration</h3>
+                    <h3>Hébergement / Maintenance</h3>
                 </x-slot:title>
                 <div class="-mb-1 flex flex-col items-start space-y-2.5 text-left">
-                    <x-skills.item text="Structure des pages optimisées avec HTML 5" />
-                    <x-skills.item text="Utilisation des technologies CSS 3 / TailwindCSS / Bootstrap / SASS" />
-                    <x-skills.item text="Intéractions utilisateurs via Javascript / AlpineJS / jQuery" />
-                    <x-skills.item text="Intégration en éléments réutilisables" />
+                    <x-skills.item text="Mise en ligne" />
+                    <x-skills.item text="Support technique réactif" />
+                    <x-skills.item text="Mise à jour des modules et des packages" />
+                    <x-skills.item text="Reporting des erreurs" />
+                    <x-skills.item text="Logs et correction de bugs" />
+                    <x-skills.item text="En cas d’incident, analyse des logs avec l’IA pour corriger plus vite" />
                 </div>
             </x-skills.box>
 
-
             <div class="col-span-full">
-                <div class="mx-auto grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-y-16 lg:w-2/3">
-
-                    <x-skills.box>
-                        <x-slot:icon>
-                            @include('elements.icon.database')
-                        </x-slot:icon>
-                        <x-slot:title>
-                            <h3>Hébergement / Maintenance</h3>
-                        </x-slot:title>
-                        <div class="-mb-1 flex flex-col items-start space-y-2.5 text-left">
-                            <x-skills.item text="Mise en ligne" />
-                            <x-skills.item text="Support technique réactif" />
-                            <x-skills.item text="Mise à jour des modules et des packages" />
-                            <x-skills.item text="Reporting des erreurs" />
-                            <x-skills.item text="Logs et correction de bugs" />
-                        </div>
-                    </x-skills.box>
-
+                <div class="mx-auto grid grid-cols-1 gap-12 md:w-1/2 md:gap-y-16 lg:w-1/3">
                     <x-skills.box>
                         <x-slot:icon>
                             @include('elements.icon.fingerprint')

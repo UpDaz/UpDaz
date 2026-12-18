@@ -38,13 +38,12 @@
                     <p class="font-title text-3xl font-bold">Vous avez frappé à la bonne porte</p>
                 </div>
                 <div class="text-md my-4 leading-relaxed">
-                    Je suis <b class="text-yellow">Matthieu</b>, développeur d'<b>applications web</b> et de <b>sites CMS</b> depuis 10 ans sur la région
-                    bordelaise.<br /><br />
+                    Je suis <b class="text-yellow">Matthieu</b>, développeur full-stack à Bordeaux depuis {{ now()->year - 2014 }} ans.<br /><br />
                     Après plusieurs années en agence de communication et dans des entreprises spécialisées, j'ai acquis
                     des
                     <a href="#competences" @click.prevent="scrollToTarget('#competences')" class="btn btn-white btn-xs">compétences techniques</a> et <b>une expertise</b> dans la réalisation et la maintenance d'applications web.
                     <br /><br />
-                    Je vous accompagne dans votre projet afin de trouver et mettre en place <b>les meilleures solutions techniques</b> en prenant en compte vos enjeux métier.
+                    Vous travaillez <b>directement avec moi</b>&nbsp;: la personne qui écoute votre besoin est celle qui écrit, relit et maintient le code. L’IA m’apporte un second regard exigeant&nbsp;; la décision et la responsabilité restent les miennes.
                     <br /><br />
                     <div class="flex w-full flex-col justify-between gap-8">
                         <div class="grid grid-cols-2 gap-4 lg:grid-cols-3">
@@ -56,7 +55,7 @@
                             </x-button.secondary>
                             <x-button.primary href="#contact" classes="col-span-2 md:col-span-1" title="Vous avez des questions ?" @click.prevent="scrollToTarget('#contact')">
                                 J'ai un projet
-                                </x-button-primary>
+                            </x-button.primary>
                         </div>
 
                     </div>

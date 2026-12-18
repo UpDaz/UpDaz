@@ -26,11 +26,11 @@
             </ul>
             <p class="text-md leading-relaxed">
                 RGPD Mask réduit fortement les données personnelles transmises, mais aucune détection automatique
-                n’est infaillible : c’est une obligation de moyens. Le banc d’essai et les exceptions servent justement
+                n’est infaillible&nbsp;: c’est une obligation de moyens. Le banc d’essai et les exceptions servent justement
                 à vérifier et corriger la détection sur vos propres textes.
             </p>
             <p class="text-md leading-relaxed">
-                RGPD Mask est édité par UpDaz : je l’ai conçu et je le développe avec la même rigueur que les
+                RGPD Mask est édité par UpDaz&nbsp;: je l’ai conçu et je le développe avec la même rigueur que les
                 <a href="{{ route('laravel') }}" class="btn btn-white btn-xs">applications métier</a> de mes clients.
             </p>
         </div>

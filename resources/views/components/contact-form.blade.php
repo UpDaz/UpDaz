@@ -51,7 +51,7 @@
                 @include('elements.icon.warning')
             </span>
             <span x-show="error === 'throttled'" class="text-lg">
-                Trop de messages envoyés en peu de temps. Votre message est conservé : réessayez dans une minute.
+                Trop de messages envoyés en peu de temps. Votre message est conservé&nbsp;: réessayez dans une minute.
             </span>
             <span x-show="error === 'invalid'" class="text-lg">
                 Certains champs sont invalides. Vérifiez votre adresse email et la longueur de votre message, puis renvoyez-le.

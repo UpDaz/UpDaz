@@ -11,7 +11,7 @@
                 </div>
                 <p class="text-md my-4 leading-relaxed">
                     Un scénario Make qui résume les e-mails clients, un workflow n8n qui trie des CV, un Zap qui
-                    qualifie des fiches contact : chaque fois, le prompt transmis à ChatGPT, Claude ou Mistral contient
+                    qualifie des fiches contact&nbsp;: chaque fois, le prompt transmis à ChatGPT, Claude ou Mistral contient
                     des noms, des adresses, des numéros de téléphone, parfois des IBAN.
                 </p>
                 <p class="text-md my-4 leading-relaxed">

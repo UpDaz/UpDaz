@@ -6,12 +6,12 @@
                     <div class="box box-secondary box-sm shrink-0 *:h-auto *:w-12">
                         @include('elements.icon.question-mark')
                     </div>
-                    <h2>Pourquoi choisir <span class="text-yellow">Laravel</span> pour votre application métier ?</h2>
+                    <h2>Pourquoi choisir <span class="text-yellow">Laravel</span> pour votre application métier&nbsp;?</h2>
                 </div>
                 <p class="text-md my-4 leading-relaxed">
                     <a target="_blank" href="https://laravel.com/" class="btn btn-white btn-xs">Laravel</a> est le framework PHP
                     le plus utilisé pour développer des applications web professionnelles. Pour vous, cela se traduit
-                    par des bénéfices concrets :
+                    par des bénéfices concrets&nbsp;:
                 </p>
                 <ul class="text-md my-4 flex list-disc flex-col gap-2 pl-6 leading-relaxed">
                     <li>

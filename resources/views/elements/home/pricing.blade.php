@@ -8,13 +8,14 @@
                     <h4 class="text-yellow mb-4 pb-4 text-4xl leading-none">
                         <span>CMS</span>
                     </h4>
+                    <p class="mb-4 text-sm font-bold text-white">À partir de 1&nbsp;500&nbsp;€&nbsp;HT · 2 à 6 semaines</p>
                 </x-slot:title>
                 <div class="flex flex-col gap-2">
                     <x-skills.item text="Design personnalisable" />
                     <x-skills.item text="Édition du contenu (CMS)" />
                     <x-skills.item text="Site moderne et performant" />
                     <x-skills.item text="Hébergement intégré sécurisé" />
-                    <x-skills.item text="Optimisations SEO" />
+                    <x-skills.item text="SEO et contenu structuré pour les moteurs IA" />
                 </div>
                 <div class="mt-8">
                     <x-button.secondary href="{{ route('webflow') }}" title="Lien page Webflow">
@@ -31,6 +32,7 @@
                             <h4 class="text-yellow mb-4 pb-4 text-4xl leading-none">
                                 <span>sur mesure</span>
                             </h4>
+                            <p class="mb-4 text-sm font-bold text-white">À partir de 3&nbsp;000&nbsp;€&nbsp;HT · 1 à 3 mois</p>
                         </x-slot:title>
                         <div class="flex flex-col gap-2">
                             <x-skills.item text="Digitalisation de vos processus métier" />
@@ -39,6 +41,8 @@
                             <x-skills.item text="Scalable - Montée en puissance" />
                             <x-skills.item text="Écosystème poussé" />
                             <x-skills.item text="Mises à jour régulières de la technologie" />
+                            <x-skills.item text="Code challengé par l’IA, relu et testé" />
+                            <x-skills.item text="Agents IA intégrables" />
                         </div>
                         <div class="mt-8">
                             <x-button.primary href="{{ route('laravel') }}" title="Développement d’application Laravel à Bordeaux">
@@ -56,6 +60,7 @@
                         <h4 class="text-yellow mb-4 pb-4 text-4xl leading-none">
                             <span>e-commerce</span>
                         </h4>
+                        <p class="mb-4 text-sm font-bold text-white">À partir de 5&nbsp;000&nbsp;€&nbsp;HT · 2 à 3 mois</p>
                     </x-slot:title>
                     <div class="flex flex-col gap-2">
                         <x-skills.item text="Tout ce qu'intègre une application web sur mesure" />
@@ -64,6 +69,7 @@
                         <x-skills.item text="Tunnel de commande optimisé pour convertir le visiteur en client" />
                         <x-skills.item text="Aucun frais de transaction sur les ventes" />
                         <x-skills.item text="Interface d'administration personnalisable" />
+                        <x-skills.item text="Pensée pour être visible dans les réponses des moteurs IA" />
                     </div>
                     <div class="mt-8">
                         <x-button.secondary href="{{ route('ecommerce') }}" title="Création de site e-commerce sur mesure">

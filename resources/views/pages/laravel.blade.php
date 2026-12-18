@@ -2,13 +2,13 @@
 
 @section('title', 'Création d’applications web Laravel à Bordeaux – UpDaz')
 
-@section('meta-description', 'Développeur Laravel à Bordeaux : applications web métier sur mesure (CRM, outils internes, API, e-commerce), développement et maintenance.')
+@section('meta-description', 'Développeur Laravel à Bordeaux : applications métier sur mesure (CRM, outils internes, API), code challengé par l’IA, relu et testé. Dès 3 000 € HT.')
 
 @push('structured-data')
     @include('elements.schema.service', [
         'name' => 'Développement d’applications web Laravel à Bordeaux',
         'serviceType' => 'Développement d’applications web sur mesure',
-        'description' => 'Création, reprise et maintenance d’applications web métier sur mesure avec Laravel : CRM, outils internes, extranets, API et e-commerce.',
+        'description' => 'Création, reprise et maintenance d’applications web métier sur mesure avec Laravel : CRM, outils internes, extranets, API et e-commerce.',
         'url' => route('laravel'),
     ])
     @include('elements.schema.breadcrumb', [

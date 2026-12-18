@@ -6,5 +6,4 @@
             @include('elements.rules.horizontal')
         </div>
     </div>
-    <span class="absolute text-xs text-white -rotate-90 font-title right-4 top-4">1x1</span>
 </div>

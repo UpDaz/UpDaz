@@ -48,7 +48,7 @@
                             ]" />
                         @endif
                         <div class="font-title relative col-span-2 mb-1 min-w-0 truncate leading-8 text-white">
-                            <span class="text-xs">Catégories :</span>
+                            <span class="text-xs">Catégories&nbsp;:</span>
                             @foreach ($article->categoriesWithMainFirst() as $articleCategory)
                                 <a class="btn btn-secondary btn-xs" title="Lien page catégorie article {{ $articleCategory->name }}" href="{{ route('category', ['slug' => $articleCategory->slug]) }}">{{ $articleCategory->name }}</a>
                             @endforeach
@@ -81,6 +81,7 @@
             </div>
         </div>
     </div>
+    @include('elements.article.author', ['category' => $article->category])
     <x-articles-with-same-category :article="$article" />
 @endsection
 

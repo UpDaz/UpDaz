@@ -27,7 +27,7 @@
             <div class="flex flex-col gap-1">
                 <span class="text-left font-semibold leading-none">{{ $name }}</span>
                 <div class="flex items-center gap-2 text-xs text-white/75">
-                    <span class="sr-only">Note : {{ $rating }} sur 5</span>
+                    <span class="sr-only">Note&nbsp;: {{ $rating }} sur 5</span>
                     <span class="flex" aria-hidden="true">
                         @for ($i = 1; $i <= 5; $i++)
                             <span class="{{ $i <= $rating ? 'text-yellow' : 'text-white/30' }} *:size-3">

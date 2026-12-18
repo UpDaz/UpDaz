@@ -7,7 +7,7 @@
                         @include('elements.icon.question-mark')
                     </div>
                     <h2><span class="text-yellow">Webflow</span>
-                        qu'est-ce que c'est ?</h2>
+                        qu'est-ce que c'est&nbsp;?</h2>
                 </div>
                 <p class="my-4 leading-relaxed text-md">
                     Webflow est une plateforme de création de site internet et de gestion de contenu (CMS) en ligne.

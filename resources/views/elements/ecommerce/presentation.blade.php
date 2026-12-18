@@ -21,7 +21,7 @@
                         clients.</li>
                 </ul>
                 <p class="my-4 leading-relaxed text-md">
-                    Une boutique Lunar est avant tout une application Laravel : elle repose sur la même
+                    Une boutique Lunar est avant tout une application Laravel&nbsp;: elle repose sur la même
                     <a class="btn btn-white btn-xs" href="{{ route('laravel') }}#stack">stack technique</a> et bénéficie du même
                     suivi que mes autres projets, de la mise en ligne à la
                     <a class="btn btn-white btn-xs" href="{{ route('laravel') }}#reprise-maintenance">maintenance</a>.

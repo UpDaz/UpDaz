@@ -11,7 +11,7 @@
         </div>
     </nav>
     <a href="https://www.rgpd-mask.fr/" target="_blank" rel="noopener" class="bg-blue-dark mx-2 flex h-10 items-center justify-center gap-2 border-white/10 px-4 text-xs font-medium text-white hover:underline md:mx-4 md:text-sm" :class="displayMenu ? (windowScrollY > 0 ? 'shadow-md' : '') : ''" x-cloak>
-        <span class="text-yellow font-semibold">Nouveau :</span> <span class="hidden md:inline-block">protégez vos données personnelles avec</span> RGPD Mask <span class="btn btn-white btn-xs text-dark">@include('elements.icon.arrow-right')</span>
+        <span class="text-yellow font-semibold">Nouveau&nbsp;:</span> <span class="hidden md:inline-block">protégez vos données personnelles avec</span> RGPD Mask <span class="btn btn-white btn-xs text-dark">@include('elements.icon.arrow-right')</span>
         <span class="sr-only">(nouvel onglet)</span>
     </a>
 </div>

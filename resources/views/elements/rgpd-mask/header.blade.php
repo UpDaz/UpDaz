@@ -6,7 +6,7 @@
                     <div class="box box-secondary box-sm shrink-0 *:h-auto *:w-12">
                         <img src="{{ asset('img/logos/rgpd-mask-symbol.svg') }}" alt="Logo RGPD Mask" />
                     </div>
-                    <h1 class="font-title text-4xl font-bold text-white xl:text-5xl">
+                    <h1 class="font-title text-4xl font-bold text-white">
                         Masquer les données personnelles avant de les envoyer à l’IA
                     </h1>
                 </div>
@@ -17,7 +17,7 @@
                 </p>
                 <div class="grid w-full gap-4 *:w-full lg:grid-cols-2">
                     <x-button.secondary href="#fonctionnement" title="Fonctionnement de RGPD Mask">
-                        Comment ça marche ?
+                        Comment ça marche&nbsp;?
                     </x-button.secondary>
                     <x-button.secondary href="#tarifs" title="Tarifs de RGPD Mask">
                         Tarifs
@@ -44,7 +44,7 @@
                     </button>
                 </div>
                 <figcaption class="font-text text-gray text-sm">
-                    RGPD Mask en action : les données personnelles sont masquées avant l’envoi à l’IA, puis
+                    RGPD Mask en action&nbsp;: les données personnelles sont masquées avant l’envoi à l’IA, puis
                     restaurées dans la réponse.
                 </figcaption>
             </figure>

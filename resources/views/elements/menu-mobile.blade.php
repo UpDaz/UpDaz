@@ -25,7 +25,7 @@
                     </x-button.secondary>
                 </li>
                 <li>
-                    <x-button.secondary href="{{ route('home') }}#competences" @click.prevent="scrollToTarget('#competences')" title="Mes competences">
+                    <x-button.secondary href="{{ route('home') }}#competences" @click.prevent="scrollToTarget('#competences')" title="Mes compétences">
                         Compétences
                     </x-button.secondary>
                 </li>
@@ -35,8 +35,8 @@
                     </x-button.secondary>
                 </li>
                 <li>
-                    <x-button.secondary href="{{ route('laravel') }}" title="Développeur Laravel à Bordeaux">
-                        Application Laravel
+                    <x-button.secondary href="{{ route('laravel') }}" title="Applications métier sur mesure avec Laravel">
+                        Applications métier
                     </x-button.secondary>
                 </li>
                 <li>
@@ -45,8 +45,8 @@
                     </x-button.secondary>
                 </li>
                 <li>
-                    <x-button.secondary href="{{ route('webflow') }}" title="CMS">
-                        CMS
+                    <x-button.secondary href="{{ route('webflow') }}" title="Sites vitrines Webflow">
+                        Sites Webflow
                     </x-button.secondary>
                 </li>
                 <li>
@@ -55,7 +55,7 @@
                     </x-button.secondary>
                 </li>
                 <li>
-                    <x-button.secondary href="{{ route('articles') }}" title="Actualités / articles">
+                    <x-button.secondary href="{{ route('articles') }}" title="Blog">
                         Blog
                     </x-button.secondary>
                 </li>

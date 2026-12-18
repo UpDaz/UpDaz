@@ -7,7 +7,7 @@
             <h2>Les clients Updaz</h2>
         </div>
         <div class="flex flex-col gap-4">
-            <h3 class="text-xl">Des retours qui parlent d'eux-même</h3>
+            <h3 class="text-xl">Des retours qui parlent d'eux-mêmes</h3>
             <div class="flex gap-4 md:gap-8 overflow-y-visible items-start -ml-6 p-6 -mt-6 overflow-x-auto no-scrollbar *:w-70 lg:*:w-80 *:shrink-0">
                 @foreach($reviews as $review)
                     <x-review :name="$review->name" :source="$review->platform->value" :date="$review->formattedDate()" :rating="$review->rating">

@@ -5,8 +5,8 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     @php
-        $defaultTitle = 'Développeur Laravel & Webflow freelance à Bordeaux – UpDaz';
-        $defaultDescription = 'Développeur web freelance à Bordeaux : applications métier et e-commerce sur mesure avec Laravel, sites vitrines Webflow. Conseil et maintenance.';
+        $defaultTitle = 'Développeur d’applications métier sur mesure à Bordeaux';
+        $defaultDescription = 'Applications métier sur mesure à Bordeaux : Laravel, e-commerce, sites Webflow. L’IA challenge mon travail, chaque livraison est relue et testée.';
     @endphp
     <title>@yield('title', $defaultTitle)</title>
     <meta name="description" content="@yield('meta-description', $defaultDescription)" />

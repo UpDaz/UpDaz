@@ -10,7 +10,7 @@
                 </div>
                 <p class="text-md my-4 leading-relaxed">
                     Le sur mesure n’est pas réservé aux gros catalogues. Ce n’est pas la taille du projet qui
-                    compte, mais ce que vous attendez de votre boutique :
+                    compte, mais ce que vous attendez de votre boutique&nbsp;:
                 </p>
                 <ul class="text-md my-4 flex list-disc flex-col gap-2 pl-6 leading-relaxed">
                     <li>

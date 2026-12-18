@@ -27,6 +27,8 @@
         @include('elements.rgpd-mask.pricing')
         @include('elements.separators.right')
         @include('elements.rgpd-mask.articles')
+        @include('elements.separators.center')
+        @include('elements.rgpd-mask.services')
         @include('elements.separators.extern')
         @include('elements.rgpd-mask.faq')
     </div>

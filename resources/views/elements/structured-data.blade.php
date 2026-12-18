@@ -7,7 +7,7 @@
                     '@type' => 'ProfessionalService',
                     '@id' => route('home') . '#organization',
                     'name' => 'UpDaz',
-                    'description' => 'Développeur web freelance à Bordeaux : applications métier et e-commerce sur mesure avec Laravel, sites vitrines avec Webflow.',
+                    'description' => 'Développeur d’applications métier sur mesure à Bordeaux : applications Laravel, boutiques e-commerce et sites vitrines Webflow.',
                     'email' => 'matthieu@updaz.fr',
                     'priceRange' => '€€',
                     'address' => [

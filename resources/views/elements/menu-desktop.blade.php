@@ -10,16 +10,16 @@
         </li>
         <li>
             <a href="{{ route('home') }}#competences"
-                title="Mes competences"
+                title="Mes compétences"
                 class="btn btn-white btn-xs">
                 Compétences
             </a>
         </li>
         <li class="relative">
-            <a href="{{ route('laravel') }}" title="Développeur Laravel à Bordeaux"
+            <a href="{{ route('laravel') }}" title="Applications métier sur mesure avec Laravel"
                 class="btn btn-white btn-xs"
                 @if(request()->routeIs('laravel')) aria-current="page" @endif>
-                Application Laravel
+                Applications métier
             </a>
         </li>
         <li class="relative">
@@ -30,10 +30,10 @@
             </a>
         </li>
         <li class="relative">
-            <a href="{{ route('webflow') }}" title="CMS"
+            <a href="{{ route('webflow') }}" title="Sites vitrines Webflow"
                 class="btn btn-white btn-xs"
                 @if(request()->routeIs('webflow')) aria-current="page" @endif>
-                CMS
+                Sites Webflow
             </a>
         </li>
         <li class="relative">
@@ -44,7 +44,7 @@
             </a>
         </li>
         <li class="relative">
-            <a href="{{ route('articles') }}" title="Actualités"
+            <a href="{{ route('articles') }}" title="Blog"
                 class="btn btn-white btn-xs"
                 @if(request()->routeIs('articles')) aria-current="page" @endif>
                 Blog

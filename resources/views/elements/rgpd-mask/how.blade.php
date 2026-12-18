@@ -43,7 +43,7 @@
             </x-skills.box>
         </div>
         <p class="mx-auto max-w-3xl text-center">
-            La table de correspondance entre balises et données n’existe que le temps de la requête : elle n’est
+            La table de correspondance entre balises et données n’existe que le temps de la requête&nbsp;: elle n’est
             jamais conservée.
         </p>
     </div>

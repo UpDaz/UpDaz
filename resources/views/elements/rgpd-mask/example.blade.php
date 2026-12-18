@@ -15,6 +15,6 @@
         </p>
     </div>
     <figcaption class="font-text text-xs text-gray">
-        Exemple : les données personnelles sont remplacées par des balises, puis réinjectées dans la réponse.
+        Exemple&nbsp;: les données personnelles sont remplacées par des balises, puis réinjectées dans la réponse.
     </figcaption>
 </figure>

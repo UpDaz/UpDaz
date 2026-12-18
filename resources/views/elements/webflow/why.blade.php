@@ -8,28 +8,30 @@
                         @include('elements.icon.check-list')
                     </div>
                     <h2>
-                        Pourquoi choisir Webflow ?
+                        Pourquoi choisir Webflow&nbsp;?
                     </h2>
                 </div>
                 <p class="leading-relaxed text-md">
-                    Webflow simplifie la création de sites professionnels sans compétences techniques. Son interface
-                    visuelle intuitive permet de concevoir des designs sur mesure, tout en profitant de performances
-                    dignes des meilleurs CMS.
+                    Webflow vous permet de <b>mettre à jour votre site vous-même</b>, sans compétences techniques, une
+                    fois qu’il est conçu et mis en ligne. Son interface visuelle permet de concevoir des designs sur
+                    mesure, tout en profitant de performances dignes des meilleurs CMS. Le site se connecte à Make, n8n
+                    ou Zapier pour automatiser le traitement de vos formulaires, y compris avec un traitement IA des
+                    demandes, protégé par <a href="{{ route('rgpdMask') }}" class="btn btn-white btn-xs">RGPD Mask</a>.
                 </p>
                 <div class="flex flex-col items-start md:flex-row md:items-center gap-8">
                     <div class="box box-secondary box-sm shrink-0 *:h-auto *:w-12">
                         @include('elements.icon.www')
                     </div>
                     <h2>
-                        Utiliser Webflow pour quels types de sites ?
+                        Utiliser Webflow pour quels types de sites&nbsp;?
                     </h2>
                 </div>
                 <p class="leading-relaxed text-md">
-                    Webflow s’adapte à vos besoins :<br/>
+                    Webflow s’adapte à vos besoins&nbsp;:<br/>
                     <ul>
                         <li><b>Landing page / Site vitrine</b> → Idéal pour présenter un service ou un produit</li>
                         <li><b>Site CMS</b> → Gérez vos contenus dynamiquement (articles, actualités…)</li>
-                        <li><b>E-commerce</b> → Vendez en ligne simplement</li>
+                        <li><b>E-commerce</b> → Pour un budget inférieur à 5&nbsp;000&nbsp;€&nbsp;HT, avec des concessions&nbsp;: petit catalogue, sans logique métier. Au-delà, voir la <a href="{{ route('ecommerce') }}" class="btn btn-white btn-xs">création de site e-commerce sur mesure</a>.</li>
                     </ul>
                 </p>
             </div>

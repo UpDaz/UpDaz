@@ -12,7 +12,7 @@
                 </div>
                 <p class="text-md leading-relaxed">
                     Shopify est un service américain par abonnement, dont le coût augmente avec vos ventes.
-                    Prestashop est un CMS généraliste, pensé pour convenir à toutes les boutiques : il embarque
+                    Prestashop est un CMS généraliste, pensé pour convenir à toutes les boutiques&nbsp;: il embarque
                     quantité de fonctions dont vous ne vous servez pas et se prête mal aux évolutions sur mesure.
                     Avec une boutique développée pour vous, vous gardez la main sur ce que vous payez, sur
                     l’endroit où vivent vos données et sur la façon dont votre site évolue.

@@ -6,11 +6,11 @@
         ],
         'Essentiel' => [
             'audience' => 'Pour vos premières automatisations en production',
-            'details' => ['Dès 9 € HT par mois', 'Plus d’appels et des prompts plus longs'],
+            'details' => ['Dès 9 € HT par mois', 'Plus d’appels et des prompts plus longs'],
         ],
         'Pro et Entreprise' => [
             'audience' => 'Pour les usages intensifs et les équipes',
-            'details' => ['Plusieurs clés, historique plus long', 'Minification et consigne personnalisée'],
+            'details' => ['Dès 29 € HT par mois', 'Plusieurs clés, historique plus long', 'Minification et consigne personnalisée'],
         ],
         'Sur mesure' => [
             'audience' => 'Pour les gros volumes',

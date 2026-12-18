@@ -1,7 +1,7 @@
 <section id="etude-de-cas" class="-mt-24 pt-24">
     <div class="container mx-auto flex flex-col gap-8 md:gap-16">
         <div class="flex flex-col gap-4 md:text-center">
-            <h2>Étude de cas :<br />la boutique en ligne <span class="text-yellow">PadelReference</span></h2>
+            <h2>Étude de cas&nbsp;:<br />la boutique en ligne <span class="text-yellow">PadelReference</span></h2>
             <p>
                 <a href="https://www.padelreference.com/fr/" target="_blank" class="btn btn-white btn-xs" title="PadelReference">PadelReference</a>,
                 spécialiste de l’équipement de padel, vendait sur un Prestashop qui n’était plus maintenu ni mis à
@@ -12,7 +12,7 @@
         <div class="grid grid-cols-1 gap-8 text-center sm:grid-cols-3 lg:grid-cols-5">
             <x-reference style="flex items-center">
                 <dl class="box box-secondary w-full flex-col gap-2 self-stretch font-text">
-                    <dt class="order-2">sur le nombre commandes par jour</dt>
+                    <dt class="order-2">sur le nombre de commandes par jour</dt>
                     <dd class="font-title text-yellow order-1 text-3xl font-bold">×6</dd>
                 </dl>
             </x-reference>

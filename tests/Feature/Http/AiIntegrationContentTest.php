@@ -23,6 +23,6 @@ class AiIntegrationContentTest extends TestCase
         $response = $this->get(route('home'));
 
         $response->assertOk();
-        $response->assertSeeInOrder(['Intelligence artificielle', 'Data / Analytics']);
+        $response->assertSeeInOrder(['challenger et automatiser', 'Data / Analytics']);
     }
 }

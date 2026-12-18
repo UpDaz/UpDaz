@@ -9,9 +9,9 @@
                     <h2>Intégrer l’<span class="text-yellow">intelligence artificielle</span> à votre application</h2>
                 </div>
                 <p class="text-md my-4 leading-relaxed">
-                    Une application métier est le bon endroit pour mettre l’IA au travail : elle connaît vos
+                    Une application métier est le bon endroit pour mettre l’IA au travail&nbsp;: elle connaît vos
                     données, vos règles et vos utilisateurs. J’intègre des agents IA là où ils font gagner du
-                    temps, en gardant un humain aux commandes :
+                    temps, en gardant un humain aux commandes&nbsp;:
                 </p>
                 <ul class="text-md my-4 flex list-disc flex-col gap-2 pl-6 leading-relaxed">
                     <li>
@@ -32,19 +32,21 @@
                     </li>
                 </ul>
                 <p class="text-md my-4 leading-relaxed">
-                    Je l’applique d’abord à mon propre outil : le blog de ce site s’appuie sur des agents IA
+                    Je l’applique d’abord à mon propre outil&nbsp;: le blog de ce site s’appuie sur des agents IA
                     développés avec Laravel, qui assurent la veille des sources, proposent des sujets et rédigent
                     des brouillons, que je valide avant publication. Retrouvez mes retours dans les
                     <a href="{{ route('category', ['slug' => 'intelligence-artificielle']) }}" class="btn btn-white btn-xs">articles
-                        sur l’intelligence artificielle</a>.
+                        sur l’intelligence artificielle</a>, dont
+                    <a href="{{ route('article', ['categorySlug' => 'laravel', 'slug' => 'laravel-ia-agents-garde-fous']) }}" class="btn btn-white btn-xs">Laravel
+                        IA&nbsp;: intégrer des agents sans perdre le contrôle</a>.
                 </p>
                 <p class="text-md my-4 leading-relaxed">
-                    Vos prompts contiennent des données personnelles ? J’ai développé
+                    Vos prompts contiennent des données personnelles&nbsp;? J’ai développé
                     <a href="{{ route('rgpdMask') }}" class="btn btn-white btn-xs">RGPD Mask pour les masquer avant l’envoi au
                         fournisseur d’IA</a>, puis les restaurer dans la réponse.
                 </p>
                 <p class="text-md my-4 leading-relaxed">
-                    J’utilise aussi l’IA pour développer : elle accélère l’écriture du code et des tests, et
+                    J’utilise aussi l’IA pour développer&nbsp;: elle accélère l’écriture du code et des tests, et
                     chaque ligne livrée reste relue, testée et assumée par un développeur expérimenté.
                 </p>
             </div>

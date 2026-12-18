@@ -2,13 +2,13 @@
 
 @section('title', 'Création de site e-commerce sur mesure à Bordeaux – UpDaz')
 
-@section('meta-description', 'Site e-commerce sur mesure à Bordeaux avec Laravel et Lunar : coûts maîtrisés, sans commission ni abonnement, données hébergées en France.')
+@section('meta-description', 'Site e-commerce sur mesure à Bordeaux avec Laravel et Lunar : sans commission ni abonnement, données en France, code relu et testé. Dès 5 000 € HT.')
 
 @push('structured-data')
     @include('elements.schema.service', [
         'name' => 'Création de site e-commerce sur mesure à Bordeaux',
         'serviceType' => 'Développement de site e-commerce sur mesure',
-        'description' => 'Développement de boutiques en ligne sur mesure avec Laravel et Lunar : catalogue, commande B2B, stocks, intégrations logistiques, migration depuis Prestashop ou Shopify et maintenance.',
+        'description' => 'Développement de boutiques en ligne sur mesure avec Laravel et Lunar : catalogue, commande B2B, stocks, intégrations logistiques, migration depuis Prestashop ou Shopify et maintenance.',
         'url' => route('ecommerce'),
     ])
     @include('elements.schema.breadcrumb', [

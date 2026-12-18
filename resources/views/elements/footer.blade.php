@@ -5,16 +5,21 @@
                 title="UpDaz" loading="lazy">
         </a>
         <div class="hidden w-0.5 self-stretch rounded-full bg-gray sm:block"></div>
-        <p class="text-sm text-white">
-            © {{ date('Y') }} UpDaz -
-            <a href="{{ route('legal-notices') }}" title="Mentions légales UpDaz" class="-my-3 inline-block py-3">
-                Mentions légales
-            </a>
-            -
-            <a href="{{ route('rgpdMask') }}" title="RGPD Mask : masquage des données personnelles pour l’IA" class="-my-3 inline-block py-3">
-                RGPD Mask, masquage des données personnelles pour l’IA
-            </a>
-        </p>
+        <div class="flex flex-col gap-2 text-sm text-white">
+            <p>UpDaz, développeur d’applications métier sur mesure à Bordeaux</p>
+            <ul class="flex flex-wrap gap-x-4" aria-label="Offres UpDaz">
+                <li><a href="{{ route('laravel') }}" title="Applications métier sur mesure avec Laravel" class="-my-3 inline-block py-3">Applications métier</a></li>
+                <li><a href="{{ route('ecommerce') }}" title="Création de site e-commerce sur mesure" class="-my-3 inline-block py-3">E-commerce</a></li>
+                <li><a href="{{ route('webflow') }}" title="Sites vitrines Webflow" class="-my-3 inline-block py-3">Sites Webflow</a></li>
+                <li><a href="{{ route('rgpdMask') }}" title="RGPD Mask&nbsp;: masquage des données personnelles pour l’IA" class="-my-3 inline-block py-3">RGPD Mask</a></li>
+            </ul>
+            <p>
+                © {{ date('Y') }} UpDaz -
+                <a href="{{ route('legal-notices') }}" title="Mentions légales UpDaz" class="-my-3 inline-block py-3">
+                    Mentions légales
+                </a>
+            </p>
+        </div>
         <span class="inline-flex justify-center mt-4 sm:ml-auto sm:mt-0 sm:justify-start gap-4">
             <a href="https://fr.linkedin.com/in/matthieu-dazord" target="_blank" title="Linkedin"
                 class="btn btn-secondary btn-sm px-2!">

@@ -2,12 +2,12 @@
     <div class="flex items-center justify-center relative py-16 pb-8 lg:pt-8 lg:min-h-[80vh]">
         <div class="container flex flex-col items-center gap-20 mx-auto md:flex-row">
             <div class="flex flex-col gap-12 lg:grow md:w-1/2 md:items-start md:text-left">
-                <h1 class="text-4xl xl:text-5xl font-bold text-white font-title">
+                <h1 class="font-title text-4xl font-bold text-white">
                     Création de site Webflow à Bordeaux
                 </h1>
                 <p class="font-text">
-                    UpDaz vous accompagne pour concevoir un <span class="text-yellow">site CMS, performant et adapté à
-                        vos besoins</span>.
+                    Je conçois votre site Webflow à partir de votre métier et de vos clients&nbsp;: <span class="text-yellow">rapide,
+                        facile à mettre à jour</span>, et structuré pour être compris par Google comme par les moteurs IA.
                 </p>
                 <div class="grid *:w-full gap-4 lg:grid-cols-2 w-full">
                     <x-button.secondary href="#presentation" @click.prevent="scrollToTarget('#presentation')"

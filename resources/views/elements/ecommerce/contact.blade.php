@@ -6,7 +6,7 @@
               <div class="box box-secondary box-sm shrink-0 *:h-auto *:w-12">
                   @include('elements.icon.discussion-question')
               </div>
-              <h2>Vous avez un projet ou souhaitez en savoir plus ?</h2>
+              <h2>Vous avez un projet ou souhaitez en savoir plus&nbsp;?</h2>
           </div>
           <p>Envoyez-moi un message grâce à ce formulaire et je vous répondrai dans les plus brefs délais.</p>
         </div>

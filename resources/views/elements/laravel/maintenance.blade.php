@@ -12,7 +12,7 @@
                 </div>
                 <p class="text-md my-4 leading-relaxed">
                     Votre application Laravel existe déjà, mais le développeur n’est plus disponible, la version du
-                    framework est obsolète ou chaque évolution devient risquée ? Je reprends votre projet en main :
+                    framework est obsolète ou chaque évolution devient risquée&nbsp;? Je reprends votre projet en main&nbsp;:
                 </p>
                 <ul class="text-md my-4 flex list-disc flex-col gap-2 pl-6 leading-relaxed">
                     <li>

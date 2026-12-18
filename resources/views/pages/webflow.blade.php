@@ -2,13 +2,13 @@
 
 @section('title', 'Création de site Webflow à Bordeaux – UpDaz')
 
-@section('meta-description', 'Développeur Webflow à Bordeaux : sites vitrines et CMS rapides, bien référencés, dont vous gardez la main sur le contenu. Design, intégration, SEO.')
+@section('meta-description', 'Développeur Webflow à Bordeaux : sites vitrines et CMS rapides, bien référencés, dont vous gardez la main sur le contenu. Design, intégration, SEO.')
 
 @push('structured-data')
     @include('elements.schema.service', [
         'name' => 'Création de site Webflow à Bordeaux',
         'serviceType' => 'Création de site vitrine et CMS avec Webflow',
-        'description' => 'Conception de sites vitrines et CMS avec Webflow : design, intégration, optimisation SEO et formation à la gestion du contenu.',
+        'description' => 'Conception de sites vitrines et CMS avec Webflow : design, intégration, optimisation SEO et formation à la gestion du contenu.',
         'url' => route('webflow'),
     ])
     @include('elements.schema.breadcrumb', [

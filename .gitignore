@@ -1,3 +1,4 @@
+
 *-audit/
 */.DS_Store
 .DS_Store
@@ -28,6 +29,7 @@ Homestead.json
 Homestead.yaml
 Makefile
 database/database.sqlite
+docs/*
 graphify-out/*
 makefiles*
 npm-debug.log

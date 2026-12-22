@@ -34,6 +34,7 @@ class GenerateSitemapTest extends TestCase
 
         $this->assertStringContainsString(route('home'), $sitemap);
         $this->assertStringContainsString(route('legal-notices'), $sitemap);
+        $this->assertStringContainsString(route('method'), $sitemap);
         $this->assertStringContainsString(
             route('article', ['categorySlug' => $category->slug, 'slug' => $publishedArticle->slug]),
             $sitemap

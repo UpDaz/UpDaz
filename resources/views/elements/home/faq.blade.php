@@ -5,11 +5,11 @@
         'Quelle est la différence entre un site développé avec Laravel et un site créé avec Webflow ?' =>
             'Un site Laravel/TALL est entièrement sur mesure, idéal pour des applications web ou des fonctionnalités complexes avec un fort impact métier. Un site Webflow est plus rapide à mettre en ligne et convient parfaitement à une entreprise qui veut une présence sur le web avec un site vitrine moderne, responsive et facile à gérer sans compétences techniques.',
         'Comment utilisez-vous l’IA dans vos développements ?' =>
-            'L’IA me sert de second regard : elle relit le code, propose des cas de test et questionne l’architecture comme le cahier des charges. Je reste l’auteur et le responsable de chaque ligne livrée, toujours relue et testée.',
+            'Des agents IA produisent une partie du code, à partir d’un plan que j’ai validé. Chaque modification est testée, contrôlée, puis relue par moi avant livraison. J’en suis le seul responsable.',
         'Le code produit avec l’aide de l’IA est-il sûr ?' =>
             'Il suit le même processus que le reste : revue humaine, tests automatisés, mises à jour de sécurité. L’IA augmente le nombre de vérifications, elle ne les remplace pas.',
         'Que deviennent mes données quand vous utilisez l’IA ?' =>
-            'Le code de votre projet peut être relu avec un assistant IA, sous contrat excluant la réutilisation pour l’entraînement. Dans vos applications et automatisations, les données personnelles sont masquées avec RGPD Mask avant tout envoi à un fournisseur d’IA. Lors d’un diagnostic, seuls les extraits de logs nécessaires sont analysés.',
+            'Pendant le développement, les agents IA travaillent sur le code et des données de test, jamais sur votre base de production. Dans vos applications et automatisations, les données personnelles sont masquées avec RGPD Mask avant tout envoi à un fournisseur d’IA. Lors d’un diagnostic, seuls les extraits de logs nécessaires sont analysés.',
         'Est-ce que UpDaz travaille uniquement avec des entreprises à Bordeaux ?' =>
             'Non. Même si je suis basé à Bordeaux, je collabore avec des entreprises dans toute la France grâce aux outils en ligne, ce qui permet une collaboration fluide et de confiance.',
         'Combien de temps faut-il pour créer un site internet professionnel avec Webflow ou Laravel ?' =>
@@ -41,6 +41,10 @@
                     </x-accordion.item>
                 @endforeach
             </div>
+            <p class="text-center">
+                Étapes, contrôles, données&nbsp;:
+                <a href="{{ route('method') }}" class="btn btn-white btn-xs">voir ma méthode et ma charte d’usage de l’IA</a>
+            </p>
         </div>
     </div>
 </section>

@@ -48,6 +48,7 @@
                 <p class="text-md my-4 leading-relaxed">
                     J’utilise aussi l’IA pour développer&nbsp;: elle accélère l’écriture du code et des tests, et
                     chaque ligne livrée reste relue, testée et assumée par un développeur expérimenté.
+                    <a href="{{ route('method') }}" class="btn btn-white btn-xs">Voir ma méthode</a>
                 </p>
             </div>
         </div>

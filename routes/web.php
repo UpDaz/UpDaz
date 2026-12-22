@@ -93,6 +93,13 @@ Route::get(
 )->name('rgpdMask');
 
 Route::get(
+    '/methode',
+    function () {
+        return view('pages.method');
+    }
+)->name('method');
+
+Route::get(
     '/contact',
     function () {
         return redirect('/');

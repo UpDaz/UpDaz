@@ -23,7 +23,7 @@
         'Combien de temps faut-il pour concevoir et déployer une application web sur mesure avec Laravel ?' =>
             'Comptez 1 à 3 mois pour une première version en production. Le rythme dépend du périmètre et de la cadence des décisions ; les évolutions suivent ensuite par itérations.',
         'Comment l’IA est-elle utilisée pendant le développement ?' =>
-            'L’IA me sert de second regard : elle relit le code, propose des cas de test et questionne l’architecture comme le cahier des charges. Je reste l’auteur et le responsable de chaque ligne livrée, toujours relue et testée.',
+            'Des agents IA produisent une partie du code, à partir d’un plan que j’ai validé. Chaque modification est testée, contrôlée, puis relue par moi avant livraison. J’en suis le seul responsable.',
         'Peut-on ajouter de l’IA à une application existante ?' =>
             'Oui, un agent IA se branche le plus souvent sur vos données et vos écrans existants, sans refonte. Il prépare, trie ou résume ; un humain valide avant toute action sensible.',
         'Travaillez-vous uniquement avec des entreprises à Bordeaux ?' =>

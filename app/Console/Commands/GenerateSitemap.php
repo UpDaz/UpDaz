@@ -63,6 +63,12 @@ class GenerateSitemap extends Command
                 ->setChangeFrequency(Url::CHANGE_FREQUENCY_NEVER)
         );
 
+        $sitemap->add(
+            Url::create(route('method'))
+                ->setPriority(0.6)
+                ->setChangeFrequency(Url::CHANGE_FREQUENCY_YEARLY)
+        );
+
         foreach (self::SERVICE_PAGE_CATEGORIES as $routeName => $categoryId) {
             $servicePage = Url::create(route($routeName))
                 ->setPriority(0.8)

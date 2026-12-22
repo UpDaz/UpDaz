@@ -50,7 +50,7 @@
                             <x-button.secondary href="#competences" @click.prevent="scrollToTarget('#competences')" title="Ce que propose updaz">
                                 Compétences
                             </x-button.secondary>
-                            <x-button.secondary href="#references" href="{{ route('method') }}" title="Methode de travail Updaz">
+                            <x-button.secondary href="{{ route('method') }}" title="Méthode de travail UpDaz">
                                 Méthode
                             </x-button.secondary>
                             <x-button.secondary href="#references" @click.prevent="scrollToTarget('#references')" title="Références Updaz">

@@ -45,7 +45,7 @@
 
 <section id="etapes" class="pt-24 -mt-24">
     <div class="container flex flex-col gap-8 mx-auto md:gap-16">
-        <h2 class="sm:text-center sm:text-4xl">Maitriser votre projet, <span class="text-yellow">étape par étape</span></h2>
+        <h2 class="sm:text-center sm:text-4xl">Maîtriser votre projet, <span class="text-yellow">étape par étape</span></h2>
         <ol class="grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-3 md:gap-x-8 md:gap-y-16">
             @foreach ($steps as $step)
                 <li>

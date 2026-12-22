@@ -68,7 +68,7 @@
                         @endforeach
                     </ul>
                     @isset($tool['link'])
-                        <a href="{{ $tool['link'] }}" title="{{ $tool['title'] }} : masquage des données personnelles pour l’IA" class="remt-auto btn btn-white btn-sm">
+                        <a href="{{ $tool['link'] }}" title="{{ $tool['title'] }} : masquage des données personnelles pour l’IA" class="mt-auto btn btn-white btn-sm">
                             Découvrir {{ $tool['title'] }}
                         </a>
                     @endisset

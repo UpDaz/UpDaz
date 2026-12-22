@@ -1,6 +1,6 @@
 <section>
     <div class="relative flex items-center justify-center py-16 pb-8 lg:min-h-[80vh] lg:pt-8">
-        <div class="container flex flex-col items-center gap-16 mx-auto md:flex-row">
+        <div class="container flex flex-col items-center gap-16 mx-auto lg:flex-row">
             <div class="flex flex-col gap-12 lg:w-1/2 md:items-start md:text-left lg:grow">
                 <h1 class="text-4xl font-bold text-white font-title">
                     Développeur Laravel à <span class="whitespace-nowrap">Bordeaux&nbsp;:</span> applications web sur mesure
@@ -26,7 +26,7 @@
                 </x-button.primary>
 
             </div>
-            <div class="w-full justify-center *:h-auto *:w-full md:w-1/2 lg:flex *:lg:h-[65vh] *:lg:w-auto">
+            <div class="w-full justify-center *:h-auto *:w-full lg:w-1/2 lg:flex *:lg:h-[65vh] *:lg:w-auto">
                 <img src="{{ asset('img/illustrations/laravel.svg') }}" alt="" width="292" height="275" fetchpriority="high" />
             </div>
         </div>

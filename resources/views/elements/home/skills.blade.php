@@ -1,106 +1,97 @@
+@php
+    $skills = [
+        [
+            'icon' => 'calendar',
+            'title' => 'Gestion de projet',
+            'items' => [
+                ['text' => 'Analyse des besoins'],
+                ['text' => 'Rédaction du cahier des charges'],
+                ['text' => 'Gestion et accompagnement des intervenants'],
+                ['text' => 'Proposition du retro-planning'],
+                ['text' => 'Suivis de projet'],
+                ['text' => 'L’IA relève les oublis et contradictions du cahier des charges'],
+            ],
+        ],
+        [
+            'icon' => 'hand-tag',
+            'title' => 'Développement sur mesure',
+            'items' => [
+                ['text' => 'Digitalisation de vos processus métiers'],
+                ['text' => 'Outils adaptés aux utilisateurs'],
+                ['text' => 'Plateforme ergonomique et optimisée'],
+                ['text' => 'Système évolutif et adaptatif'],
+                ['text' => 'Intégration d\'APIs RESTful'],
+                ['text' => 'Chaque fonctionnalité passe une revue IA, puis une revue humaine'],
+            ],
+        ],
+        [
+            'icon' => 'light',
+            'title' => 'IA : challenger et automatiser',
+            'items' => [
+                ['text' => 'Intégration d\'agents IA dans vos outils métier'],
+                ['text' => 'Automatisation des tâches répétitives'],
+                ['text' => 'Synthèse et tri de vos documents'],
+                ['text' => 'Validation humaine des actions sensibles'],
+                ['text' => 'Développement assisté par IA, relu et testé'],
+            ],
+        ],
+        [
+            'icon' => 'view-dot-com',
+            'title' => 'Création de site Webflow',
+            'items' => [
+                ['text' => 'Personnalisation de thème'],
+                ['text' => 'Gestion du contenu CMS'],
+                ['text' => 'Mise en place de système de recherches et filtres'],
+                ['text' => 'Optimisations techniques SEO'],
+                ['text' => 'Installation d’outils “No-Code”'],
+            ],
+        ],
+        [
+            'icon' => 'view-search',
+            'title' => 'SEO - Référencement naturel',
+            'items' => [
+                ['text' => 'Amélioration de la qualité de code'],
+                ['text' => 'Optimisation des performances'],
+                ['text' => 'Optimisation des assets (photos, vidéos, etc)'],
+                ['text' => 'Proposition de contenu'],
+                ['text' => 'Conseils sur les bonnes pratiques'],
+                ['text' => 'Analyse assistée par IA des contenus et des données structurées'],
+            ],
+        ],
+        [
+            'icon' => 'database',
+            'title' => 'Hébergement / Maintenance',
+            'items' => [
+                ['text' => 'Mise en ligne'],
+                ['text' => 'Support technique réactif'],
+                ['text' => 'Mise à jour des modules et des packages'],
+                ['text' => 'Reporting des erreurs'],
+                ['text' => 'Logs et correction de bugs'],
+                ['text' => 'En cas d’incident, analyse des logs avec l’IA pour corriger plus vite'],
+            ],
+        ],
+    ];
+@endphp
+
 <section id="competences" class="-mt-24 pt-24">
     <div class="container mx-auto flex flex-col gap-8 md:gap-16">
         <h2 class="text-center text-3xl sm:text-4xl">Votre projet de A à Z,<br /><span class="text-yellow">à partir de votre métier</span></h2>
         <div class="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-3 md:gap-y-16">
-            <x-skills.box>
-                <x-slot:icon>
-                    @include('elements.icon.calendar')
-                </x-slot:icon>
-                <x-slot:title>
-                    <h3>Gestion de projet</h3>
-                </x-slot:title>
-                <div class="-mb-1 flex flex-col items-start space-y-2.5 text-left">
-                    <x-skills.item text="Analyse des besoins" />
-                    <x-skills.item text="Rédaction du cahier des charges" />
-                    <x-skills.item text="Gestion et accompagnement des intervenants" />
-                    <x-skills.item text="Proposition du retro-planning" />
-                    <x-skills.item text="Suivis de projet" />
-                    <x-skills.item text="L’IA relève les oublis et contradictions du cahier des charges" />
-                </div>
-            </x-skills.box>
-
-            <x-skills.box>
-                <x-slot:icon>
-                    @include('elements.icon.hand-tag')
-                </x-slot:icon>
-                <x-slot:title>
-                    <h3>Développement sur mesure</h3>
-                </x-slot:title>
-                <div class="-mb-1 flex flex-col items-start space-y-2.5 text-left">
-                    <x-skills.item text="Digitalisation de vos processus métiers" />
-                    <x-skills.item text="Outils adaptés aux utilisateurs" />
-                    <x-skills.item text="Plateforme ergonomique et optimisée" />
-                    <x-skills.item text="Système évolutif et adaptatif" />
-                    <x-skills.item text="Intégration d'APIs RESTful" />
-                    <x-skills.item text="Chaque fonctionnalité passe une revue IA, puis une revue humaine" />
-                </div>
-            </x-skills.box>
-
-            <x-skills.box>
-                <x-slot:icon>
-                    @include('elements.icon.light')
-                </x-slot:icon>
-                <x-slot:title>
-                    <h3>IA&nbsp;: challenger et automatiser</h3>
-                </x-slot:title>
-                <div class="-mb-1 flex flex-col items-start space-y-2.5 text-left">
-                    <x-skills.item text="Intégration d'agents IA dans vos outils métier" />
-                    <x-skills.item text="Automatisation des tâches répétitives" />
-                    <x-skills.item text="Synthèse et tri de vos documents" />
-                    <x-skills.item text="Validation humaine des actions sensibles" />
-                    <x-skills.item text="Développement assisté par IA, relu et testé" />
-                </div>
-            </x-skills.box>
-
-            <x-skills.box>
-                <x-slot:icon>
-                    @include('elements.icon.view-dot-com')
-                </x-slot:icon>
-                <x-slot:title>
-                    <h3>Création de site Webflow</h3>
-                </x-slot:title>
-                <div class="-mb-1 flex flex-col items-start space-y-2.5 text-left">
-                    <x-skills.item text="Personnalisation de thème" />
-                    <x-skills.item text="Gestion du contenu CMS" />
-                    <x-skills.item text="Mise en place de système de recherches et filtres" />
-                    <x-skills.item text="Optimisations techniques SEO" />
-                    <x-skills.item text="Installation d’outils “No-Code”" />
-                </div>
-            </x-skills.box>
-
-            <x-skills.box>
-                <x-slot:icon>
-                    @include('elements.icon.view-search')
-                </x-slot:icon>
-                <x-slot:title>
-                    <h3>SEO - Référencement naturel</h3>
-                </x-slot:title>
-                <div class="-mb-1 flex flex-col items-start space-y-2.5 text-left">
-                    <x-skills.item text="Amélioration de la qualité de code" />
-                    <x-skills.item text="Optimisation des performances" />
-                    <x-skills.item text="Optimisation des assets (photos, vidéos, etc)" />
-                    <x-skills.item text="Proposition de contenu" />
-                    <x-skills.item text="Conseils sur les bonnes pratiques" />
-                    <x-skills.item text="Analyse assistée par IA des contenus et des données structurées" />
-                </div>
-            </x-skills.box>
-
-            <x-skills.box>
-                <x-slot:icon>
-                    @include('elements.icon.database')
-                </x-slot:icon>
-                <x-slot:title>
-                    <h3>Hébergement / Maintenance</h3>
-                </x-slot:title>
-                <div class="-mb-1 flex flex-col items-start space-y-2.5 text-left">
-                    <x-skills.item text="Mise en ligne" />
-                    <x-skills.item text="Support technique réactif" />
-                    <x-skills.item text="Mise à jour des modules et des packages" />
-                    <x-skills.item text="Reporting des erreurs" />
-                    <x-skills.item text="Logs et correction de bugs" />
-                    <x-skills.item text="En cas d’incident, analyse des logs avec l’IA pour corriger plus vite" />
-                </div>
-            </x-skills.box>
+            @foreach($skills as $skill)
+                <x-skills.box>
+                    <x-slot:icon>
+                        @include("elements.icon.{$skill['icon']}")
+                    </x-slot:icon>
+                    <x-slot:title>
+                        <h3>{{ $skill['title'] }}</h3>
+                    </x-slot:title>
+                    <div class="-mb-1 flex flex-col items-start space-y-2.5 text-left">
+                        @foreach($skill['items'] as $item)
+                            <x-skills.item :text="$item['text']" :href="$item['href'] ?? null" />
+                        @endforeach
+                    </div>
+                </x-skills.box>
+            @endforeach
 
             <div class="col-span-full">
                 <div class="mx-auto grid grid-cols-1 gap-12 md:w-1/2 md:gap-y-16 lg:w-1/3">

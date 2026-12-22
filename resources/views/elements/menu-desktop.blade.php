@@ -1,18 +1,11 @@
 <div class="hidden lg:block">
     <ul
-        class="flex flex-col justify-around items-center mt-24 text-lg text-center md:mt-0 h-2/3 md:flex-row md:space-x-4 lg:space-x-4 md:text-sm md:font-medium md:text-left">
+        class="flex flex-col items-center justify-around mt-24 text-lg text-center md:mt-0 h-2/3 md:flex-row md:space-x-4 lg:space-x-4 md:text-sm md:font-medium md:text-left">
         <li>
             <a href="{{ route('home') }}#presentation"
                 title="Présentation"
                 class="btn btn-white btn-xs">
                 À propos
-            </a>
-        </li>
-        <li>
-            <a href="{{ route('home') }}#competences"
-                title="Mes compétences"
-                class="btn btn-white btn-xs">
-                Compétences
             </a>
         </li>
         <li class="relative">

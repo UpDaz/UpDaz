@@ -8,7 +8,7 @@
                     @include('elements.icon.view-dot-com')
                 </x-slot:icon>
                 <x-slot:title>
-                    <h3 class="text-lg">Définir une structure claire et cohérente</h3>
+                    <h3>Définir une structure claire et cohérente</h3>
                 </x-slot:title>
             </x-skills.box>
 
@@ -17,7 +17,7 @@
                     @include('elements.icon.view-search')
                 </x-slot:icon>
                 <x-slot:title>
-                    <h3 class="text-lg">Optimiser le référencement (SEO) et les performances</h3>
+                    <h3>Optimiser le référencement (SEO) et les performances</h3>
                 </x-slot:title>
             </x-skills.box>
 
@@ -26,7 +26,7 @@
                     @include('elements.icon.light')
                 </x-slot:icon>
                 <x-slot:title>
-                    <h3 class="text-lg">Préparer votre site pour les moteurs IA</h3>
+                    <h3>Préparer votre site pour les moteurs IA</h3>
                 </x-slot:title>
                 <div class="-mb-1 flex flex-col items-start space-y-2.5 text-left">
                     <x-skills.item text="Données structurées" />
@@ -40,7 +40,7 @@
                     @include('elements.icon.pencil')
                 </x-slot:icon>
                 <x-slot:title>
-                    <h3 class="text-lg">Concevoir une interface fluide et engageante</h3>
+                    <h3>Concevoir une interface fluide et engageante</h3>
                 </x-slot:title>
             </x-skills.box>
 
@@ -49,7 +49,7 @@
                     @include('elements.icon.hand-tag')
                 </x-slot:icon>
                 <x-slot:title>
-                    <h3 class="text-lg">Vous former à la prise en main du CMS</h3>
+                    <h3>Vous former à la prise en main du CMS</h3>
                 </x-slot:title>
             </x-skills.box>
         </div>
